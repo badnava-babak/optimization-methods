@@ -1,0 +1,72 @@
+---
+title: 'Chapter 15: Robust & Stochastic Programming'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+A solver returns the optimum of the model it is given --- but the model's data (expected returns, demands, parameters) is uncertain, and optimizing aggressively against noisy inputs can be disastrous. Two paradigms address this: *robust optimization* guards against the worst case over an uncertainty set, and *stochastic programming* optimizes expected cost with probabilistic constraints. Both reduce, in the cases we use, to the convex problems of earlier chapters.
+:::
+
+# [15.1]{.header-section-number} Optimizing under uncertainty
+
+Chapter 1 warned that estimated inputs --- the mean return $\bm{\mu}$ in a portfolio, a demand forecast --- are noisy, and that naive optimization can *amplify* estimation error (the mean--variance portfolio famously "error-maximizes"). We now make the uncertainty explicit. Two philosophies:
+
+- **Robust:** the uncertain data lies in a set $\mathcal U$; require constraints to hold, and optimize, for the *worst case* over $\mathcal U$. No distribution needed.
+
+- **Stochastic:** the data is random with a known (or sampled) distribution; optimize the *expected* objective and allow constraints to hold with high probability.
+
+# [15.2]{.header-section-number} Robust optimization
+
+Consider a constraint $\bm{a}^{\mathsf{T}}\bm{x}\le b$ where $\bm{a}$ is uncertain, $\bm{a}\in\mathcal U$. The *robust counterpart* requires it to hold for all realizations: []{#eq:robcons}$$\bm{a}^{\mathsf{T}}\bm{x}\le b\quad\forall\bm{a}\in\mathcal U
+  \quad\Longleftrightarrow\quad \sup_{\bm{a}\in\mathcal U}\bm{a}^{\mathsf{T}}\bm{x}\le b .
+ \tag{15.1}$$ The tractability of the worst-case $\sup$ depends on the set:
+
+- **Box** $\mathcal U=\left\{ \bar{\bm{a}}+\mathop{\mathrm{\mathbf{diag}}}(\bm{\delta})\bm{u}:\left\lVert \bm{u} \right\rVert_\infty\le 1 \right\}$: $\sup=\bar{\bm{a}}^{\mathsf{T}}\bm{x}+\sum_i\delta_i\left\lvert x_i \right\rvert=\bar{\bm{a}}^{\mathsf{T}}\bm{x}+\left\lVert \mathop{\mathrm{\mathbf{diag}}}(\bm{\delta})\bm{x} \right\rVert_1$ --- a *linear* (LP) counterpart.
+
+- **Ellipsoidal** $\mathcal U=\left\{ \bar{\bm{a}}+\bm{P}\bm{u}:\left\lVert \bm{u} \right\rVert_2\le\rho \right\}$: $\sup=\bar{\bm{a}}^{\mathsf{T}}\bm{x}+\rho\left\lVert \bm{P}^{\mathsf{T}}\bm{x} \right\rVert_2$ --- a *second-order cone* (SOCP) counterpart (Chapter 5).
+
+So robust LPs with ellipsoidal uncertainty are SOCPs: protection against uncertainty costs only a move up the conic hierarchy. The size of $\mathcal U$ (here $\rho$) tunes conservatism.
+
+::: {#ex:robport .thm-block .thm-example}
+**Example 15.2.1** (Robust portfolio). With uncertain expected returns $\bm{\mu}\in\left\{ \bar{\bm{\mu}}+\bm{P}\bm{u}:\left\lVert \bm{u} \right\rVert_2\le\rho \right\}$, the worst-case mean--variance problem $$\mathop{\mathrm{maximize}}_{\bm{w}}\ \min_{\bm{\mu}\in\mathcal U}\bm{\mu}^{\mathsf{T}}\bm{w}-\tfrac{\gamma}{2}\bm{w}^{\mathsf{T}}\bm{\Sigma}\bm{w}
+  =\mathop{\mathrm{maximize}}_{\bm{w}}\ \bar{\bm{\mu}}^{\mathsf{T}}\bm{w}-\rho\left\lVert \bm{P}^{\mathsf{T}}\bm{w} \right\rVert_2-\tfrac{\gamma}{2}\bm{w}^{\mathsf{T}}\bm{\Sigma}\bm{w}$$ (subject to ${\bm{1}}^{\mathsf{T}}\bm{w}=1,\ \bm{w}\succeq{\bm{0}}$) is convex. The penalty $\rho\left\lVert \bm{P}^{\mathsf{T}}\bm{w} \right\rVert_2$ discourages bets on poorly-estimated directions, producing a more diversified, less error-sensitive portfolio.
+:::
+
+# [15.3]{.header-section-number} Stochastic programming
+
+When the uncertain data $\bm{\xi}$ is random with a known distribution, we minimize expected cost. The canonical model is *two-stage with recourse*: choose a *here-and-now* decision $\bm{x}$ now, observe $\bm{\xi}$, then take a *recourse* action $\bm{y}(\bm{\xi})$: $$\mathop{\mathrm{minimize}}_{\bm{x}}\ \bm{c}^{\mathsf{T}}\bm{x}+{\mathbb{E}}_{\bm{\xi}}\big[Q(\bm{x},\bm{\xi})\big],\qquad
+  Q(\bm{x},\bm{\xi})=\min_{\bm{y}\ge{\bm{0}}}\left\{ \bm{q}^{\mathsf{T}}\bm{y}:\bm{W}\bm{y}\ge\bm{h}(\bm{\xi})-\bm{T}\bm{x} \right\}.$$ The expectation is usually intractable in closed form, so we approximate it by *sampling*.
+
+#### Sample-average approximation (SAA).
+
+Draw scenarios $\bm{\xi}_1,\dots,\bm{\xi}_N$ and replace the expectation by the empirical average: $$\mathop{\mathrm{minimize}}_{\bm{x}}\ \bm{c}^{\mathsf{T}}\bm{x}+\frac1N\sum_{s=1}^N Q(\bm{x},\bm{\xi}_s).$$ This is a single (larger) deterministic convex program --- one block of recourse variables per scenario. As $N\to\infty$ its solution converges to the true stochastic optimum, and modest $N$ often suffices.
+
+# [15.4]{.header-section-number} Chance constraints
+
+Sometimes we tolerate a small violation probability rather than the worst case: []{#eq:chance}$${\mathbb{P}}\big(\bm{a}^{\mathsf{T}}\bm{x}\le b\big)\ge1-\varepsilon .
+ \tag{15.2}$$ In general [(15.2)](#eq:chance) defines a nonconvex set, but for *Gaussian* $\bm{a}\sim\mathcal
+N(\bar{\bm{a}},\bm{\Sigma})$ it has a clean deterministic equivalent. Since $\bm{a}^{\mathsf{T}}\bm{x}\sim\mathcal N(\bar{\bm{a}}^{\mathsf{T}}\bm{x},\ \bm{x}^{\mathsf{T}}\bm{\Sigma}\bm{x})$, $${\mathbb{P}}(\bm{a}^{\mathsf{T}}\bm{x}\le b)=\Phi\!\left(\frac{b-\bar{\bm{a}}^{\mathsf{T}}\bm{x}}{\left\lVert \bm{\Sigma}^{1/2}\bm{x} \right\rVert_2}\right)\ge1-\varepsilon
+  \ \Longleftrightarrow\
+  \bar{\bm{a}}^{\mathsf{T}}\bm{x}+\Phi^{-1}(1-\varepsilon)\,\left\lVert \bm{\Sigma}^{1/2}\bm{x} \right\rVert_2\le b,$$ an *SOC* constraint when $\varepsilon\le\tfrac12$ (so $\Phi^{-1}(1-\varepsilon)\ge0$). The chance constraint is exactly a robust ellipsoidal constraint with $\rho=\Phi^{-1}(1-\varepsilon)$ --- robustness and probability meet. For general distributions, the *scenario approach* samples constraints and enforces all of them, with sample-complexity guarantees on the resulting violation probability.
+
+# [15.5]{.header-section-number} Robust vs. stochastic, and the price of robustness
+
+Robust models need only a set (no distribution), give hard guarantees, and are often more tractable; but worst-case protection is conservative --- the gap between the robust and nominal optimal values is the *price of robustness*. Stochastic models use distributional information for less conservative, average-case solutions, at the cost of needing that information and larger programs. The choice depends on what is known and how costly violations are; the two views connect (as the Gaussian chance constraint shows).
+
+# [15.6]{.header-section-number} Summary
+
+- Optimizing against uncertain data needs care: aggressive optimization amplifies estimation error.
+
+- *Robust* optimization enforces the worst case over an uncertainty set [(15.1)](#eq:robcons): box $\to$ LP, ellipsoidal $\to$ SOCP; e.g. a robust portfolio ([Example 15.2.1](#ex:robport)).
+
+- *Stochastic* programming minimizes expected cost; *SAA / scenarios* make it a deterministic convex program that converges as $N\to\infty$.
+
+- *Chance constraints* [(15.2)](#eq:chance) are SOCPs for Gaussian data --- the same SOC as a robust ellipsoidal constraint --- with a *price of robustness* trade-off.
+
+Chapter 16 brings the whole course together in applied capstones across machine learning, control/signal processing, and finance.

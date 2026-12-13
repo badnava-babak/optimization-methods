@@ -1,0 +1,63 @@
+---
+title: 'Chapter 11: Stochastic & Large-Scale Optimization'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Machine-learning objectives are sums over data: $f(\bm{x})=\frac1n\sum_i f_i(\bm{x})$ with $n$ in the millions. A single full gradient costs $O(n)$, which is prohibitive. Stochastic gradient methods replace it with a cheap, noisy estimate from one sample (or a small batch). We analyze SGD and its noise floor, reduce variance by mini-batching and the SVRG estimator, and survey the adaptive methods (Adam) and coordinate descent that dominate large-scale practice.
+:::
+
+# [11.1]{.header-section-number} The finite-sum problem and SGD
+
+We minimize the *finite sum* (empirical risk) []{#eq:finitesum}$$f(\bm{x})=\frac1n\sum_{i=1}^n f_i(\bm{x}),
+ \tag{11.1}$$ where $f_i$ is the loss on the $i$-th data point. The full gradient $\nabla f=\frac1n\sum_i\nabla
+f_i$ costs $n$ component-gradient evaluations. *Stochastic gradient descent* replaces it with one randomly chosen term: []{#eq:sgd}$$\bm{x}_{k+1}=\bm{x}_k-t_k\,\nabla f_{i_k}(\bm{x}_k),\qquad i_k\sim\mathrm{Uniform}\{1,\dots,n\}.
+ \tag{11.2}$$ The key fact is *unbiasedness*: ${\mathbb{E}}_{i_k}[\nabla f_{i_k}(\bm{x})]=\frac1n\sum_i\nabla f_i(\bm{x})=\nabla f(\bm{x})$. So each step follows the true gradient *in expectation*, at $1/n$ the cost --- but with variance.
+
+# [11.2]{.header-section-number} Step sizes and the noise floor
+
+Let $\sigma^2$ bound the gradient-estimate variance. For $\mu$-strongly convex $f$ and a *constant* step $t$, SGD does not converge to $\bm{x}^\star$; it converges to a *noise ball*, []{#eq:noisefloor}$$\limsup_{k\to\infty}\ {\mathbb{E}}\left\lVert \bm{x}_k-\bm{x}^\star \right\rVert_2^2\ \lesssim\ \frac{t\,\sigma^2}{\mu}.
+ \tag{11.3}$$ A larger step learns faster but settles at a worse floor. To actually converge we use *diminishing* steps $t_k\to0$ with $\sum_k t_k=\infty$, $\sum_k t_k^2<\infty$ (e.g. $t_k=\Theta(1/k)$), giving $${\mathbb{E}}[f(\bm{x}_k)]-f^\star=\begin{cases}O(1/k)&\text{strongly convex},\\ O(1/\sqrt
+  k)&\text{convex}.\end{cases}$$ These rates are in $k$ = number of *cheap* steps; SGD does far more progress per unit compute than full-batch gradient descent early on, which is why it dominates large-scale learning.
+
+# [11.3]{.header-section-number} Mini-batching
+
+A middle ground averages the gradient over a random batch $\mathcal B$ of size $b$: $\bm{g}_{\mathcal B}(\bm{x})=\frac1b\sum_{i\in\mathcal B}\nabla f_i(\bm{x}).$ It is still unbiased, and its variance drops by the batch size, []{#eq:batchvar}$$\mathop{\mathrm{Var}}\big[\bm{g}_{\mathcal B}(\bm{x})\big]=\frac1b\,\mathop{\mathrm{Var}}\big[\nabla f_{i}(\bm{x})\big],
+ \tag{11.4}$$ so a larger batch gives a smoother, lower-variance step at proportionally higher cost --- and exposes data parallelism (the batch gradients compute independently on a GPU). Batch size trades variance against per-step cost.
+
+# [11.4]{.header-section-number} Variance reduction: SVRG
+
+For a *finite* sum we can do better than $O(1/k)$: variance-reduced methods restore the *linear* convergence of full-batch gradient descent at near-stochastic cost.
+
+::: center
+:::
+
+The estimator $\bm{g}_k$ is unbiased (${\mathbb{E}}_i\bm{g}_k=\nabla f(\bm{x}_k)$) and its variance $\to0$ as $\bm{x}_k,\tilde{\bm{x}}\to\bm{x}^\star$ --- the correction term cancels the noise near the optimum. Consequently, for $\mu$-strongly convex, $L$-smooth finite sums SVRG converges *linearly* with a constant step, using only $O(1)$ stochastic gradients per step plus one full gradient per epoch. SAGA is a related method that stores a table of per-sample gradients instead of taking periodic snapshots.
+
+# [11.5]{.header-section-number} Adaptive methods
+
+Plain SGD uses one scalar step size for all coordinates. *Adaptive* methods rescale per coordinate using gradient history, and add *momentum*. The most used is **Adam**: with $\bm{g}_k=\nabla f_{i_k}(\bm{x}_k)$, $$\begin{align*}
+  \bm{m}_k&=\beta_1\bm{m}_{k-1}+(1-\beta_1)\bm{g}_k, & \hat{\bm{m}}_k&=\bm{m}_k/(1-\beta_1^k),\\
+  \bm{v}_k&=\beta_2\bm{v}_{k-1}+(1-\beta_2)\bm{g}_k^2, & \hat{\bm{v}}_k&=\bm{v}_k/(1-\beta_2^k),\\
+  \bm{x}_{k+1}&=\bm{x}_k-t\,\hat{\bm{m}}_k\big/(\sqrt{\hat{\bm{v}}_k}+\epsilon). &&
+\end{align*}$$ $\bm{m}_k$ is a momentum (exponential average of gradients); $\bm{v}_k$ tracks per-coordinate squared magnitude, so directions with large/noisy gradients get smaller effective steps (AdaGrad and RMSProp are the $\beta_1=0$ / non-bias-corrected relatives). Adam is robust and the default optimizer for deep networks, though for convex problems its theoretical guarantees are weaker than SGD's.
+
+# [11.6]{.header-section-number} Coordinate descent
+
+A different way to be cheap: update *one coordinate* at a time, $x_j\leftarrow\mathop{\mathrm{arg\,min}}_{\xi}f(\bm{x}+(\xi-x_j)\bm{e}_j),$ cycling or sampling $j$. When the per-coordinate minimization is closed-form --- as for the LASSO, where it is a soft-threshold (Chapter 10) --- coordinate descent is extremely effective and is the method behind `glmnet` and many sparse solvers. It converges for smooth convex $f$ and for separable nonsmooth terms $f(\bm{x})+\sum_j g_j(x_j)$.
+
+# [11.7]{.header-section-number} Summary
+
+- ML objectives are finite sums [(11.1)](#eq:finitesum); *SGD* [(11.2)](#eq:sgd) uses an unbiased one-sample gradient at $1/n$ the cost.
+
+- A constant step leaves a *noise floor* [(11.3)](#eq:noisefloor); *diminishing steps* or *mini-batching* [(11.4)](#eq:batchvar) are the fixes, with $O(1/k)$ / $O(1/\sqrt k)$ rates.
+
+- *Variance reduction* (SVRG/SAGA) restores linear convergence for finite sums; *adaptive* methods (Adam) rescale per coordinate with momentum; *coordinate descent* excels when coordinatewise steps are closed-form.
+
+Chapter 12 handles problems that split into structured pieces --- via operator splitting and ADMM --- enabling distributed and consensus optimization.

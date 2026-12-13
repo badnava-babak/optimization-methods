@@ -1,0 +1,76 @@
+---
+title: 'Chapter 16: Applications Capstones'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+This chapter is the course's payoff: a tour of real problems across machine learning, engineering, and finance, each modeled as a convex program with the tools we built and solved with CVXPY. The point is to see the modeling workflow in action --- recognize the structure, pick the class, solve, interpret --- and to seed the course project.
+:::
+
+# [16.1]{.header-section-number} Machine learning
+
+#### Regularized regression.
+
+Fitting parameters by minimizing loss plus a regularizer is the canonical convex ML problem: ridge $\tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{x} \right\rVert_2^2$ (QP), LASSO $\tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{x} \right\rVert_1$ (QP/SOCP, sparse), elastic net (both). We solved these with proximal methods in Chapter 10.
+
+#### Support vector machine.
+
+The soft-margin SVM separates classes $y_i\in\left\{ -1,+1 \right\}$ with a maximum-margin hyperplane: $$\mathop{\mathrm{minimize}}_{\bm{w},b,\bm{\xi}}\ \tfrac12\left\lVert \bm{w} \right\rVert_2^2+C\sum_i\xi_i\quad\text{subject to}\quad\ y_i(\bm{w}^{\mathsf{T}}\bm{x}_i+b)\ge1-\xi_i,\ \ \xi_i\ge0,$$ a **QP**. The $\tfrac12\left\lVert \bm{w} \right\rVert^2$ term maximizes the margin $2/\left\lVert \bm{w} \right\rVert$; the slacks $\xi_i$ and penalty $C$ trade margin against misclassification. Its dual (Chapter 6) is the kernelized SVM.
+
+#### Matrix completion.
+
+To recover a low-rank matrix from a few entries (the Netflix problem), minimize the convex surrogate of rank --- the *nuclear norm* $\left\lVert \bm{X} \right\rVert_*$ (sum of singular values): $$\mathop{\mathrm{minimize}}_{\bm{X}}\ \left\lVert \bm{X} \right\rVert_*\quad\text{subject to}\quad\ X_{ij}=M_{ij}\ \ \forall(i,j)\in\Omega ,$$ an **SDP**. Remarkably, this recovers the true matrix exactly from $O(nr\log n)$ random entries.
+
+# [16.2]{.header-section-number} Engineering: control and signal processing
+
+#### Model-predictive control (MPC).
+
+At each time step, plan over a horizon $T$ by solving $$\mathop{\mathrm{minimize}}_{\bm{x}_t,\bm{u}_t}\ \sum_{t=0}^{T-1}\big(\bm{x}_t^{\mathsf{T}}\bm{Q}\bm{x}_t+\bm{u}_t^{\mathsf{T}}\bm{R}\bm{u}_t\big)+\bm{x}_T^{\mathsf{T}}\bm{Q}_T\bm{x}_T\ \ \text{subject to}\quad\ \bm{x}_{t+1}=\bm{A}\bm{x}_t+\bm{B}\bm{u}_t,\ \bm{u}_t\in\mathcal U,$$ a **QP** (with $\bm{Q},\bm{R}\succeq0$ and polyhedral input/state limits). Apply the first input $\bm{u}_0$, then re-solve at the next step --- optimization in the loop.
+
+#### FIR filter design.
+
+Choose filter taps so the frequency response $A(\omega)$ matches a desired shape. The *Chebyshev* (equiripple) design minimizes the worst-case deviation, $$\mathop{\mathrm{minimize}}_{\bm{h},\,t}\ t\quad\text{subject to}\quad\ \left\lvert A(\omega_i)-D(\omega_i) \right\rvert\le t\ \ \text{(passband)},\quad
+  \left\lvert A(\omega_i) \right\rvert\le t\ \ \text{(stopband)},$$ a minimax problem, **LP** after sampling frequencies (the response is linear in the taps). Least-squares designs are QPs.
+
+#### Beamforming.
+
+Choose array weights $\bm{w}$ to minimize output power $\bm{w}^{\mathsf{T}}\bm{R}\bm{w}$ subject to unit gain toward the signal direction, $\bm{a}(\theta_0)^{\mathsf H}\bm{w}=1$ --- a **QP/SOCP** that steers a null toward interferers.
+
+# [16.3]{.header-section-number} Finance
+
+#### Mean--variance.
+
+The Markowitz QP $\mathop{\mathrm{maximize}}\ \bm{\mu}^{\mathsf{T}}\bm{w}-\tfrac{\gamma}{2}\bm{w}^{\mathsf{T}}\bm{\Sigma}\bm{w}$ s.t. ${\bm{1}}^{\mathsf{T}}\bm{w}=1$, $\bm{w}\succeq{\bm{0}}$ (Chapters 1, 15). Estimation error in $\bm{\mu}$ makes the robust variants of Chapter 15 important.
+
+#### CVaR portfolios.
+
+Variance penalizes upside and downside alike; *Conditional Value-at-Risk* measures only the tail loss --- the expected loss in the worst $1-\beta$ fraction of cases. The Rockafellar--Uryasev formula makes it convex: over loss scenarios $\ell_s(\bm{w})$, $$\mathrm{CVaR}_\beta=\min_{\alpha}\ \alpha+\frac{1}{(1-\beta)S}\sum_{s=1}^S\big(\ell_s(\bm{w})-\alpha\big)_+ ,$$ so minimizing CVaR subject to a return target is an **LP** (introduce slacks $u_s\ge\ell_s-
+\alpha$, $u_s\ge0$). CVaR is a *coherent* risk measure and directly controls tail risk.
+
+#### Index tracking.
+
+Replicate an index's return with few assets: minimize tracking error $\left\lVert \bm{R}\bm{w}-\bm{r}_{\mathrm{idx}} \right\rVert_2^2$ with an $\ell_1$ (sparsity) penalty or a cardinality constraint --- a LASSO-type QP (Chapter 10), or a MIP if cardinality is hard (Chapter 13).
+
+# [16.4]{.header-section-number} The common thread, and the project
+
+Every example followed the same workflow (Chapter 1): identify the decision variables, write the objective and constraints, *recognize the convex class* (LP/QP/SOCP/SDP), solve with CVXPY, and interpret --- checking duals, sensitivity, and sanity. The same handful of structures (least squares, norms, the PSD cone, $\ell_1$ sparsity, risk measures) recur across wildly different domains; that transfer is the real lesson of the course.
+
+The **course project** (see `projects/`) asks you to carry one real problem through this whole pipeline: formulate it, choose and implement a method, and analyze the result. Pick a problem you care about in ML, engineering, or finance; the capstones here are templates to build on.
+
+# [16.5]{.header-section-number} Summary
+
+- **ML:** regularized regression (QP), SVM (QP), matrix completion (nuclear-norm SDP).
+
+- **Control/signal:** MPC (QP), FIR filter design (minimax LP), beamforming (QP/SOCP).
+
+- **Finance:** mean--variance (QP), CVaR (LP), index tracking (LASSO/MIP).
+
+- One workflow and a few convex structures serve all three domains --- the transferable skill the course was built to teach. Carry it into the project.
+
+*This completes the course.* You can now model a real decision problem, recognize and exploit convexity, choose and implement an appropriate algorithm, handle scale and uncertainty, and interpret the result --- the goals set out in Chapter 1.

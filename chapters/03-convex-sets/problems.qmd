@@ -1,0 +1,45 @@
+---
+title: 'Problem Set 3: Convex Sets'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/03_convex_sets.ipynb`.*
+
+# Problem 1: Convexity from the definition {#problem-1-convexity-from-the-definition .unnumbered}
+
+Prove each set is convex.
+
+(a) A halfspace $\left\{ \bm{x}:\bm{a}^{\mathsf{T}}\bm{x}\le b \right\}$.
+
+(b) An ellipsoid $\mathcal E=\left\{ \bm{x}:(\bm{x}-\bm{c})^{\mathsf{T}}\bm{P}^{-1}(\bm{x}-\bm{c})\le 1 \right\}$, $\bm{P}\succ 0$.
+
+(c) The probability simplex $\Delta=\left\{ \bm{x}\ge{\bm{0}}:{\bm{1}}^{\mathsf{T}}\bm{x}=1 \right\}$.
+
+# Problem 2: Convexity by construction {#problem-2-convexity-by-construction .unnumbered}
+
+(a) Prove that the image $f(\mathcal S)=\left\{ \bm{A}\bm{x}+\bm{b}:\bm{x}\in\mathcal S \right\}$ of a convex set $\mathcal S$ under an affine map is convex.
+
+(b) Without arguing from points, explain why $\left\{ \bm{x}:\bm{A}\bm{x}\preceq\bm{b} \right\}\cap\left\{ \bm{x}:\left\lVert \bm{x}-\bm{c} \right\rVert_2\le r \right\}$ is convex.
+
+# Problem 3: Cones {#problem-3-cones .unnumbered}
+
+(a) Show the second-order cone $\mathcal Q^n=\left\{ (\bm{x},t):\left\lVert \bm{x} \right\rVert_2\le t \right\}$ is convex.
+
+(b) A cone $\mathcal K$ is *pointed* if $\mathcal K\cap(-\mathcal K)=\left\{ {\bm{0}} \right\}$. Show the PSD cone ${\mathbb{S}}^n_+$ is pointed.
+
+# Problem 4: Separation $\bigstar$ {#problem-4-separation-bigstar .unnumbered}
+
+Let $\mathcal C\subseteq{\mathbb{R}}^n$ be nonempty, closed, and convex, and let $\bm{y}\notin\mathcal C$. Let $\bm{p}=\arg\min_{\bm{x}\in\mathcal C}\left\lVert \bm{y}-\bm{x} \right\rVert_2$ be the (unique) projection of $\bm{y}$ onto $\mathcal C$.
+
+(a) Using the projection property $(\bm{y}-\bm{p})^{\mathsf{T}}(\bm{x}-\bm{p})\le0$ for all $\bm{x}\in\mathcal C$, show $\bm{a}=\bm{y}-\bm{p}$ *strictly* separates $\bm{y}$ from $\mathcal C$.
+
+(b) Conclude that a closed convex set equals the intersection of all halfspaces containing it.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Generate 20 random points in ${\mathbb{R}}^2$. Decide whether a query point $\bm{q}$ lies in their convex hull by solving the LP *feasibility* problem "find $\bm{\theta}\ge{\bm{0}}$ with ${\bm{1}}^{\mathsf{T}}\bm{\theta}=1$ and $\sum_i\theta_i\bm{p}_i=\bm{q}$" in CVXPY. Test one $\bm{q}$ inside and one outside, and cross-check against `scipy.spatial`'s hull.
+
+(b) Compute the maximum-margin separating hyperplane between two clouds (as in the notebook) and report the margin $2/\left\lVert \bm{a} \right\rVert_2$. Verify every point is on its correct side.

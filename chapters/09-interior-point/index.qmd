@@ -1,0 +1,69 @@
+---
+title: 'Chapter 9: Constrained Optimization & Interior-Point Methods'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](09_interior_point.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+How solvers actually handle constraints. We first do **equality-constrained Newton** — Newton's
+method applied to the KKT system — then handle **inequalities** with the **logarithmic barrier**,
+following the **central path** to the optimum as the barrier is sharpened (the **barrier
+method**). We connect the central path's **duality gap** $m/t$ to accuracy, sketch the
+**primal-dual** interior-point variant used in practice, and note the **self-concordance**-based
+complexity that makes these methods polynomial. These are the engines inside CVXPY's conic
+solvers.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Derive the **KKT linear system** for equality-constrained minimization and take an
+   **equality-constrained Newton step**.
+
+2. Define the **logarithmic barrier** and the **central path** $x^\star(t)$, and show its
+   **duality gap** is $m/t$.
+
+3. State and implement the **barrier (interior-point) method**: a sequence of Newton-centered
+   problems with increasing $t$.
+
+4. Compute the barrier **gradient and Hessian** and explain why **self-concordance** gives the
+   $O(\sqrt{m}\log(1/\varepsilon))$ complexity.
+
+5. Explain the idea of **primal-dual** interior-point methods and that they power modern conic
+   solvers.
+
+## Prerequisites
+
+- Chapter 6 (KKT, duality), Chapters 7–8 (Newton's method, line search).
+- Python + NumPy/CVXPY for the implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](09_interior_point.ipynb){download="09_interior_point.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/09-interior-point/09_interior_point.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 10 (equality constraints) & 11 (interior-point).

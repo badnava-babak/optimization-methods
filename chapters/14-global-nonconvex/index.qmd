@@ -1,0 +1,69 @@
+---
+title: 'Chapter 14: Global & Nonconvex Optimization'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](14_nonconvex.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+Outside the convex world, local optima are not global and global optimization is NP-hard. We
+survey the practical responses: **local methods** for nonlinear programs (**SQP**, penalty /
+augmented-Lagrangian), **convex relaxations** that produce rigorous **bounds** (Lagrangian
+relaxation, **SDP relaxation** of nonconvex QPs and **max-cut**), **global** strategies
+(spatial branch-and-bound, **multistart**, metaheuristics), and the empirical surprise of
+**nonconvex optimization in deep learning**.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Explain why nonconvex problems have **local ≠ global** optima and state the KKT conditions for
+   a general nonlinear program.
+
+2. Describe **sequential quadratic programming (SQP)** and penalty / augmented-Lagrangian methods
+   for local solutions.
+
+3. Use **Lagrangian relaxation** (weak duality holds even when nonconvex) and **SDP relaxation**
+   to get rigorous bounds, and explain the **Goemans–Williamson** max-cut guarantee.
+
+4. Apply **multistart** and name the common **metaheuristics** (simulated annealing, genetic,
+   particle swarm).
+
+5. Explain why **SGD** works well on the nonconvex landscapes of deep learning (saddles,
+   over-parameterization).
+
+## Prerequisites
+
+- Chapters 4–6 (convexity, duality), Chapter 5 (SDP), Chapter 8 (Newton).
+- Python + NumPy/SciPy/CVXPY for the implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](14_nonconvex.ipynb){download="14_nonconvex.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/14-global-nonconvex/14_nonconvex.ipynb) |
+
+## Reading
+
+- Nocedal & Wright, *Numerical Optimization*, Ch. 17–18 (SQP, penalty methods).
+- Goemans & Williamson, *Max-Cut SDP* (JACM 1995).

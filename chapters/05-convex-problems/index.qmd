@@ -1,0 +1,68 @@
+---
+title: 'Chapter 5: Convex Optimization Problems'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} [short]{.badge .text-bg-success}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](05_problem_classes.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+Now that we have convex sets and functions, we name the **standard convex problem classes** and
+learn to model with them: **linear programs (LP)**, **quadratic programs (QP)** and **QCQP**,
+**second-order cone programs (SOCP)**, **semidefinite programs (SDP)**, and **geometric programs
+(GP)**. We give each its standard form and a representative application, show how they **nest**
+(LP ⊂ QP ⊂ QCQP ⊂ SOCP ⊂ SDP), and practice the **modeling transformations** — the epigraph
+trick, casting $\ell_1/\ell_\infty$ problems as LPs, norm constraints as second-order cones,
+eigenvalue problems as LMIs — that turn a raw problem into something a solver can handle.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. State the standard form of an **LP, QP, QCQP, SOCP, SDP**, and **GP**, and give an application
+   of each.
+
+2. **Classify** a given convex problem into the tightest class in the hierarchy and explain the
+   nesting LP ⊂ QP ⊂ QCQP ⊂ SOCP ⊂ SDP.
+
+3. Apply the **epigraph trick** and recognize when minimizing a max, a norm, or a piecewise-linear
+   objective converts to an LP/SOCP.
+
+4. Reformulate $\ell_1$ and $\ell_\infty$ problems as LPs, norm constraints as SOC constraints,
+   and **max-eigenvalue / matrix-norm** problems as SDPs.
+
+5. Model and solve all of these in **CVXPY**, including a geometric program via the log transform.
+
+## Prerequisites
+
+- Chapters 3–4 (convex sets/cones, convex functions). Chapter 1 standard form.
+- Python + NumPy/CVXPY for the examples.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](05_problem_classes.ipynb){download="05_problem_classes.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/05-convex-problems/05_problem_classes.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 4 (Convex optimization problems).

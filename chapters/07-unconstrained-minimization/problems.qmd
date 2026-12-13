@@ -1,0 +1,39 @@
+---
+title: 'Problem Set 7: Unconstrained Minimization'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/07_gradient_descent.ipynb`.*
+
+# Problem 1: Optimality & the PŁ bound {#problem-1-optimality-the-pł-bound .unnumbered}
+
+(a) For convex differentiable $f$, show $\nabla f(\bm{x}^\star)={\bm{0}}$ iff $\bm{x}^\star$ is a global minimizer.
+
+(b) For $m$-strongly convex $f$, prove $f(\bm{x})-p^\star\le\tfrac{1}{2m}\left\lVert \nabla f(\bm{x}) \right\rVert_2^2$. *Hint: minimize the lower bound $f(\bm{y})\ge f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}(\bm{y}-\bm{x})+\tfrac{m}{2}\left\lVert \bm{y}-\bm{x} \right\rVert_2^2$ over $\bm{y}$.*
+
+# Problem 2: Descent lemma & one-step decrease {#problem-2-descent-lemma-one-step-decrease .unnumbered}
+
+(a) From $L$-smoothness prove the descent lemma $f(\bm{y})\le f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}(\bm{y}-\bm{x})+\tfrac{L}{2}\left\lVert \bm{y}-\bm{x} \right\rVert_2^2$.
+
+(b) Deduce that the gradient step with $t=1/L$ gives $f(\bm{x}^+)\le f(\bm{x})-\tfrac{1}{2L}\left\lVert \nabla f(\bm{x}) \right\rVert_2^2$.
+
+# Problem 3: Linear convergence {#problem-3-linear-convergence .unnumbered}
+
+Combine Problems 1(b) and 2(b) to prove that gradient descent with step $1/L$ on an $m$-strongly convex, $L$-smooth $f$ satisfies $f(\bm{x}_k)-p^\star\le(1-m/L)^k(f(\bm{x}_0)-p^\star)$. How many iterations suffice for $f(\bm{x}_k)-p^\star\le\varepsilon$?
+
+# Problem 4: Steepest descent & preconditioning {#problem-4-steepest-descent-preconditioning .unnumbered}
+
+(a) For $\bm{P}\succ 0$ and the norm $\left\lVert \bm{v} \right\rVert_{\bm{P}}=(\bm{v}^{\mathsf{T}}\bm{P}\bm{v})^{1/2}$, show the steepest-descent direction $\mathop{\mathrm{arg\,min}}\left\{ \nabla f(\bm{x})^{\mathsf{T}}\bm{v}:\left\lVert \bm{v} \right\rVert_{\bm{P}}\le 1 \right\}$ is proportional to $-\bm{P}^{-1}\nabla f(\bm{x})$.
+
+(b) For $f(\bm{x})=\tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{A}\bm{x}$ ($\bm{A}\succ 0$), show the preconditioned step $\bm{x}-\bm{A}^{-1}\nabla f(\bm{x})$ reaches the minimizer in one step.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Implement gradient descent with backtracking line search. On quadratics with condition numbers $\kappa\in\{1,10,100,1000\}$, plot $f(\bm{x}_k)-p^\star$ (log scale) vs. iteration and confirm the slope steepens as $\kappa$ decreases.
+
+(b) Empirically estimate the contraction factor $r$ (the ratio $\frac{f(\bm{x}_{k+1})-p^\star}{f(\bm{x}_k)-p^\star}$) for one $\kappa$ and compare it to $1-1/\kappa$.
+
+(c) Train a logistic-regression classifier with your gradient descent and report the final loss and training accuracy.

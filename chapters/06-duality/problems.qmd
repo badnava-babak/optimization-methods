@@ -1,0 +1,41 @@
+---
+title: 'Problem Set 6: Duality & Optimality'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/06_duality.ipynb`.*
+
+# Problem 1: Dual of a QP {#problem-1-dual-of-a-qp .unnumbered}
+
+For $\mathop{\mathrm{minimize}}\ \tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{P}\bm{x}+\bm{q}^{\mathsf{T}}\bm{x}$ s.t. $\bm{A}\bm{x}\preceq\bm{b}$ with $\bm{P}\succ 0$, derive the dual function $g(\bm{\lambda})$ in closed form and state the dual problem.
+
+# Problem 2: Concavity & weak duality {#problem-2-concavity-weak-duality .unnumbered}
+
+(a) Prove the dual function $g(\bm{\lambda},\bm{\nu})=\inf_{\bm{x}}L(\bm{x},\bm{\lambda},\bm{\nu})$ is concave, with no convexity assumption on the primal.
+
+(b) Prove weak duality: $g(\bm{\lambda},\bm{\nu})\le p^\star$ for all $\bm{\lambda}\succeq{\bm{0}}$.
+
+# Problem 3: Solve via KKT {#problem-3-solve-via-kkt .unnumbered}
+
+Use the KKT conditions to find the optimum.
+
+(a) $\mathop{\mathrm{minimize}}\ \tfrac{1}{2}\sum_{i=1}^n x_i^2$ s.t. ${\bm{1}}^{\mathsf{T}}\bm{x}=1$.
+
+(b) $\mathop{\mathrm{minimize}}\ \tfrac{1}{2}\left\lVert \bm{x} \right\rVert_2^2$ s.t. $\bm{x}\succeq\bm{a}$ (componentwise), for given $\bm{a}\in{\mathbb{R}}^n$.
+
+# Problem 4: Complementary slackness & shadow prices {#problem-4-complementary-slackness-shadow-prices .unnumbered}
+
+(a) Assuming strong duality, show that if a dual optimal $\lambda_i^\star>0$ then the $i$-th inequality is active at the primal optimum ($f_i(\bm{x}^\star)=0$).
+
+(b) A solved LP has resource constraint $i$ with shadow price $\lambda_i^\star=0$. What does this say about constraint $i$, and about the value of acquiring more of resource $i$?
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Build a random convex QP with inequality constraints, solve it in CVXPY, and verify all four KKT conditions at $(\bm{x}^\star,\bm{\lambda}^\star)$ (report the residual of each).
+
+(b) Confirm strong duality by comparing $p^\star$ with the dual objective evaluated at CVXPY's returned dual variables.
+
+(c) Reproduce the shadow-price experiment: perturb one constraint's right-hand side by $\Delta\in\{0.5,1,2\}$ and check that $\Delta p^\star\approx\lambda_i^\star\Delta$.

@@ -1,0 +1,144 @@
+---
+title: 'Chapter 4: Convex Functions'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Chapter 3 gave us convex *sets*; this chapter gives us convex *functions*, the objects that appear as objectives and constraints. We define convexity, characterize it by the first- and second-order conditions, catalogue the functions we meet and the operations that preserve convexity, and meet sublevel sets, quasiconvexity, and the conjugate. We close by proving the Chapter-1 watershed: for a convex problem, local optima are global.
+:::
+
+# [4.1]{.header-section-number} Definition
+
+::: {.thm-block .thm-definition}
+**Definition 4.1.1** (Convex function). A function $f:{\mathbb{R}}^n\to{\mathbb{R}}$ with convex domain $\mathop{\mathrm{\mathbf{dom}}}f$ is *convex* if for all $\bm{x},\bm{y}\in\mathop{\mathrm{\mathbf{dom}}}f$ and $\theta\in[0,1]$, []{#eq:cvx}$$f\big(\theta\bm{x}+(1-\theta)\bm{y}\big)\ \le\ \theta f(\bm{x})+(1-\theta)f(\bm{y}).
+ \tag{4.1}$$ It is *strictly convex* if the inequality is strict for $\bm{x}\ne\bm{y}$ and $\theta\in(0,1)$, and *concave* if $-f$ is convex.
+:::
+
+Geometrically, the chord from $(\bm{x},f(\bm{x}))$ to $(\bm{y},f(\bm{y}))$ lies above the graph. This connects directly to Chapter 3 through the *epigraph* $\mathop{\mathrm{\mathbf{epi}}}f=\left\{ (\bm{x},t):\bm{x}\in\mathop{\mathrm{\mathbf{dom}}}f,\ f(\bm{x})\le t \right\}$.
+
+::: {#prop:epi .thm-block .thm-proposition}
+**Proposition 4.1.2**. $f$ is convex if and only if its epigraph $\mathop{\mathrm{\mathbf{epi}}}f$ is a convex set.
+:::
+
+So the entire theory of convex sets applies to functions through their epigraphs --- a fact we exploit repeatedly.
+
+# [4.2]{.header-section-number} First- and second-order conditions
+
+For differentiable $f$, convexity has clean calculus characterizations.
+
+::: {#thm:first .thm-block .thm-theorem}
+**Theorem 4.2.1** (First-order condition). Let $f$ be differentiable with convex domain. Then $f$ is convex iff []{#eq:first}$$f(\bm{y})\ \ge\ f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}(\bm{y}-\bm{x})\qquad\text{for all }\bm{x},\bm{y}\in\mathop{\mathrm{\mathbf{dom}}}f.
+ \tag{4.2}$$
+:::
+
+The right-hand side is the first-order Taylor approximation at $\bm{x}$: *a convex function lies above each of its tangent planes*. This single inequality is the workhorse of the whole subject. Its most important corollary:
+
+::: {#cor:stationary .thm-block .thm-corollary}
+**Corollary 4.2.2** (Stationarity is global optimality). If $f$ is convex and $\nabla f(\bm{x}^\star)={\bm{0}}$, then $\bm{x}^\star$ is a *global* minimizer of $f$.
+:::
+
+::: proof
+By [(4.2)](#eq:first), $f(\bm{y})\ge f(\bm{x}^\star)+\nabla f(\bm{x}^\star)^{\mathsf{T}}(\bm{y}-\bm{x}^\star)=f(\bm{x}^\star)$ for all $\bm{y}$.
+:::
+
+::: {#thm:second .thm-block .thm-theorem}
+**Theorem 4.2.3** (Second-order condition). Let $f$ be twice differentiable with convex domain. Then $f$ is convex iff $$\nabla^2f(\bm{x})\succeq 0\qquad\text{for all }\bm{x}\in\mathop{\mathrm{\mathbf{dom}}}f .$$ If $\nabla^2f(\bm{x})\succ 0$ everywhere, $f$ is strictly convex (the converse does not hold --- $f(x)=x^4$ is strictly convex but $f''(0)=0$).
+:::
+
+The Hessian is the curvature (Chapter 2); convexity is exactly nonnegative curvature in every direction.
+
+# [4.3]{.header-section-number} A catalogue of convex functions
+
+- **Affine** $\bm{a}^{\mathsf{T}}\bm{x}+b$: convex and concave ($\nabla^2={\bm{0}}$).
+
+- **Quadratic** $\tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{P}\bm{x}+\bm{b}^{\mathsf{T}}\bm{x}+c$: convex iff $\bm{P}\succeq 0$ (its Hessian).
+
+- **Norms** $\left\lVert \bm{x} \right\rVert$: every norm is convex (triangle inequality $+$ homogeneity give [(4.1)](#eq:cvx)).
+
+- **Exponential** $e^{ax}$; **powers** $x^p$ on ${\mathbb{R}}_{++}$ for $p\ge1$ or $p\le0$, and $-x^p$ for $0\le p\le1$; **negative log** $-\log x$.
+
+- **Log-sum-exp** $f(\bm{x})=\log\sum_{i=1}^n e^{x_i}$, a smooth approximation to $\max_i x_i$ (convex; its Hessian is PSD).
+
+- **Negative entropy** $\sum_i x_i\log x_i$ on ${\mathbb{R}}^n_{++}$ (convex); **log-det** $-\log\det\bm{X}$ on ${\mathbb{S}}^n_{++}$ (convex) $\bigstar$.
+
+# [4.4]{.header-section-number} Operations that preserve convexity
+
+As with sets, we rarely check the definition; we build convex functions from known ones. Let $f,f_1,f_2$ be convex.
+
+::: {#thm:calculus .thm-block .thm-theorem}
+**Theorem 4.4.1** (Convexity calculus). The following are convex:
+
+1.  **Nonnegative weighted sums:** $\alpha_1 f_1+\alpha_2 f_2$ for $\alpha_1,\alpha_2\ge0$.
+
+2.  **Affine precomposition:** $g(\bm{x})=f(\bm{A}\bm{x}+\bm{b})$.
+
+3.  **Pointwise maximum/supremum:** $\max\{f_1,f_2\}$ and, for any family, $\sup_\alpha f_\alpha$ (provided it is finite).
+
+4.  **Scalar composition:** $h\circ f$ where $h:{\mathbb{R}}\to{\mathbb{R}}$ is convex and nondecreasing and $f$ is convex (and other sign/monotonicity combinations stated below).
+:::
+
+::: {.proof name="Proof of (iii), pointwise supremum"}
+The epigraph of $\sup_\alpha f_\alpha$ is $\bigcap_\alpha\mathop{\mathrm{\mathbf{epi}}}f_\alpha$, an intersection of convex sets, hence convex; apply [Proposition 4.1.2](#prop:epi).
+:::
+
+::: {.thm-block .thm-remark}
+**Remark 4.4.2** (Scalar composition rules). For $f=h\circ g$ with $g:{\mathbb{R}}^n\to{\mathbb{R}}$, $h:{\mathbb{R}}\to{\mathbb{R}}$: $f$ is convex if ($h$ convex nondecreasing, $g$ convex), or ($h$ convex nonincreasing, $g$ concave). E.g. $e^{g(\bm{x})}$ is convex when $g$ is convex; $-\log g(\bm{x})$ is convex when $g$ is concave and positive.
+:::
+
+::: {.thm-block .thm-example}
+**Example 4.4.3**. $f(\bm{x})=\max_i(\bm{a}_i^{\mathsf{T}}\bm{x}+b_i)$ is convex: a pointwise maximum of affine functions ([Theorem 4.4.1](#thm:calculus)(iii)). Such piecewise-linear functions appear all over modeling. Likewise $\log\sum_i e^{\bm{a}_i^{\mathsf{T}}\bm{x}+b_i}$ is convex by affine precomposition into log-sum-exp.
+:::
+
+# [4.5]{.header-section-number} Sublevel sets and quasiconvexity
+
+::: {#prop:sublevel .thm-block .thm-proposition}
+**Proposition 4.5.1**. If $f$ is convex, every *$\alpha$-sublevel set* $C_\alpha=\left\{ \bm{x}\in\mathop{\mathrm{\mathbf{dom}}}f:f(\bm{x})\le\alpha \right\}$ is convex.
+:::
+
+The converse is false, which motivates a weaker notion.
+
+::: {.thm-block .thm-definition}
+**Definition 4.5.2** (Quasiconvex). $f$ is *quasiconvex* if every sublevel set $C_\alpha$ is convex; equivalently $f(\theta\bm{x}+(1-\theta)\bm{y})\le\max\{f(\bm{x}),f(\bm{y})\}$.
+:::
+
+Convex $\Rightarrow$ quasiconvex, not conversely: $f(x)=\sqrt{\left\lvert x \right\rvert}$ is quasiconvex (sublevel sets are intervals $[-\alpha^2,\alpha^2]$) but not convex. Linear-fractional functions $(\bm{a}^{\mathsf{T}}\bm{x}+b)/(\bm{c}^{\mathsf{T}}\bm{x}+d)$ are quasiconvex (indeed quasilinear). Quasiconvex problems are still tractable (e.g. by bisection on $\alpha$), though they lack some of the structure of convex ones.
+
+# [4.6]{.header-section-number} The conjugate function
+
+::: {.thm-block .thm-definition}
+**Definition 4.6.1** (Conjugate). The *conjugate* of $f$ is $f^\star(\bm{y})=\sup_{\bm{x}\in\mathop{\mathrm{\mathbf{dom}}}f}\big(\bm{y}^{\mathsf{T}}\bm{x}-f(\bm{x})\big).$
+:::
+
+As a pointwise supremum of affine functions of $\bm{y}$, $f^\star$ is *always convex*, regardless of $f$ ([Theorem 4.4.1](#thm:calculus)(iii)). Examples: the conjugate of $\tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{P}\bm{x}$ ($\bm{P}\succ 0$) is $\tfrac{1}{2}\bm{y}^{\mathsf{T}}\bm{P}^{-1}\bm{y}$; the conjugate of a norm is the indicator of the dual-norm unit ball. The conjugate is the bridge to Lagrangian duality (Chapter 6), where dual functions are built from conjugates.
+
+# [4.7]{.header-section-number} The watershed, proved
+
+We can now deliver the theorem promised in Chapter 1.
+
+::: {#thm:localglobal .thm-block .thm-theorem}
+**Theorem 4.7.1** (Local implies global). Consider $\mathop{\mathrm{minimize}}f_0(\bm{x})$ subject to $\bm{x}\in\mathcal X$, with $f_0$ convex and $\mathcal X$ convex. Then every locally optimal point is globally optimal, and the set of optimal points is convex.
+:::
+
+::: proof
+Let $\bm{x}$ be locally optimal: $f_0(\bm{x})\le f_0(\bm{z})$ for all feasible $\bm{z}$ with $\left\lVert \bm{z}-\bm{x} \right\rVert\le R$. Suppose, for contradiction, some feasible $\bm{y}$ has $f_0(\bm{y})<f_0(\bm{x})$; necessarily $\left\lVert \bm{y}-\bm{x} \right\rVert>R$. Take $\bm{z}=\theta\bm{y}+(1-\theta)\bm{x}$ with $\theta=\tfrac{R}{2\left\lVert \bm{y}-\bm{x} \right\rVert}\in(0,1)$. Then $\bm{z}$ is feasible ($\mathcal X$ convex), $\left\lVert \bm{z}-\bm{x} \right\rVert=R/2\le R$, and by convexity of $f_0$, $$f_0(\bm{z})\le\theta f_0(\bm{y})+(1-\theta)f_0(\bm{x})<f_0(\bm{x}),$$ contradicting local optimality. Hence $\bm{x}$ is global. Finally, the optimal set is $\left\{ \bm{x}\in\mathcal X:f_0(\bm{x})\le p^\star \right\}$, a sublevel set of a convex function intersected with $\mathcal X$, hence convex ([Proposition 4.5.1](#prop:sublevel)).
+:::
+
+This is why we spend so long on convexity: it converts the impossible-looking task of finding a *global* optimum into the local, checkable condition of [Corollary 4.2.2](#cor:stationary).
+
+# [4.8]{.header-section-number} Summary
+
+- A function is convex iff its epigraph is a convex set; differentiable convexity is the first-order (tangent-underestimator) condition [(4.2)](#eq:first), twice-differentiable convexity is $\nabla^2f\succeq 0$.
+
+- Build convex functions by *construction*: nonnegative sums, affine precomposition, pointwise supremum, scalar composition ([Theorem 4.4.1](#thm:calculus)).
+
+- Sublevel sets of convex functions are convex; quasiconvex functions relax this. The conjugate $f^\star$ is always convex and leads to duality.
+
+- For convex problems, *local optima are global* ([Theorem 4.7.1](#thm:localglobal)) --- the payoff of Chapters 3--4.
+
+Chapter 5 uses these functions to define the standard convex problem classes (LP, QP, SOCP, SDP) precisely; Chapter 6 develops duality via conjugates.

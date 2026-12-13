@@ -1,0 +1,65 @@
+---
+title: 'Chapter 3: Convex Sets'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} [short]{.badge .text-bg-success}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](03_convex_sets.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+The geometry behind tractable optimization. We define affine and convex sets, convex
+combinations, and the convex hull; catalogue the sets we model with (hyperplanes and halfspaces,
+balls and ellipsoids, polyhedra, simplexes); introduce **convex cones** — the nonnegative
+orthant, the second-order (Lorentz) cone, and the positive-semidefinite cone $\mathbb{S}^n_+$;
+list the **operations that preserve convexity** (intersection, affine images/preimages, sums);
+and state the **separating** and **supporting hyperplane** theorems that make duality possible.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Decide whether a set is **affine, convex, and/or a cone**, working from the definitions
+   (convex/affine/conic combinations).
+
+2. Recognize and describe the standard families — **hyperplanes, halfspaces, balls, ellipsoids,
+   polyhedra, simplexes, norm cones, and $\mathbb{S}^n_+$**.
+
+3. Use **convexity-preserving operations** (intersection, affine image/preimage, Cartesian
+   product, sum) to prove a set is convex without checking the definition directly.
+
+4. State and apply the **separating** and **supporting hyperplane** theorems, and explain why
+   they underlie Lagrangian duality (Ch. 6).
+
+## Prerequisites
+
+- Chapter 2 (norms, inner products, PSD matrices). Linear algebra fluency.
+- Python + NumPy/Matplotlib (+ SciPy `ConvexHull`) for the examples.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](03_convex_sets.ipynb){download="03_convex_sets.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/03-convex-sets/03_convex_sets.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 2 (Convex sets).

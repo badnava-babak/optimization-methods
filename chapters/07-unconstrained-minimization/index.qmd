@@ -1,0 +1,67 @@
+---
+title: 'Chapter 7: Unconstrained Minimization'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} [short]{.badge .text-bg-success}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](07_gradient_descent.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+The first **algorithms** chapter: how to actually compute a minimizer of a smooth convex
+function. We set up the **descent-method** framework, choose step sizes by **exact** and
+**backtracking (Armijo)** line search, analyze **gradient descent** and its **convergence rate**
+(★) — linear for strongly convex functions, governed by the **condition number** — and discuss
+**steepest descent** in a general norm and why conditioning makes gradient descent zig-zag. This
+motivates Newton's method in Chapter 8.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. State the unconstrained optimality condition and the **smoothness** ($L$) and **strong
+   convexity** ($m$) assumptions, and define the **condition number** $\kappa=L/m$.
+
+2. Implement a **descent method** with **backtracking line search** from scratch.
+3. Derive the **gradient-descent decrease** $f(x^+)\le f(x)-\tfrac{1}{2L}\|\nabla f(x)\|^2$ and
+   the **linear convergence rate** $(1-m/L)^k$ for strongly convex $f$ (★).
+
+4. Explain how the **condition number** controls convergence speed and produces **zig-zagging**,
+   and what **steepest descent** in a norm / preconditioning does about it.
+
+5. Choose sensible **stopping criteria** and apply gradient descent to least squares and logistic
+   regression.
+
+## Prerequisites
+
+- Chapters 2 (gradients/Hessians, Taylor, convergence rates) and 4 (convexity conditions).
+- Python + NumPy for the from-scratch implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](07_gradient_descent.ipynb){download="07_gradient_descent.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/07-unconstrained-minimization/07_gradient_descent.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 9 (Unconstrained minimization).
+- Nocedal & Wright, *Numerical Optimization*, Ch. 2–3.

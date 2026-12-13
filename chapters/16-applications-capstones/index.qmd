@@ -1,0 +1,66 @@
+---
+title: 'Chapter 16: Applications Capstones'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} [short]{.badge .text-bg-success}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](16_applications.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+The payoff chapter: real problems across the three course domains, each modeled as a convex
+program with the tools built earlier and solved in CVXPY. **Machine learning** — regularized
+regression, support vector machines, matrix completion. **Engineering / control / signal** —
+model-predictive control, FIR filter design, beamforming. **Finance** — mean–variance, **CVaR**,
+and index tracking. Each example names its problem class and connects back to the modeling
+workflow. These capstones seed the course project.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Formulate and solve an **SVM** (QP) and **matrix completion** (nuclear-norm) problem and
+   interpret the results.
+
+2. Design an **FIR filter** by convex optimization (minimax / Chebyshev) and read its frequency
+   response.
+
+3. Build a **CVaR** portfolio (LP via Rockafellar–Uryasev) and contrast it with mean–variance.
+4. Map each application to its **problem class** (LP/QP/SOCP/SDP) and the chapter that introduced
+   the method.
+
+5. Scope and execute an applied **optimization project** end to end.
+
+## Prerequisites
+
+- The whole course, especially Chapters 5 (problem classes), 10 (proximal/ℓ1), 15 (uncertainty).
+- Python + NumPy/CVXPY for the implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](16_applications.ipynb){download="16_applications.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/16-applications-capstones/16_applications.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 6–7 (approximation, statistical estimation).
+- Palomar, *Portfolio Optimization* (2025) — mean–variance, CVaR, index tracking.

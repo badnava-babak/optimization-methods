@@ -1,0 +1,106 @@
+---
+title: 'Chapter 7: Unconstrained Minimization'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Chapters 3--6 told us *what* an optimum is; now we compute one. This chapter develops the descent-method framework for minimizing a smooth convex function: how to pick a search direction, how to choose a step length by line search, and how fast gradient descent converges. The headline is that speed is governed by the *condition number* --- which is exactly what Newton's method (Chapter 8) will fix.
+:::
+
+# [7.1]{.header-section-number} Setup and assumptions
+
+We minimize $f:{\mathbb{R}}^n\to{\mathbb{R}}$, convex and differentiable, with $p^\star=\inf_{\bm{x}}f(\bm{x})$ attained at some $\bm{x}^\star$. The optimality condition is $\nabla f(\bm{x}^\star)={\bm{0}}$ (Chapter 4). An iterative method produces $\bm{x}_0,\bm{x}_1,\dots$ aiming at $\bm{x}^\star$. Two quantitative assumptions control how fast that is possible.
+
+::: {.thm-block .thm-definition}
+**Definition 7.1.1** (Smoothness and strong convexity). $f$ is *$L$-smooth* if $\nabla f$ is $L$-Lipschitz, $\left\lVert \nabla f(\bm{x})-\nabla f(\bm{y}) \right\rVert_2\le L\left\lVert \bm{x}-\bm{y} \right\rVert_2$; for twice-differentiable $f$ this is $\nabla^2f\preceq L\bm{I}$. It is *$m$-strongly convex* if $\nabla^2f\succeq m\bm{I}$ with $m>0$. Together, $$m\bm{I}\preceq\nabla^2f(\bm{x})\preceq L\bm{I},\qquad \kappa:=\frac{L}{m}\ge1$$ is the *condition number*.
+:::
+
+Two inequalities follow and are used constantly. From $L$-smoothness, the *descent lemma* []{#eq:descentlemma}$$f(\bm{y})\le f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}(\bm{y}-\bm{x})+\tfrac{L}{2}\left\lVert \bm{y}-\bm{x} \right\rVert_2^2;
+ \tag{7.1}$$ from $m$-strong convexity, the *PŁ-type bound* []{#eq:pl}$$f(\bm{x})-p^\star\le\tfrac{1}{2m}\left\lVert \nabla f(\bm{x}) \right\rVert_2^2 .
+ \tag{7.2}$$
+
+# [7.2]{.header-section-number} The descent-method framework
+
+::: center
+:::
+
+A descent direction guarantees $f$ decreases for small enough $t$ (first-order Taylor). The two design choices are the direction (this chapter: $-\nabla f$; next: the Newton direction) and the step size.
+
+# [7.3]{.header-section-number} Line search
+
+#### Exact line search.
+
+$t_k=\mathop{\mathrm{arg\,min}}_{t>0}f(\bm{x}_k+t\,\Delta\bm{x}_k)$. Optimal per step but usually too costly; useful for analysis (e.g. quadratics, where it is closed-form).
+
+#### Backtracking (Armijo) line search.
+
+Cheap and robust, the practical default. Given $\alpha\in(0,\tfrac12)$, $\beta\in(0,1)$: start at $t=1$ and while []{#eq:armijo}$$f(\bm{x}+t\,\Delta\bm{x})>f(\bm{x})+\alpha\,t\,\nabla f(\bm{x})^{\mathsf{T}}\Delta\bm{x},
+ \tag{7.3}$$ shrink $t\leftarrow\beta t$. The Armijo condition [(7.3)](#eq:armijo) demands a fraction $\alpha$ of the decrease predicted by the linear model; backtracking terminates because the descent lemma guarantees [(7.3)](#eq:armijo) holds once $t$ is small.
+
+# [7.4]{.header-section-number} Gradient descent
+
+The simplest choice is the negative gradient, $\Delta\bm{x}=-\nabla f(\bm{x})$ --- the steepest- descent direction in the Euclidean norm (Chapter 2).
+
+::: center
+:::
+
+::: {#thm:onestep .thm-block .thm-theorem}
+**Theorem 7.4.1** (One-step decrease). If $f$ is $L$-smooth, the fixed step $t=1/L$ gives $f(\bm{x}^+)\le f(\bm{x})-\tfrac{1}{2L}\left\lVert \nabla f(\bm{x}) \right\rVert_2^2 .$
+:::
+
+::: proof
+Put $\bm{y}=\bm{x}^+=\bm{x}-\tfrac1L\nabla f(\bm{x})$ in [(7.1)](#eq:descentlemma): $f(\bm{x}^+)\le f(\bm{x})-\tfrac1L\left\lVert \nabla f \right\rVert_2^2+\tfrac{L}{2}\cdot\tfrac1{L^2}\left\lVert \nabla
+f \right\rVert_2^2=f(\bm{x})-\tfrac1{2L}\left\lVert \nabla f \right\rVert_2^2$.
+:::
+
+::: {#thm:linrate .thm-block .thm-theorem}
+**Theorem 7.4.2** (Linear convergence, strongly convex $\bigstar$). If $f$ is $m$-strongly convex and $L$-smooth, gradient descent with step $1/L$ satisfies $$f(\bm{x}_k)-p^\star\le\Big(1-\tfrac{m}{L}\Big)^k\big(f(\bm{x}_0)-p^\star\big)
+  =\Big(1-\tfrac1\kappa\Big)^k\big(f(\bm{x}_0)-p^\star\big).$$
+:::
+
+::: proof
+Subtract $p^\star$ from [Theorem 7.4.1](#thm:onestep) and apply [(7.2)](#eq:pl), $\left\lVert \nabla f(\bm{x}) \right\rVert_2^2\ge2m\,(f(\bm{x})-p^\star)$: $f(\bm{x}^+)-p^\star\le(f(\bm{x})-p^\star)-\tfrac1{2L}\cdot2m(f(\bm{x})-p^\star)
+  =(1-\tfrac{m}{L})(f(\bm{x})-p^\star).$ Iterating gives the bound.
+:::
+
+This is *linear* (geometric) convergence: the error shrinks by a constant factor $1-1/\kappa$ each step. To reach accuracy $\varepsilon$ takes $O(\kappa\log(1/\varepsilon))$ iterations --- **proportional to the condition number**. For merely convex (not strongly convex) $L$-smooth $f$, the rate degrades to the sublinear $f(\bm{x}_k)-p^\star=O(L/k)$.
+
+# [7.5]{.header-section-number} Conditioning and steepest descent
+
+The factor $1/\kappa$ is the whole story. When $\kappa$ is large the sublevel sets are elongated ellipsoids, the negative gradient points across the valley rather than along it, and the iterates *zig-zag*, taking many steps ([Figure 7.1](#fig:zigzag)). When $\kappa=1$ (spherical level sets) gradient descent reaches the optimum in one step.
+
+::: {#fig:zigzag .course-figure}
+<figure data-latex-placement="ht">
+<img src="fig/tikz-1.svg" />
+<figcaption><strong>Figure 7.1:</strong> Gradient descent on an ill-conditioned quadratic (<span class="math inline"><em>κ</em> ≫ 1</span>): the steps cross the narrow valley repeatedly, converging slowly.</figcaption>
+</figure>
+:::
+
+#### Steepest descent in a norm.
+
+More generally, the steepest-descent direction with respect to a norm $\left\lVert \cdot \right\rVert$ is $\Delta\bm{x}=\mathop{\mathrm{arg\,min}}\left\{ \nabla f(\bm{x})^{\mathsf{T}}\bm{v}:\left\lVert \bm{v} \right\rVert\le 1 \right\}$. The Euclidean norm gives gradient descent; the $\ell_1$ norm gives a coordinate step; the quadratic norm $\left\lVert \bm{v} \right\rVert_{\bm{P}}=(\bm{v}^{\mathsf{T}}\bm{P}\bm{v})^{1/2}$ gives the *preconditioned* gradient $-\bm{P}^{-1}\nabla f$. Choosing $\bm{P}\approx\nabla^2f$ makes the problem look well-conditioned --- the idea Newton's method takes to its limit (Chapter 8).
+
+# [7.6]{.header-section-number} Practical notes
+
+- **Stopping.** Stop when $\left\lVert \nabla f(\bm{x}_k) \right\rVert_2\le\varepsilon$; by [(7.2)](#eq:pl) this bounds the suboptimality $f(\bm{x}_k)-p^\star\le\varepsilon^2/(2m)$.
+
+- **Scaling.** Rescaling variables (or preconditioning) to equalize curvature dramatically lowers $\kappa$ and is often the cheapest speedup available.
+
+- **Backtracking parameters.** $\alpha\approx0.01$--$0.3$, $\beta\approx0.5$ work well and need no knowledge of $L$.
+
+# [7.7]{.header-section-number} Summary
+
+- Descent methods iterate $\bm{x}_{k+1}=\bm{x}_k+t_k\Delta\bm{x}_k$ with a descent direction and a line-searched step; *backtracking* is the practical default.
+
+- Gradient descent ($\Delta\bm{x}=-\nabla f$) decreases $f$ by $\tfrac1{2L}\left\lVert \nabla
+          f \right\rVert^2$ per step ([Theorem 7.4.1](#thm:onestep)) and converges *linearly* at rate $1-1/\kappa$ for strongly convex $f$ ([Theorem 7.4.2](#thm:linrate)).
+
+- Convergence speed is governed by the **condition number** $\kappa=L/m$; large $\kappa$ causes zig-zagging. Steepest descent in a quadratic norm / preconditioning attacks this.
+
+Chapter 8 introduces Newton's method, which uses the Hessian to become *affine-invariant* --- convergence independent of $\kappa$, and ultimately quadratic.

@@ -1,0 +1,45 @@
+---
+title: 'Problem Set 2: Mathematical Background ★'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/02_math_background.ipynb`.*
+
+# Problem 1: Norm inequalities {#problem-1-norm-inequalities .unnumbered}
+
+For $\bm{x}\in{\mathbb{R}}^n$ prove $$\left\lVert \bm{x} \right\rVert_\infty\le\left\lVert \bm{x} \right\rVert_2\le\left\lVert \bm{x} \right\rVert_1\le\sqrt n\,\left\lVert \bm{x} \right\rVert_2 .$$ Which inequalities are tight, and for which $\bm{x}$?
+
+# Problem 2: Positive semidefiniteness {#problem-2-positive-semidefiniteness .unnumbered}
+
+Let $\bm{A}\in{\mathbb{R}}^{m\times n}$ and $\bm{M}\in{\mathbb{S}}^n$.
+
+(a) Show $\bm{A}^{\mathsf{T}}\bm{A}\succeq 0$, and that $\bm{A}^{\mathsf{T}}\bm{A}\succ 0$ iff $\bm{A}$ has full column rank.
+
+(b) Show that if $\bm{M}\succeq 0$ then every diagonal entry $M_{ii}\ge0$.
+
+(c) Give a symmetric $2\times2$ matrix with nonnegative diagonal that is *not* PSD, and exhibit a vector certifying it.
+
+# Problem 3: Gradients, Hessians, minimizers {#problem-3-gradients-hessians-minimizers .unnumbered}
+
+Compute $\nabla f$ and $\nabla^2f$, and find the minimizer where it exists.
+
+(a) $f(\bm{x})=\tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{Q}\bm{x}-\bm{b}^{\mathsf{T}}\bm{x}$, with $\bm{Q}\succ 0$.
+
+(b) Ridge: $f(\bm{x})=\tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\tfrac{\lambda}{2}\left\lVert \bm{x} \right\rVert_2^2$, $\lambda>0$. Show the minimizer is unique and give it in closed form.
+
+# Problem 4: Taylor & existence {#problem-4-taylor-existence .unnumbered}
+
+(a) Write the second-order Taylor expansion of $f(x_1,x_2)=x_1^2+x_1x_2+x_2^2$ at the origin. Why is the remainder exactly zero?
+
+(b) Let $\bm{Q}\succ 0$. Show $f(\bm{x})=\bm{x}^{\mathsf{T}}\bm{Q}\bm{x}-\bm{b}^{\mathsf{T}}\bm{x}$ is *coercive*, and conclude it attains a minimum.
+
+(c) Give a continuous function on an unbounded set with finite infimum but *no* minimizer.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) For random $\bm{A}\in{\mathbb{R}}^{12\times5}$, $\bm{b}$, and $\lambda=1$, verify your ridge gradient from Problem 3(b) against a central finite-difference gradient (report the max error), and confirm $\nabla^2f=\bm{A}^{\mathsf{T}}\bm{A}+\lambda{\bm{I}}\succ 0$ via its eigenvalues.
+
+(b) Implement Newton's iteration $x_{k+1}=\tfrac{1}{2}\!\big(x_k+a/x_k\big)$ for $\sqrt a$ (here $a=3$). Tabulate the error $e_k=\left\lvert x_k-\sqrt a \right\rvert$ and the ratio $e_{k+1}/e_k^2$; verify it approaches a finite constant, confirming *quadratic* convergence.

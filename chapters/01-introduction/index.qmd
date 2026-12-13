@@ -1,0 +1,71 @@
+---
+title: 'Chapter 1: Introduction & Optimization Modeling'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} [short]{.badge .text-bg-success}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](01_intro_cvxpy.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+What a mathematical optimization problem is and how to build one. We define the standard form
+(objective, constraints, feasible set, optimal value/point), survey the main problem classes
+(LP, QP, SOCP, SDP, convex vs. nonconvex, continuous vs. integer) and why **convexity** is the
+dividing line between "solvable" and "hard," lay out the **modeling workflow** from a real
+problem to a solved-and-interpreted result, and write our first models in **CVXPY**. Motivating
+examples are drawn from machine learning, engineering/control, and finance.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Translate a real decision problem into the **standard form** of a mathematical optimization
+   problem, naming the objective, constraints, and variables.
+
+2. Define and identify the **feasible set, optimal value, optimal points**, and recognize
+   **infeasible** and **unbounded** problems and the local-vs-global distinction.
+
+3. **Classify** a given problem (LP, QP, QCQP, SOCP, SDP; convex/nonconvex; continuous/integer)
+   and explain why convexity is the key watershed.
+
+4. Apply the **modeling workflow**: real problem → mathematical model → solver → interpretation
+   and validation.
+
+5. Formulate and solve basic problems in **CVXPY** (a linear program, least squares/ridge, a
+   mean–variance portfolio, a minimum-energy control problem).
+
+## Prerequisites
+
+- Linear algebra: vectors, matrices, norms, inner products (see Ch. 2 ★ refresher).
+- Multivariable calculus: gradients (used lightly here).
+- Python + NumPy; the `uv` environment (`uv sync`, then `uv run …`).
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](01_intro_cvxpy.ipynb){download="01_intro_cvxpy.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/01-introduction/01_intro_cvxpy.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 1 (Introduction).
+- Nocedal & Wright, *Numerical Optimization*, Ch. 1.
+- Diamond & Boyd, *CVXPY* (JMLR 2016) — modeling-language reference.

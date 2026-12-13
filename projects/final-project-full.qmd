@@ -1,0 +1,58 @@
+---
+title: Final Project — Comprehensive Version
+---
+
+**Optimization Methods and Their Applications**
+
+## Goal
+Carry one **real** problem through the entire course pipeline: formulate it as a mathematical
+optimization problem, **recognize its convex class**, solve it (with CVXPY and/or a from-scratch
+algorithm), and analyze, validate, and present the results. The project should demonstrate the
+full modeling workflow of Chapter 1 — variables → objective/constraints → class → solve →
+interpret — at a depth beyond the per-chapter problem sets.
+
+## Choosing a problem
+Pick a problem you care about; the Chapter 16 capstones are templates to build on. Strong projects
+go beyond a template by adding **real data**, **scale** (a first-order or stochastic method from
+Ch. 10–12), **uncertainty** (robust/CVaR from Ch. 15), or a **discrete** element (Ch. 13).
+
+- **Machine learning** — sparse/regularized regression on a real dataset (Ch. 10); an SVM or
+  logistic model trained with your own SGD/Newton (Ch. 7–8, 11); matrix completion for a
+  recommender (Ch. 16); a custom training objective solved with proximal/stochastic methods.
+
+- **Engineering / control / signal** — model-predictive control of a dynamical system (Ch. 16);
+  FIR/IIR filter or array (beamformer) design (Ch. 5, 16); optimal power/resource allocation;
+  trajectory optimization.
+
+- **Finance** — mean–variance, **CVaR**, or robust portfolio optimization (Ch. 15–16); **index
+  tracking** with sparsity or a cardinality constraint (Ch. 10, 13); risk-parity allocation.
+  *(The `portfolio-optimization` skill and its references are useful here.)*
+
+## Expectations
+
+- A correct, clearly-stated **formulation** with the problem class identified and justified.
+- An appropriate **method**: CVXPY for convex modeling, and/or a from-scratch implementation where
+  the course emphasized one (gradient/Newton/proximal/ADMM/branch-and-bound).
+
+- **Analysis**: sensitivity/duals where relevant, comparison to a baseline, and an honest
+  discussion of limitations (e.g., estimation error, nonconvexity, scale).
+
+## Milestones
+
+1. **Proposal** (end of Semester I) — problem statement, data source, intended formulation and
+   methods, success criteria. (~2 pages)
+
+2. **Report + code** — written report (modeling, method, results, analysis) and a runnable
+   Jupyter notebook reproducing all results in the `uv` environment (`uv run …`).
+
+3. **Presentation** (final week) — short talk + Q&A.
+
+## Grading rubric (35% of course grade)
+
+| Criterion | Weight |
+|-----------|-------:|
+| Problem formulation & modeling rigor | 25% |
+| Correct, appropriate method & implementation | 25% |
+| Results, analysis & interpretation | 25% |
+| Reproducibility (code runs end-to-end) | 10% |
+| Report clarity & presentation | 15% |

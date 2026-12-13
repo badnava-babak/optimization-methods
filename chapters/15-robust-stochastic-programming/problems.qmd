@@ -1,0 +1,43 @@
+---
+title: 'Problem Set 15: Robust & Stochastic Programming'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/15_uncertainty.ipynb`.*
+
+# Problem 1: Robust counterparts {#problem-1-robust-counterparts .unnumbered}
+
+For the uncertain constraint $\bm{a}^{\mathsf{T}}\bm{x}\le b$, $\bm{a}\in\mathcal U$, derive the deterministic robust counterpart $\sup_{\bm{a}\in\mathcal U}\bm{a}^{\mathsf{T}}\bm{x}\le b$ for:
+
+(a) box $\mathcal U=\left\{ \bar{\bm{a}}+\mathop{\mathrm{\mathbf{diag}}}(\bm{\delta})\bm{u}:\left\lVert \bm{u} \right\rVert_\infty\le 1 \right\}$;
+
+(b) ellipsoidal $\mathcal U=\left\{ \bar{\bm{a}}+\bm{P}\bm{u}:\left\lVert \bm{u} \right\rVert_2\le\rho \right\}$.
+
+What problem class does each counterpart give?
+
+# Problem 2: Chance constraint $\to$ SOCP {#problem-2-chance-constraint-to-socp .unnumbered}
+
+Let $\bm{a}\sim\mathcal N(\bar{\bm{a}},\bm{\Sigma})$. Derive the deterministic equivalent of ${\mathbb{P}}(\bm{a}^{\mathsf{T}}\bm{x}\le b)\ge1-\varepsilon$ and state when it is convex. How does it relate to Problem 1(b)?
+
+# Problem 3: Newsvendor & SAA {#problem-3-newsvendor-saa .unnumbered}
+
+Order $q\ge0$ before random demand $D$ (cdf $F$); pay $h$ per leftover unit and $p$ per unit of unmet demand.
+
+(a) Show the expected cost is minimized at $q^\star=F^{-1}\!\big(\tfrac{p}{p+h}\big)$.
+
+(b) Describe the sample-average approximation and why it is a convex program.
+
+# Problem 4: Robust vs. stochastic {#problem-4-robust-vs.-stochastic .unnumbered}
+
+Contrast robust and stochastic programming on: (i) what information each needs, (ii) what guarantee each gives, and (iii) conservatism. Define the *price of robustness*.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Solve a mean--variance portfolio with ellipsoidal uncertainty in $\bm{\mu}$ for $\rho=0$ (nominal) and $\rho>0$ (robust); compare the concentration (e.g. Herfindahl $\sum_i w_i^2$ or number of assets held).
+
+(b) Solve a Gaussian chance-constrained problem as an SOCP and verify by Monte Carlo that the empirical violation probability is $\le\varepsilon$.
+
+(c) Solve the newsvendor problem by SAA for increasing $N$ and show convergence to the analytic $q^\star$.

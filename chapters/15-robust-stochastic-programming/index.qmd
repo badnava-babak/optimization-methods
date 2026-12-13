@@ -1,0 +1,69 @@
+---
+title: 'Chapter 15: Robust & Stochastic Programming'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](15_uncertainty.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+Real data is uncertain — estimated returns are noisy, demand is random — and a solver returns the
+optimum of *the model you give it*. This chapter covers the two paradigms for optimizing under
+uncertainty: **robust optimization** (protect against the worst case over an uncertainty set,
+yielding tractable SOCP/SDP counterparts) and **stochastic programming** (optimize expected cost,
+with **chance constraints** and **scenario/sample-average** methods). The running examples are
+robust portfolios (finance) and a newsvendor (operations), tying back to the "garbage in, garbage
+out" warning of Chapter 1.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Model uncertainty with **box, ellipsoidal, and polyhedral** uncertainty sets and form the
+   **robust counterpart** of a linear constraint.
+
+2. Show that an **ellipsoidal** robust linear constraint becomes a **second-order cone**
+   constraint, and apply it to a **robust portfolio**.
+
+3. Convert a Gaussian **chance constraint** $\mathbb P(a^\top x\le b)\ge1-\varepsilon$ into its
+   deterministic **SOCP** equivalent.
+
+4. Formulate a **two-stage stochastic program** and the **sample-average approximation (SAA) /
+   scenario** method, and derive the newsvendor optimal order.
+
+5. Discuss the **price of robustness** and choose between robust and stochastic models.
+
+## Prerequisites
+
+- Chapter 5 (SOCP, robust LP), Chapter 6 (duality), Chapter 2 (probability).
+- Python + NumPy/SciPy/CVXPY for the implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](15_uncertainty.ipynb){download="15_uncertainty.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/15-robust-stochastic-programming/15_uncertainty.ipynb) |
+
+## Reading
+
+- Ben-Tal, El Ghaoui & Nemirovski, *Robust Optimization*.
+- Birge & Louveaux, *Introduction to Stochastic Programming*.

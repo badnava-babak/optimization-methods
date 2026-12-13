@@ -1,0 +1,43 @@
+---
+title: 'Problem Set 10: First-Order & Proximal Methods'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/10_proximal.ipynb`.*
+
+# Problem 1: Subgradients {#problem-1-subgradients .unnumbered}
+
+Compute the subdifferential and state the optimality condition.
+
+(a) $f(x)=\left\lvert x \right\rvert$ on ${\mathbb{R}}$.
+
+(b) $f(\bm{x})=\left\lVert \bm{x} \right\rVert_1$ on ${\mathbb{R}}^n$.
+
+(c) $f(\bm{x})=\max_i x_i$ on ${\mathbb{R}}^n$.
+
+# Problem 2: Proximal operators {#problem-2-proximal-operators .unnumbered}
+
+(a) Derive $\mathop{\mathrm{\mathbf{prox}}}_{\tau\left\lvert \cdot \right\rvert}(v)=\mathcal S_\tau(v)=\mathop{\mathrm{\mathbf{sign}}}(v)\max(\left\lvert v \right\rvert-\tau,0)$.
+
+(b) Show that for the indicator $\mathcal I_{\mathcal C}$ of a convex set, $\mathop{\mathrm{\mathbf{prox}}}_{\mathcal I_{\mathcal C}}(\bm{v})=\Pi_{\mathcal C}(\bm{v})$, the Euclidean projection.
+
+# Problem 3: Proximal-gradient optimality {#problem-3-proximal-gradient-optimality .unnumbered}
+
+For $F=f+g$ ($f$ differentiable, $g$ convex), prove that $\bm{x}^\star=\mathop{\mathrm{\mathbf{prox}}}_{tg}\big(\bm{x}^\star-t\nabla f(\bm{x}^\star)\big)$ holds iff ${\bm{0}}\in\nabla f(\bm{x}^\star)+\mathop{\mathrm{\partial}}g(\bm{x}^\star)$.
+
+# Problem 4: Rates & the LASSO {#problem-4-rates-the-lasso .unnumbered}
+
+(a) State the convergence rates of ISTA and FISTA for a convex composite problem, and explain in one sentence why FISTA is preferred.
+
+(b) For the LASSO $\tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{x} \right\rVert_1$, identify the smooth part $f$, its gradient, the Lipschitz constant $L$, and the nonsmooth part $g$ with its prox.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Implement ISTA and FISTA for the LASSO. Plot $F(\bm{x}_k)-F^\star$ (log scale, $F^\star$ from CVXPY) for both and confirm FISTA's faster decay.
+
+(b) Generate a $k$-sparse $\bm{x}_{\text{true}}$ with $m<n$ noisy measurements and report how much of the support FISTA recovers.
+
+(c) Implement projection onto the probability simplex and use projected gradient to solve a simplex-constrained least squares; check it matches CVXPY.

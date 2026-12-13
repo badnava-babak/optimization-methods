@@ -1,0 +1,53 @@
+---
+title: 'Problem Set 4: Convex Functions'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/04_convex_functions.ipynb`.*
+
+# Problem 1: Convex, concave, or neither? {#problem-1-convex-concave-or-neither .unnumbered}
+
+Classify each function and justify with a first- or second-order condition.
+
+(a) $f(x)=x^3$ on ${\mathbb{R}}$.
+
+(b) $f(x)=e^{x}+e^{-x}$ on ${\mathbb{R}}$.
+
+(c) $f(x_1,x_2)=x_1^2/x_2$ on $\left\{ x_2>0 \right\}$.
+
+(d) $f(x)=\sqrt{x}$ on ${\mathbb{R}}_{++}$.
+
+# Problem 2: Convexity by construction {#problem-2-convexity-by-construction .unnumbered}
+
+Prove each is convex using the convexity calculus (not the definition).
+
+(a) $f(\bm{x})=\max_{i=1,\dots,m}(\bm{a}_i^{\mathsf{T}}\bm{x}+b_i)$.
+
+(b) $f(\bm{x})=\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{x} \right\rVert_1$, $\lambda\ge0$.
+
+(c) $f(\bm{x})=\log\sum_{i=1}^m e^{\bm{a}_i^{\mathsf{T}}\bm{x}+b_i}$.
+
+# Problem 3: First-order condition {#problem-3-first-order-condition .unnumbered}
+
+(a) Using the first-order condition $f(\bm{y})\ge f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}(\bm{y}-\bm{x})$, prove that if $f$ is convex and $\nabla f(\bm{x}^\star)={\bm{0}}$ then $\bm{x}^\star$ is a global minimizer.
+
+(b) Prove that a *strictly* convex function has at most one global minimizer.
+
+# Problem 4: Sublevel sets & quasiconvexity {#problem-4-sublevel-sets-quasiconvexity .unnumbered}
+
+(a) Prove every sublevel set $C_\alpha=\left\{ \bm{x}\in\mathop{\mathrm{\mathbf{dom}}}f:f(\bm{x})\le\alpha \right\}$ of a convex $f$ is convex.
+
+(b) Show the linear-fractional function $g(\bm{x})=\dfrac{\bm{a}^{\mathsf{T}}\bm{x}+b}{\bm{c}^{\mathsf{T}}\bm{x}+d}$ on $\left\{ \bm{c}^{\mathsf{T}}\bm{x}+d>0 \right\}$ is quasiconvex by showing each sublevel set is a halfspace.
+
+(c) Give a function that is quasiconvex but not convex, and justify both claims.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) For a random PSD $\bm{P}$ build $f(\bm{x})=\tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{P}\bm{x}$. Verify (i) the second-order condition (eigenvalues of $\bm{P}$ are $\ge0$) and (ii) the first-order inequality $f(\bm{y})\ge f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}(\bm{y}-\bm{x})$ on many random pairs.
+
+(b) Verify numerically the log-sum-exp bounds $\max_i x_i\le \log\sum_i e^{x_i}\le \max_i x_i+\log n$ over random $\bm{x}\in{\mathbb{R}}^n$.
+
+(c) In CVXPY, check the curvature (`.is_convex()`, `.is_concave()`) of `cp.sum_squares`, `cp.log_sum_exp`, and `cp.sqrt`, and solve $\mathop{\mathrm{minimize}}_{\bm{x}}\ \log\sum_i e^{x_i}$ s.t. ${\bm{1}}^{\mathsf{T}}\bm{x}=1$.

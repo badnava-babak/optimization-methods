@@ -1,0 +1,71 @@
+---
+title: 'Chapter 6: Duality & Optimality'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} [short]{.badge .text-bg-success}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](06_duality.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+Every optimization problem has a companion **dual** problem that supplies lower bounds,
+optimality **certificates**, and **sensitivity** information. We build the **Lagrangian** and the
+**dual function**, prove **weak duality** (the dual always bounds the primal) and state **strong
+duality** under **Slater's condition**, derive the **KKT conditions** (the central optimality
+test — necessary and sufficient for convex problems), and interpret dual variables as **shadow
+prices**. This ties together the separating-hyperplane geometry of Chapter 3 and the conjugate of
+Chapter 4.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Form the **Lagrangian** and **dual function** of a constrained problem and explain why the
+   dual function is always concave.
+
+2. State and prove **weak duality** ($d^\star\le p^\star$), define the **duality gap**, and state
+   **strong duality** under **Slater's condition**.
+
+3. Derive the dual of an **LP** and a **QP**, and read dual variables as **shadow prices**
+   (sensitivity of $p^\star$ to constraint perturbations).
+
+4. Write the **KKT conditions** (stationarity, primal/dual feasibility, complementary slackness)
+   and use them to certify or compute an optimum.
+
+5. Use a dual-feasible point as a **lower-bound certificate** and complementary slackness to
+   identify active constraints.
+
+## Prerequisites
+
+- Chapters 3–5 (convex sets/separating hyperplanes, convex functions/conjugates, problem
+  classes). Chapter 1 shadow-price preview.
+
+- Python + NumPy/CVXPY for the examples.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](06_duality.ipynb){download="06_duality.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/06-duality/06_duality.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 5 (Duality).

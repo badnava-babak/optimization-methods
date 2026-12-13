@@ -1,0 +1,68 @@
+---
+title: 'Chapter 4: Convex Functions'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} [short]{.badge .text-bg-success}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](04_convex_functions.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+The other half of the convexity story: convex **functions**. We define convexity (and strict
+convexity, concavity), characterize it by the **first-order** (tangent underestimator) and
+**second-order** ($\nabla^2 f\succeq 0$) conditions, build a catalogue of convex functions and
+the **operations that preserve convexity** (nonnegative sums, affine composition, pointwise
+supremum, scalar composition), and introduce **sublevel sets / quasiconvexity** and the
+**conjugate function**. With these tools we finally **prove** the Chapter-1 claim that for a
+convex problem every local minimum is global.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. State the definition of a convex function and the **epigraph** characterization, and verify
+   convexity via the **first-** and **second-order** conditions.
+
+2. Recognize the standard convex functions (affine, quadratics with $P\succeq0$, norms,
+   exponential, log-sum-exp, negative entropy) and their concave counterparts.
+
+3. Prove a function convex by **construction** — nonnegative weighted sums, composition with an
+   affine map, pointwise maximum/supremum, and the scalar composition rules.
+
+4. Use **sublevel sets** and recognize **quasiconvex** functions; compute and interpret a
+   **conjugate** $f^\*$.
+
+5. Prove that **local minima are global** for convex problems (the Ch. 1 watershed theorem).
+
+## Prerequisites
+
+- Chapter 2 (gradients, Hessians, PSD) and Chapter 3 (convex sets, epigraphs).
+- Python + NumPy/Matplotlib (+ CVXPY) for the examples.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](04_convex_functions.ipynb){download="04_convex_functions.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/04-convex-functions/04_convex_functions.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 3 (Convex functions).

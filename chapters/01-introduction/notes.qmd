@@ -1,0 +1,195 @@
+---
+title: 'Chapter 1: Introduction & Optimization Modeling'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Optimization is the mathematics of making the best decision subject to limits. This chapter defines what an optimization problem *is*, fixes the standard form and the language of feasibility and optimality, surveys the main problem classes and the role of convexity, lays out the modeling workflow we will use all course, and writes our first models in CVXPY. Running examples come from machine learning, engineering/control, and finance.
+:::
+
+# [1.1]{.header-section-number} What is optimization?
+
+An *optimization problem* asks: among all decisions we are allowed to make, which one is best? Three ingredients recur in every application:
+
+- **Decision variables** --- the quantities we get to choose, collected in a vector $\bm{x}\in{\mathbb{R}}^n$.
+
+- **An objective** --- a function $f_0(\bm{x})$ measuring how good a decision is (cost to minimize, or utility to maximize).
+
+- **Constraints** --- the limits that make a decision *admissible*: budgets, physical laws, capacities, logical requirements.
+
+The same structure appears across the domains we emphasize in this course:
+
+- **Machine learning / data.** Choose model parameters $\bm{x}$ to fit data: minimize a loss (plus a regularizer that encodes prior structure).
+
+- **Engineering, control, and signal processing.** Choose a control input or a filter $\bm{x}$ to make a system behave well (reach a target, minimize energy) subject to dynamics and hardware limits.
+
+- **Finance.** Choose a portfolio $\bm{x}$ of asset weights to trade off expected return against risk subject to a budget and exposure limits.
+
+The art is *modeling*: turning a vague real-world goal into a precise problem of this form. The science is *recognizing* the resulting problem's structure so we can solve it reliably.
+
+# [1.2]{.header-section-number} The standard form
+
+::: {#def:standard .thm-block .thm-definition}
+**Definition 1.2.1** (Optimization problem). A mathematical optimization problem in *standard form* is []{#eq:standard}$$\begin{aligned}
+    \mathop{\mathrm{minimize}}_{\bm{x}\in{\mathbb{R}}^n}\quad & f_0(\bm{x}) \\
+    \text{subject to}\quad\; & f_i(\bm{x}) \le 0, && i=1,\dots,m,\\
+          & h_j(\bm{x}) = 0,   && j=1,\dots,p,
+  \end{aligned}
+ \tag{1.1}$$ where $f_0$ is the *objective* (or cost) function, the $f_i$ are *inequality constraint* functions, and the $h_j$ are *equality constraint* functions. The vector $\bm{x}$ is the *optimization variable*.
+:::
+
+The *domain* of the problem is $\mathcal{D}=\mathop{\mathrm{\mathbf{dom}}}f_0 \cap \bigcap_i \mathop{\mathrm{\mathbf{dom}}}f_i \cap \bigcap_j
+\mathop{\mathrm{\mathbf{dom}}}h_j$, the set of points where every function is defined. A point $\bm{x}\in\mathcal D$ is *feasible* if it satisfies all constraints; the set of feasible points is the *feasible set* $$\mathcal{X} \;=\; \left\{ \bm{x}\in\mathcal D : f_i(\bm{x})\le 0,\ i=1,\dots,m,\ \ h_j(\bm{x})=0,\ j=1,\dots,p \right\}.$$
+
+::: {.thm-block .thm-definition}
+**Definition 1.2.2** (Optimal value and optimal points). The *optimal value* of [(1.1)](#eq:standard) is $$p^\star \;=\; \inf\left\{ f_0(\bm{x}) : \bm{x}\in\mathcal X \right\}.$$ A feasible $\bm{x}^\star$ with $f_0(\bm{x}^\star)=p^\star$ is an *optimal point* (or *solution*); the set of all such points is the *optimal set*.
+:::
+
+Two boundary conventions make $p^\star$ always well defined:
+
+- if the problem is **infeasible** ($\mathcal X=\varnothing$), then $p^\star=+\infty$;
+
+- if it is **unbounded below** (feasible points drive $f_0\to-\infty$), then $p^\star=-\infty$.
+
+An optimal point need not exist even when $p^\star$ is finite (e.g. $\mathop{\mathrm{minimize}}\, e^{-x}$ has $p^\star=0$, attained by no $x$). *Maximization* is handled by minimizing the negative: $\mathop{\mathrm{maximize}}\, f_0 \equiv \mathop{\mathrm{minimize}}\, (-f_0)$, with optimal value $-p^\star$.
+
+::: {.thm-block .thm-definition}
+**Definition 1.2.3** (Local vs. global). A feasible point $\bm{x}$ is *globally optimal* if $f_0(\bm{x})=p^\star$. It is *locally optimal* if there is $R>0$ such that $f_0(\bm{x})\le f_0(\bm{z})$ for every feasible $\bm{z}$ with $\left\lVert \bm{z}-\bm{x} \right\rVert\le R$.
+:::
+
+Whether "locally optimal" implies "globally optimal" is *the* central question of the course. For *convex* problems the two coincide; in general they do not.
+
+# [1.3]{.header-section-number} A gallery of models
+
+Each example below is written in the standard form of [Definition 1.2.1](#def:standard).
+
+::: {#ex:ls .thm-block .thm-example}
+**Example 1.3.1** (Least squares --- ML). Given $\bm{A}\in{\mathbb{R}}^{m\times n}$ and $\bm{b}\in{\mathbb{R}}^m$, fit a linear model by minimizing squared error: $\mathop{\mathrm{minimize}}_{\bm{x}}\ \left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2 .$ There are no constraints ($\mathcal X={\mathbb{R}}^n$); the objective is a convex quadratic. This is the workhorse of regression and has the closed-form solution $\bm{x}^\star=(\bm{A}^{\mathsf{T}}\bm{A})^{-1}\bm{A}^{\mathsf{T}}\bm{b}$ when $\bm{A}$ has full column rank.
+:::
+
+::: {#ex:lp .thm-block .thm-example}
+**Example 1.3.2** (Linear program --- resource allocation). Produce quantities $\bm{x}\ge{\bm{0}}$ of $n$ goods to maximize profit $\bm{c}^{\mathsf{T}}\bm{x}$ subject to resource limits $\bm{A}\bm{x}\le\bm{b}$: $$\mathop{\mathrm{maximize}}_{\bm{x}}\ \bm{c}^{\mathsf{T}}\bm{x}
+  \quad\text{subject to}\quad\ \bm{A}\bm{x}\le\bm{b},\ \ \bm{x}\ge{\bm{0}}.$$ Objective and constraints are all affine: a *linear program*.
+:::
+
+::: {#ex:portfolio .thm-block .thm-example}
+**Example 1.3.3** (Mean--variance portfolio --- finance). With expected returns $\bm{\mu}\in{\mathbb{R}}^n$ and covariance $\bm{\Sigma}\succeq 0$, choose fully-invested, long-only weights to trade return against risk with aversion $\gamma>0$: $$\mathop{\mathrm{maximize}}_{\bm{w}}\ \bm{\mu}^{\mathsf{T}}\bm{w} - \tfrac{\gamma}{2}\,\bm{w}^{\mathsf{T}}\bm{\Sigma}\bm{w}
+  \quad\text{subject to}\quad\ {\bm{1}}^{\mathsf{T}}\bm{w}=1,\ \ \bm{w}\ge{\bm{0}}.$$ The objective is concave (we maximize), the constraints affine: a *quadratic program*.
+:::
+
+::: {#ex:control .thm-block .thm-example}
+**Example 1.3.4** (Minimum-energy control --- engineering). A discrete linear system $\bm{x}_{t+1}=\bm{A}\bm{x}_t+\bm{B}\bm{u}_t$ starts at $\bm{x}_0$. Choose inputs $\bm{u}_0,\dots,\bm{u}_{N-1}$ of least total energy that drive the state to a target $\bm{x}_\star$ at time $N$: $$\mathop{\mathrm{minimize}}_{\bm{u}_0,\dots,\bm{u}_{N-1}}\ \sum_{t=0}^{N-1}\left\lVert \bm{u}_t \right\rVert_2^2
+  \quad\text{subject to}\quad\ \bm{x}_N=\bm{x}_\star ,$$ where the terminal-state equality is linear in the inputs. A convex quadratic objective with affine equality constraints --- again a QP.
+:::
+
+These look different but share a structure; the next section gives the vocabulary for it.
+
+# [1.4]{.header-section-number} Problem classes and the role of convexity
+
+We classify problems by the form of $f_0$, the $f_i$, and the $h_j$. The most important families, from most to least structured:
+
+- **Linear program (LP):** $f_0$ affine, all constraints affine ([Example 1.3.2](#ex:lp)).
+
+- **Quadratic program (QP):** $f_0$ a convex quadratic, constraints affine (Examples [1.3.3](#ex:portfolio), [1.3.4](#ex:control)).
+
+- **Quadratically constrained QP (QCQP):** convex quadratic objective *and* constraints.
+
+- **Second-order cone program (SOCP):** constraints of the form $\left\lVert \bm{A}_i\bm{x}+\bm{b}_i \right\rVert_2\le \bm{c}_i^{\mathsf{T}}\bm{x}+d_i$.
+
+- **Semidefinite program (SDP):** variables/constraints involving matrix positive-semidefiniteness, $\bm{F}(\bm{x})\succeq 0$.
+
+For *convex* problems these nest: $\text{LP}\subset\text{QP}\subset\text{QCQP}\subset\text{SOCP}\subset\text{SDP}$, each a special case of the next. We study each in Chapter 5.
+
+::: {.thm-block .thm-definition}
+**Definition 1.4.1** (Convex optimization problem). Problem [(1.1)](#eq:standard) is *convex* if $f_0$ and every $f_i$ are convex functions and every $h_j$ is affine. Equivalently, we minimize a convex function over a convex feasible set.
+:::
+
+#### The great watershed.
+
+Why insist on convexity? Because it is the practical boundary between problems we can solve and problems we (in general) cannot.
+
+::: {#thm:watershed1 .thm-block .thm-theorem}
+**Theorem 1.4.2** (Local implies global, informally). For a convex optimization problem, every locally optimal point is globally optimal, and the optimal set is convex.
+:::
+
+We prove this in Chapter 4. Its consequence is enormous: a convex problem has no spurious local minima to get trapped in, and reliable, polynomial-time algorithms exist. As Rockafellar put it, *"the great watershed in optimization is not between linearity and nonlinearity, but convexity and nonconvexity."* [Figure 1.1](#fig:convexity) contrasts a convex and a nonconvex feasible set.
+
+::: {#fig:convexity .course-figure}
+<figure data-latex-placement="ht">
+<img src="fig/tikz-1.svg" />
+<figcaption><strong>Figure 1.1:</strong> A set is <em>convex</em> if the line segment between any two of its points lies entirely within it. The disk (left) is convex; the L-shape (right) is not.</figcaption>
+</figure>
+:::
+
+#### Integer constraints.
+
+Requiring some variables to be integers, $x_i\in{\mathbb{Z}}$, breaks convexity of the feasible set and generally makes a problem combinatorially hard. Such *integer* and *mixed-integer* programs (Chapter 13) are powerful for modeling "yes/no" decisions but expensive to solve.
+
+# [1.5]{.header-section-number} The modeling workflow
+
+Most of the difficulty --- and most of the value --- in optimization is in *formulation*, not in running a solver. We follow this workflow throughout the course:
+
+1.  **Understand the problem and gather data.** What decision is being made? What data ($\bm{A},\bm{b},\bm{\mu},\bm{\Sigma},\dots$) is available, and how reliable is it?
+
+2.  **Choose decision variables.** Name $\bm{x}$ precisely, with units.
+
+3.  **Formulate the objective and constraints** as functions of $\bm{x}$.
+
+4.  **Recognize the problem class** (LP/QP/SOCP/SDP, convex or not, integer or not) --- this dictates which solver and which guarantees apply.
+
+5.  **Solve** with an appropriate method or modeling tool.
+
+6.  **Interpret and validate.** Check the solver status; sanity-check the solution against intuition; perform sensitivity analysis; iterate on the model.
+
+Steps 1--3 are an art learned by example; this course supplies many. Step 4 is the theory we build in Chapters 3--6. Steps 5--6 are the algorithms and software of Chapters 7--12.
+
+::: {.thm-block .thm-remark}
+**Remark 1.5.1** (Garbage in, garbage out). A solver returns the optimum *of the model you gave it*. In data-driven settings the inputs are estimates: in [Example 1.3.3](#ex:portfolio), $\bm{\mu}$ estimated from historical returns is extremely noisy, and naively optimizing it can amplify estimation error. Honest inputs and validation (Step 6) matter as much as the formulation. We return to this in Chapter 15 (robust optimization).
+:::
+
+# [1.6]{.header-section-number} Solving in practice: CVXPY
+
+For convex problems we will often use **CVXPY**, a Python modeling language. You describe the problem close to its mathematical form; CVXPY verifies convexity via *disciplined convex programming* (DCP) --- building expressions from atoms of known curvature --- and hands the problem to a numerical solver. Listing [1.1](#lst:lp) solves the LP of [Example 1.3.2](#ex:lp).
+
+::: {#lst:lp .course-listing}
+**Listing 1.1:** A linear program in CVXPY.
+
+``` python
+import cvxpy as cp
+import numpy as np
+
+c = np.array([5.0, 4.0])           # profit per unit of each good
+A = np.array([[6.0, 4.0],          # resource usage
+              [1.0, 2.0]])
+b = np.array([24.0, 6.0])          # resource availability
+
+x = cp.Variable(2, nonneg=True)              # x >= 0
+prob = cp.Problem(cp.Maximize(c @ x),        # objective
+                  [A @ x <= b])              # constraints
+prob.solve()
+
+print(prob.status)      # 'optimal'
+print(prob.value)       # optimal profit p*
+print(x.value)          # optimal production x*
+```
+:::
+
+A solver reports a *status* --- `optimal`, `infeasible`, or `unbounded` --- mirroring the conventions on $p^\star$; the optimal value; the optimal variables; and *dual variables* (Chapter 6) that quantify how the optimum would change if a constraint were relaxed. The accompanying notebook, `examples/01_intro_cvxpy.ipynb`, works through this LP and one example from each domain (least squares, a mean--variance portfolio, and minimum-energy control).
+
+# [1.7]{.header-section-number} Summary and what is next
+
+- Every optimization problem has the standard form [(1.1)](#eq:standard): minimize an objective subject to inequality and equality constraints.
+
+- The language of *feasible set*, *optimal value*, and *optimal points*, with conventions for infeasible and unbounded problems, lets us reason precisely.
+
+- Problems are classified as LP/QP/SOCP/SDP and as convex/nonconvex and continuous/integer. **Convexity is the watershed**: for convex problems local optima are global and efficient algorithms exist.
+
+- The *modeling workflow* --- formulate, classify, solve, interpret --- organizes the whole course, and CVXPY lets us solve convex models with little ceremony.
+
+Chapter 2 ($\bigstar$) reviews the linear algebra and calculus we rely on; Chapters 3 and 4 develop convex *sets* and *functions*, the objects behind [Theorem 1.4.2](#thm:watershed1); Chapter 5 details the LP/QP/SOCP/SDP families.

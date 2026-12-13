@@ -1,0 +1,71 @@
+---
+title: "About"
+about:
+  template: trestles
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/badnava/
+    - icon: github
+      text: GitHub
+      href: https://github.com/badnava-babak
+---
+
+## Babak Badnava
+
+**AI Research Scientist** · Ph.D. in Computer Science
+
+I build AI systems for computationally intensive problems at the intersection of machine
+learning, optimization, and high-performance computing, with a focus on turning research ideas
+into scalable, reliable software.
+
+I work on machine learning systems, reinforcement learning, optimization, and scientific
+computing, where performance, scalability, and algorithmic design all matter. My background is
+in developing GPU-accelerated and distributed systems for simulation-driven machine learning
+and decision-making under uncertainty. I've worked across scientific computing, distributed
+systems, and large-scale simulation environments, focusing on the integration of algorithm
+design and efficient systems implementation.
+
+### Interests
+
+- Machine learning systems
+- Reinforcement learning
+- Optimization and decision intelligence
+- High-performance computing (GPU and distributed clusters)
+- Scientific computing and simulation
+- Distributed AI infrastructure
+
+### Get in touch
+
+I'm happy to hear from instructors who want to teach from this material, from teams
+interested in training or collaboration, and from anyone interested in commercial use of the
+content. The best way to reach me is through [LinkedIn](https://www.linkedin.com/in/badnava/).
+
+## About this course
+
+*Optimization Methods and Their Applications* covers the theory of convex and nonconvex
+optimization and the algorithms that solve it, from interior-point and Newton methods to the
+first-order, proximal, and stochastic methods behind modern machine learning. Every chapter has
+lecture notes, slides, a worked Jupyter notebook, and a problem set. Its companion course is
+[Sequential Decision Making](https://badnava-babak.github.io/sequential-decision-making/).
+
+## How to cite
+
+> Babak Badnava. *Optimization Methods and Their Applications.* Course notes, 2026. <https://badnava-babak.github.io/optimization-methods/>
+
+```bibtex
+@misc{badnava2026om,
+  author       = {Badnava, Babak},
+  title        = {Optimization Methods and Their Applications},
+  year         = {2026},
+  howpublished = {Course notes},
+  url          = {https://badnava-babak.github.io/optimization-methods/}
+}
+```
+
+## License
+
+The course content is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt
+it for **non-commercial** purposes, as long as you credit the author and release adaptations
+under the same license. For commercial use, please get in touch.

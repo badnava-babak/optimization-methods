@@ -1,0 +1,44 @@
+---
+title: 'Problem Set 11: Stochastic & Large-Scale Optimization'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/11_stochastic.ipynb`.*
+
+# Problem 1: Unbiasedness & step sizes {#problem-1-unbiasedness-step-sizes .unnumbered}
+
+Let $f=\frac1n\sum_i f_i$ and let $i$ be uniform on $\{1,\dots,n\}$.
+
+(a) Show ${\mathbb{E}}_i[\nabla f_i(\bm{x})]=\nabla f(\bm{x})$.
+
+(b) Explain why constant-step SGD does not converge to $\bm{x}^\star$ (the noise floor), and state the step-size conditions ($\sum_k t_k=\infty$, $\sum_k t_k^2<\infty$) that restore convergence.
+
+# Problem 2: Mini-batch variance {#problem-2-mini-batch-variance .unnumbered}
+
+For a batch $\mathcal B$ of $b$ indices sampled i.i.d. uniformly, let $\bm{g}_{\mathcal B}=\frac1b\sum_{i\in\mathcal B}\nabla f_i(\bm{x})$. Show $\bm{g}_{\mathcal B}$ is unbiased and $\mathop{\mathrm{Var}}[\bm{g}_{\mathcal B}]=\tfrac1b\mathop{\mathrm{Var}}[\nabla f_i(\bm{x})]$.
+
+# Problem 3: SVRG estimator {#problem-3-svrg-estimator .unnumbered}
+
+The SVRG step uses $\bm{g}_k=\nabla f_i(\bm{x}_k)-\nabla f_i(\tilde
+{\bm{x}})+\nabla f(\tilde{\bm{x}})$ with $i$ uniform and snapshot $\tilde{\bm{x}}$.
+
+(a) Show ${\mathbb{E}}_i[\bm{g}_k]=\nabla f(\bm{x}_k)$ (unbiased).
+
+(b) Argue that $\mathop{\mathrm{Var}}[\bm{g}_k]\to0$ as $\bm{x}_k,\tilde{\bm{x}}\to\bm{x}^\star$, and explain why this yields linear convergence where plain SGD stalls.
+
+# Problem 4: Adam & coordinate descent {#problem-4-adam-coordinate-descent .unnumbered}
+
+(a) Write the Adam update and state what the running averages $\bm{m}_k$ and $\bm{v}_k$ track.
+
+(b) For the LASSO $\tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{x} \right\rVert_1$, give the coordinate-descent update for a single $x_j$ (with the other coordinates fixed).
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Implement SGD for regularized logistic regression with a constant and a diminishing step, and plot $f-f^\star$ per epoch against full-batch gradient descent. Identify the noise floor.
+
+(b) Implement SVRG and show it converges linearly (to near machine precision) with a constant step, where constant-step SGD stalls.
+
+(c) Implement Adam (mini-batch) and compare its convergence to SGD.

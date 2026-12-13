@@ -1,0 +1,90 @@
+---
+title: 'Chapter 10: First-Order & Proximal Methods'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Semester II is about scale. When second-order methods are too costly, or the objective is nonsmooth (the $\ell_1$ norm of LASSO, an indicator of a constraint set), we turn to first-order methods. We extend gradients to *subgradients*, introduce the *proximal operator* that handles nonsmooth terms exactly, and assemble the proximal-gradient method and its accelerated form FISTA --- the backbone of large-scale sparse optimization.
+:::
+
+# [10.1]{.header-section-number} Subgradients
+
+When $f$ is convex but not differentiable, the gradient is replaced by a *set*.
+
+::: {.thm-block .thm-definition}
+**Definition 10.1.1** (Subgradient). $\bm{g}$ is a *subgradient* of convex $f$ at $\bm{x}$ if $f(\bm{y})\ge f(\bm{x})+\bm{g}^{\mathsf{T}}(\bm{y}-\bm{x})\ \ \forall\bm{y}.$ The set of all subgradients is the *subdifferential* $\mathop{\mathrm{\partial}}f(\bm{x})$.
+:::
+
+This is the first-order condition of Chapter 4 with $\bm{g}$ in place of $\nabla f$: a subgradient defines a global linear underestimator. If $f$ is differentiable at $\bm{x}$ then $\mathop{\mathrm{\partial}}f(\bm{x})=\left\{ \nabla f(\bm{x}) \right\}$. Examples: $$\mathop{\mathrm{\partial}}\left\lvert x \right\rvert=\begin{cases}\left\{ \mathop{\mathrm{\mathbf{sign}}}x \right\}&x\ne0\\ [-1,1]&x=0\end{cases},\qquad
+  \mathop{\mathrm{\partial}}\left\lVert \bm{x} \right\rVert_1=\prod_i\mathop{\mathrm{\partial}}\left\lvert x_i \right\rvert,$$ and $\mathop{\mathrm{\partial}}\big(\max_i x_i\big)=\mathop{\mathrm{\mathbf{conv}}}\left\{ \bm{e}_i:i\in\mathop{\mathrm{arg\,max}}_j x_j \right\}$. The optimality condition generalizes cleanly: []{#eq:subopt}$$\bm{x}^\star\ \text{minimizes}\ f\quad\Longleftrightarrow\quad {\bm{0}}\in\mathop{\mathrm{\partial}}f(\bm{x}^\star).
+ \tag{10.1}$$
+
+#### The subgradient method.
+
+The iteration $\bm{x}_{k+1}=\bm{x}_k-t_k\bm{g}_k$, $\bm{g}_k\in\mathop{\mathrm{\partial}}f(\bm{x}_k)$, is simple but *not* a descent method (the subgradient need not be a descent direction), needs *diminishing* steps $t_k\to0$ with $\sum t_k=\infty$, and converges slowly: $O(1/\sqrt k)$. We can usually do far better by exploiting structure.
+
+# [10.2]{.header-section-number} Composite problems and the proximal operator
+
+Most nonsmooth problems in practice are *composite*: []{#eq:composite}$$\mathop{\mathrm{minimize}}\ F(\bm{x})=f(\bm{x})+g(\bm{x}),
+ \tag{10.2}$$ with $f$ convex and $L$-smooth (a data-fit term) and $g$ convex but possibly nonsmooth, with *simple structure* (a regularizer or constraint). The tool that handles $g$ exactly is the proximal operator.
+
+::: {.thm-block .thm-definition}
+**Definition 10.2.1** (Proximal operator). For convex $g$ and $t>0$, $$\mathop{\mathrm{\mathbf{prox}}}_{tg}(\bm{v})=\mathop{\mathrm{arg\,min}}_{\bm{x}}\ \Big(g(\bm{x})+\tfrac{1}{2t}\left\lVert \bm{x}-\bm{v} \right\rVert_2^2\Big).$$
+:::
+
+It is the unique point balancing "small $g$" against "close to $\bm{v}$." Two cases do most of the work:
+
+- **$\ell_1$ (soft-thresholding).** For $g(\bm{x})=\lambda\left\lVert \bm{x} \right\rVert_1$, $\mathop{\mathrm{\mathbf{prox}}}_{tg}(\bm{v})=\mathcal S_{t\lambda}(\bm{v})$ acts componentwise as the *soft-threshold* $$\mathcal S_\tau(v)=\mathop{\mathrm{\mathbf{sign}}}(v)\max(\left\lvert v \right\rvert-\tau,0).$$
+
+- **Indicator (projection).** For $g=\mathcal I_{\mathcal C}$ (the convex indicator, $0$ on $\mathcal C$, $+\infty$ off it), $\mathop{\mathrm{\mathbf{prox}}}_{tg}(\bm{v})=\Pi_{\mathcal C}(\bm{v})$, Euclidean projection onto $\mathcal C$.
+
+# [10.3]{.header-section-number} Proximal gradient (ISTA)
+
+The proximal-gradient method takes a gradient step on the smooth part, then applies the prox of the nonsmooth part: []{#eq:ista}$$\bm{x}_{k+1}=\mathop{\mathrm{\mathbf{prox}}}_{t g}\big(\bm{x}_k-t\,\nabla f(\bm{x}_k)\big),\qquad t\le 1/L .
+ \tag{10.3}$$
+
+::: {#prop:fixedpoint .thm-block .thm-proposition}
+**Proposition 10.3.1** (Fixed points are optima). $\bm{x}^\star=\mathop{\mathrm{\mathbf{prox}}}_{tg}(\bm{x}^\star-t\nabla f(\bm{x}^\star))$ iff ${\bm{0}}\in\nabla f(\bm{x}^\star)+\mathop{\mathrm{\partial}}g(\bm{x}^\star)$, the optimality condition for [(10.2)](#eq:composite).
+:::
+
+::: proof
+$\bm{x}^\star=\mathop{\mathrm{\mathbf{prox}}}_{tg}(\bm{v})$ with $\bm{v}=\bm{x}^\star-t\nabla f$ means ${\bm{0}}\in\mathop{\mathrm{\partial}}
+g(\bm{x}^\star)+\tfrac1t(\bm{x}^\star-\bm{v})=\mathop{\mathrm{\partial}}g(\bm{x}^\star)+\nabla f(\bm{x}^\star)$.
+:::
+
+When $g=\mathcal I_{\mathcal C}$ this is **projected gradient** $\bm{x}_{k+1}=\Pi_{\mathcal C}(\bm{x}_k-t\nabla f(\bm{x}_k))$; when $g=\lambda\left\lVert \cdot \right\rVert_1$ it is **ISTA** (iterative shrinkage-thresholding), the classic LASSO solver. The convergence matches gradient descent on the smooth part: $$F(\bm{x}_k)-F^\star=O(1/k)\ \text{(convex)},\qquad O\big((1-1/\kappa)^k\big)\ \text{(strongly
+  convex)} .$$
+
+# [10.4]{.header-section-number} Acceleration: FISTA
+
+Proximal gradient's $O(1/k)$ is not optimal among first-order methods. *Nesterov acceleration* adds a momentum term and reaches the optimal $O(1/k^2)$ at no extra per-iteration cost.
+
+::: center
+:::
+
+::: {#thm:fista .thm-block .thm-theorem}
+**Theorem 10.4.1** (FISTA rate). For [(10.2)](#eq:composite) with $f$ $L$-smooth and $t=1/L$, $F(\bm{x}_k)-F^\star\le\dfrac{2L\left\lVert \bm{x}_0-\bm{x}^\star \right\rVert_2^2}{(k+1)^2}.$
+:::
+
+The extrapolation step $\bm{y}_{k+1}=\bm{x}_k+\tfrac{s_k-1}{s_{k+1}}(\bm{x}_k-\bm{x}_{k-1})$ nudges the next prox-gradient step along the recent direction of travel --- "momentum." The gain from $O(1/k)$ to $O(1/k^2)$ is dramatic in practice (an order of magnitude fewer iterations for the same accuracy), which is why FISTA and its descendants dominate large-scale sparse problems.
+
+# [10.5]{.header-section-number} Example: the LASSO
+
+The LASSO, $\mathop{\mathrm{minimize}}\ \tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{x} \right\rVert_1,$ fits $f(\bm{x})=\tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2$ (smooth, $\nabla f=\bm{A}^{\mathsf{T}}(\bm{A}\bm{x}-\bm{b})$, $L=\lambda_{\max}(\bm{A}^{\mathsf{T}}\bm{A})$) and $g=\lambda\left\lVert \cdot \right\rVert_1$ (soft-threshold prox). ISTA and FISTA are then [(10.3)](#eq:ista) with $\mathcal S_{t\lambda}$, and the $\ell_1$ term drives the solution to be *sparse* --- the basis of compressed sensing and sparse regression.
+
+# [10.6]{.header-section-number} Summary
+
+- *Subgradients* extend gradients to nonsmooth convex $f$; optimality is ${\bm{0}}\in
+          \mathop{\mathrm{\partial}}f(\bm{x}^\star)$. The raw subgradient method is robust but slow ($O(1/\sqrt k)$).
+
+- The *proximal operator* handles a nonsmooth $g$ exactly --- soft-thresholding for $\ell_1$, projection for constraints.
+
+- *Proximal gradient* [(10.3)](#eq:ista) (ISTA / projected gradient) solves composite problems at gradient-descent rates; *FISTA* accelerates it to the optimal $O(1/k^2)$ ([Theorem 10.4.1](#thm:fista)).
+
+Chapter 11 pushes further into scale with *stochastic* gradient methods, where even a single full gradient is too expensive; Chapter 12 handles structured nonsmooth problems by operator splitting (ADMM).

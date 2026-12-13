@@ -1,0 +1,43 @@
+---
+title: 'Problem Set 14: Global & Nonconvex Optimization'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/14_nonconvex.ipynb`.*
+
+# Problem 1: Local vs. global & KKT {#problem-1-local-vs.-global-kkt .unnumbered}
+
+(a) Give a one-dimensional $f$ with a local minimum that is *not* global, and identify both minima.
+
+(b) For a general nonlinear program, are the KKT conditions necessary, sufficient, or both for a local optimum? Explain.
+
+# Problem 2: Lagrangian lower bound {#problem-2-lagrangian-lower-bound .unnumbered}
+
+(a) Prove that for *any* problem (convex or not), $g(\bm{\lambda},\bm{\nu})\le p^\star$ for $\bm{\lambda}\succeq{\bm{0}}$.
+
+(b) What does a positive duality gap mean, and how is the bound used in global optimization?
+
+# Problem 3: SDP relaxation of a Boolean QP {#problem-3-sdp-relaxation-of-a-boolean-qp .unnumbered}
+
+Consider $\mathop{\mathrm{maximize}}\ \bm{x}^{\mathsf{T}}\bm{W}\bm{x}$ s.t. $x_i\in\left\{ -1,+1 \right\}$.
+
+(a) Using $\bm{X}=\bm{x}\bm{x}^{\mathsf{T}}$, rewrite the objective and constraints, then drop the nonconvex condition to obtain an SDP.
+
+(b) Explain why the SDP optimum is an *upper* bound on the original.
+
+# Problem 4: Approximation & search {#problem-4-approximation-search .unnumbered}
+
+(a) State the Goemans--Williamson guarantee for max-cut and outline the rounding step.
+
+(b) Describe simulated annealing and how it escapes local minima.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Run multistart local minimization on the Rastrigin function and report the best value and the fraction of starts that reach the global optimum.
+
+(b) For a small random graph, compute the max-cut optimum by brute force, the SDP upper bound, and a Goemans--Williamson rounded cut; verify $\text{GW}\le\text{OPT}\le\text{SDP}$ and the $0.878$ ratio.
+
+(c) Use SLSQP (multistart) to minimize a nonconvex objective over a disk and report the solution and active constraint.

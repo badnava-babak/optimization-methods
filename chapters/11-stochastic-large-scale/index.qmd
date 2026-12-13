@@ -1,0 +1,71 @@
+---
+title: 'Chapter 11: Stochastic & Large-Scale Optimization'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](11_stochastic.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+When the objective is a sum over millions of data points, even one full gradient is too
+expensive. **Stochastic gradient descent (SGD)** takes cheap, noisy steps from random samples; we
+analyze its **noise floor** and the need for **diminishing step sizes**, reduce variance with
+**mini-batching** and the **SVRG/SAGA** estimators (recovering linear convergence), survey the
+**adaptive** methods (momentum, AdaGrad, RMSProp, **Adam**) that power deep learning, and cover
+**coordinate descent**. This is the optimization core of modern machine learning.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Recognize the **finite-sum** structure $f=\frac1n\sum_i f_i$ and explain why **SGD** uses an
+   unbiased one-sample gradient.
+
+2. Explain SGD's **noise floor** with a constant step and why **diminishing steps** (or
+   mini-batching) are needed, and state the $O(1/k)$ / $O(1/\sqrt k)$ rates.
+
+3. Derive the **mini-batch** variance reduction and the **SVRG** variance-reduced estimator, and
+   explain how it restores **linear** convergence.
+
+4. Write the **Adam** update and explain per-coordinate adaptive scaling and momentum.
+5. Implement SGD, mini-batch SGD, SVRG, and Adam and compare them on a regularized
+   logistic-regression problem.
+
+## Prerequisites
+
+- Chapter 7 (gradient descent, smoothness/strong convexity) and Chapter 2 (expectation,
+  variance).
+
+- Python + NumPy for the implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](11_stochastic.ipynb){download="11_stochastic.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/11-stochastic-large-scale/11_stochastic.ipynb) |
+
+## Reading
+
+- Bottou, Curtis & Nocedal, *Optimization Methods for Large-Scale Machine Learning* (SIAM Review
+  2018).
+
+- Johnson & Zhang, *SVRG* (NeurIPS 2013); Kingma & Ba, *Adam* (ICLR 2015).

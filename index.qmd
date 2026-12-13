@@ -1,0 +1,53 @@
+---
+title: Optimization Methods and Their Applications
+toc: false
+---
+
+A rigorous, application-driven course on **mathematical optimization**. It develops the theory
+of convex and nonconvex optimization (convex sets and functions, the conic problem classes LP,
+QP, SOCP and SDP, Lagrangian duality and the KKT conditions) and the algorithms that solve them:
+
+- **Classical methods**: gradient descent, Newton and quasi-Newton, and interior-point methods.
+- **Large-scale methods**: first-order, proximal, stochastic, and operator-splitting methods,
+  the workhorses of modern machine learning.
+- **Beyond convexity**: integer and combinatorial optimization and global/nonconvex methods.
+- **Optimization under uncertainty**: robust and stochastic programming.
+
+Every method comes with runnable Python and a real example from **machine learning,
+engineering and control/signal processing, and finance**. Tooling: **Python, CVXPY, SciPy**.
+
+::: {.callout-tip appearance="simple"}
+**Companion course:** [Sequential Decision Making](https://badnava-babak.github.io/sequential-decision-making/). The follow-on course on optimal control, reinforcement learning, and online learning.
+:::
+
+## Chapters
+
+Each chapter has **lecture notes**, **slides**, a worked **Jupyter notebook**, and a **problem set**. ★ marks advanced or optional chapters; the *short* (6–8 week) track uses the chapters tagged `short`.
+
+### Semester I: Foundations, convex modeling, and classical algorithms
+
+| # | Chapter | Version | Materials |
+|---|---|---|---|
+| 1 | [Introduction & Optimization Modeling](chapters/01-introduction/index.qmd) | full, short | [notes](chapters/01-introduction/notes.qmd) · [notebook](chapters/01-introduction/01_intro_cvxpy.ipynb) · [problems](chapters/01-introduction/problems.qmd) · [slides](chapters/01-introduction/pdf/slides.pdf) |
+| 2 | [Mathematical Background ★](chapters/02-mathematical-background/index.qmd) | full (grad-track refresher; advanced undergraduates may skim, short course omits) | [notes](chapters/02-mathematical-background/notes.qmd) · [notebook](chapters/02-mathematical-background/02_math_background.ipynb) · [problems](chapters/02-mathematical-background/problems.qmd) · [slides](chapters/02-mathematical-background/pdf/slides.pdf) |
+| 3 | [Convex Sets](chapters/03-convex-sets/index.qmd) | full, short | [notes](chapters/03-convex-sets/notes.qmd) · [notebook](chapters/03-convex-sets/03_convex_sets.ipynb) · [problems](chapters/03-convex-sets/problems.qmd) · [slides](chapters/03-convex-sets/pdf/slides.pdf) |
+| 4 | [Convex Functions](chapters/04-convex-functions/index.qmd) | full, short | [notes](chapters/04-convex-functions/notes.qmd) · [notebook](chapters/04-convex-functions/04_convex_functions.ipynb) · [problems](chapters/04-convex-functions/problems.qmd) · [slides](chapters/04-convex-functions/pdf/slides.pdf) |
+| 5 | [Convex Optimization Problems](chapters/05-convex-problems/index.qmd) | full, short | [notes](chapters/05-convex-problems/notes.qmd) · [notebook](chapters/05-convex-problems/05_problem_classes.ipynb) · [problems](chapters/05-convex-problems/problems.qmd) · [slides](chapters/05-convex-problems/pdf/slides.pdf) |
+| 6 | [Duality & Optimality](chapters/06-duality/index.qmd) | full, short | [notes](chapters/06-duality/notes.qmd) · [notebook](chapters/06-duality/06_duality.ipynb) · [problems](chapters/06-duality/problems.qmd) · [slides](chapters/06-duality/pdf/slides.pdf) |
+| 7 | [Unconstrained Minimization](chapters/07-unconstrained-minimization/index.qmd) | full, short | [notes](chapters/07-unconstrained-minimization/notes.qmd) · [notebook](chapters/07-unconstrained-minimization/07_gradient_descent.ipynb) · [problems](chapters/07-unconstrained-minimization/problems.qmd) · [slides](chapters/07-unconstrained-minimization/pdf/slides.pdf) |
+| 8 | [Newton & Quasi-Newton Methods](chapters/08-newton-quasi-newton/index.qmd) | full | [notes](chapters/08-newton-quasi-newton/notes.qmd) · [notebook](chapters/08-newton-quasi-newton/08_newton.ipynb) · [problems](chapters/08-newton-quasi-newton/problems.qmd) · [slides](chapters/08-newton-quasi-newton/pdf/slides.pdf) |
+| 9 | [Constrained Optimization & Interior-Point Methods](chapters/09-interior-point/index.qmd) | full | [notes](chapters/09-interior-point/notes.qmd) · [notebook](chapters/09-interior-point/09_interior_point.ipynb) · [problems](chapters/09-interior-point/problems.qmd) · [slides](chapters/09-interior-point/pdf/slides.pdf) |
+
+### Semester II: Large-scale, stochastic, discrete, and applications
+
+| # | Chapter | Version | Materials |
+|---|---|---|---|
+| 10 | [First-Order & Proximal Methods](chapters/10-first-order-proximal/index.qmd) | full, short | [notes](chapters/10-first-order-proximal/notes.qmd) · [notebook](chapters/10-first-order-proximal/10_proximal.ipynb) · [problems](chapters/10-first-order-proximal/problems.qmd) · [slides](chapters/10-first-order-proximal/pdf/slides.pdf) |
+| 11 | [Stochastic & Large-Scale Optimization](chapters/11-stochastic-large-scale/index.qmd) | full | [notes](chapters/11-stochastic-large-scale/notes.qmd) · [notebook](chapters/11-stochastic-large-scale/11_stochastic.ipynb) · [problems](chapters/11-stochastic-large-scale/problems.qmd) · [slides](chapters/11-stochastic-large-scale/pdf/slides.pdf) |
+| 12 | [Operator Splitting & Decomposition](chapters/12-operator-splitting-decomposition/index.qmd) | full | [notes](chapters/12-operator-splitting-decomposition/notes.qmd) · [notebook](chapters/12-operator-splitting-decomposition/12_admm.ipynb) · [problems](chapters/12-operator-splitting-decomposition/problems.qmd) · [slides](chapters/12-operator-splitting-decomposition/pdf/slides.pdf) |
+| 13 | [Integer & Combinatorial Optimization](chapters/13-integer-combinatorial/index.qmd) | full | [notes](chapters/13-integer-combinatorial/notes.qmd) · [notebook](chapters/13-integer-combinatorial/13_integer.ipynb) · [problems](chapters/13-integer-combinatorial/problems.qmd) · [slides](chapters/13-integer-combinatorial/pdf/slides.pdf) |
+| 14 | [Global & Nonconvex Optimization](chapters/14-global-nonconvex/index.qmd) | full | [notes](chapters/14-global-nonconvex/notes.qmd) · [notebook](chapters/14-global-nonconvex/14_nonconvex.ipynb) · [problems](chapters/14-global-nonconvex/problems.qmd) · [slides](chapters/14-global-nonconvex/pdf/slides.pdf) |
+| 15 | [Robust & Stochastic Programming](chapters/15-robust-stochastic-programming/index.qmd) | full | [notes](chapters/15-robust-stochastic-programming/notes.qmd) · [notebook](chapters/15-robust-stochastic-programming/15_uncertainty.ipynb) · [problems](chapters/15-robust-stochastic-programming/problems.qmd) · [slides](chapters/15-robust-stochastic-programming/pdf/slides.pdf) |
+| 16 | [Applications Capstones](chapters/16-applications-capstones/index.qmd) | full, short | [notes](chapters/16-applications-capstones/notes.qmd) · [notebook](chapters/16-applications-capstones/16_applications.ipynb) · [problems](chapters/16-applications-capstones/problems.qmd) · [slides](chapters/16-applications-capstones/pdf/slides.pdf) |
+
+**Complete notes:** all chapters as one book, [PDF](pdf/all-notes.pdf).

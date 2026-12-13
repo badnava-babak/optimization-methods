@@ -1,0 +1,55 @@
+---
+title: 'Problem Set 1: Introduction & Optimization Modeling'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment (`uv run`). You may build on `examples/01_intro_cvxpy.ipynb`.*
+
+# Problem 1: Standard form {#problem-1-standard-form .unnumbered}
+
+A factory makes two products. Each unit of product 1 earns profit \$5 and uses 6 units of material and 1 hour of labor; each unit of product 2 earns \$4 and uses 4 units of material and 2 hours of labor. There are 24 units of material and 6 hours of labor available. Write the profit-maximization as an optimization problem in the standard form of Definition [1.2.1](notes.qmd#def:standard): name the variables, the objective, and the constraints; describe the feasible set; and state the problem class.
+
+# Problem 2: Feasibility & optimality conventions {#problem-2-feasibility-optimality-conventions .unnumbered}
+
+For each problem give the optimal value $p^\star$, the optimal set, and whether an optimal point is *attained*.
+
+(a) $\mathop{\mathrm{minimize}}_{x\in{\mathbb{R}}}\ e^{-x}$.
+
+(b) $\mathop{\mathrm{minimize}}_{x\in{\mathbb{R}}}\ x \ \ \text{subject to}\quad\ x^2\le 4$.
+
+(c) $\mathop{\mathrm{minimize}}_{x\in{\mathbb{R}}}\ x \ \ \text{subject to}\quad\ x\ge 1,\ x\le 0$.
+
+(d) $\mathop{\mathrm{minimize}}_{x\in{\mathbb{R}}^2}\ x_1+x_2 \ \ \text{subject to}\quad\ x_1\ge 0$.
+
+# Problem 3: Classification & convexity {#problem-3-classification-convexity .unnumbered}
+
+Classify each problem (LP, QP, QCQP, SOCP, SDP, integer, or general nonconvex) and state whether it is *convex*, with a one-line reason. Here $\bm{Q}\succeq 0$.
+
+(a) $\mathop{\mathrm{minimize}}_{\bm{x}}\ \left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2 \ \ \text{subject to}\quad\ \bm{x}\ge{\bm{0}}$.
+
+(b) $\mathop{\mathrm{minimize}}_{\bm{x}}\ \bm{x}^{\mathsf{T}}\bm{Q}\bm{x}+\bm{c}^{\mathsf{T}}\bm{x} \ \ \text{subject to}\quad\ \bm{A}\bm{x}=\bm{b}$.
+
+(c) $\mathop{\mathrm{maximize}}_{\bm{x}}\ \bm{x}^{\mathsf{T}}\bm{Q}\bm{x} \ \ \text{subject to}\quad\ \left\lVert \bm{x} \right\rVert_2\le 1$.
+
+(d) $\mathop{\mathrm{minimize}}_{\bm{x}}\ \bm{c}^{\mathsf{T}}\bm{x} \ \ \text{subject to}\quad\ \bm{A}\bm{x}\le\bm{b},\ x_i\in\{0,1\}$.
+
+# Problem 4: Local vs. global {#problem-4-local-vs.-global .unnumbered}
+
+Let $f(x)=(x^2-1)^2$ on ${\mathbb{R}}$.
+
+(a) Find all stationary points and classify them; identify the global minimizer(s).
+
+(b) This problem has two global minimizers. Explain why that does *not* contradict Theorem [1.4.2](notes.qmd#thm:watershed1) ("for a convex problem, local optima are global and the optimal set is convex").
+
+(c) Argue qualitatively why a gradient-descent method started at $x_0=2$ versus $x_0=-2$ can converge to different minimizers.
+
+# Problem 5: Coding --- CVXPY {#problem-5-coding-cvxpy .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Solve the factory LP of Problem 1. Report the optimal production, the profit, and the *dual (shadow) prices* on the material and labor constraints (`constraint.dual_value`). Interpret the material shadow price in one sentence.
+
+(b) Add the requirement that product 1 output not exceed product 2 output ($x_1\le x_2$). Re-solve and report the new optimal production and profit. Did profit rise or fall, and why must it?
+
+(c) For the mean--variance example, compute and plot the efficient frontier (risk vs. expected return) over a grid of $\gamma$, and mark the global minimum-variance portfolio (large $\gamma$). One sentence: what happens to the weights as $\gamma$ grows?

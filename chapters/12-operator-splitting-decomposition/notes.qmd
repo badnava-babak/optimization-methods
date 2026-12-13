@@ -1,0 +1,65 @@
+---
+title: 'Chapter 12: Operator Splitting & Decomposition'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Many large problems are *structured*: a sum of simple terms, or data spread across machines. Decomposition methods split such a problem into pieces solved separately, coordinated by dual variables. We build from dual decomposition through the augmented Lagrangian to ADMM --- the method that combines decomposability with robustness --- and show how consensus ADMM turns a centralized problem into a distributed one.
+:::
+
+# [12.1]{.header-section-number} Dual decomposition
+
+Suppose the objective is *separable* but the constraints couple the blocks: $$\mathop{\mathrm{minimize}}\ \sum_{i=1}^N f_i(\bm{x}_i)\quad\text{subject to}\quad\ \sum_{i=1}^N\bm{A}_i\bm{x}_i=\bm{b} .$$ The Lagrangian splits across $i$: $$L(\bm{x},\bm{\nu})=\sum_i\big(f_i(\bm{x}_i)+\bm{\nu}^{\mathsf{T}}\bm{A}_i\bm{x}_i\big)-\bm{\nu}^{\mathsf{T}}\bm{b},$$ so minimizing over $\bm{x}$ decouples into $N$ *independent* subproblems $\bm{x}_i(\bm{\nu})=\mathop{\mathrm{arg\,min}}_{\bm{x}_i}\big(f_i(\bm{x}_i)+\bm{\nu}^{\mathsf{T}}\bm{A}_i\bm{x}_i\big)$. *Dual ascent* alternates these local solves with a gradient step on the shared dual, $$\bm{x}_i^{k+1}=\mathop{\mathrm{arg\,min}}_{\bm{x}_i}\big(f_i(\bm{x}_i)+(\bm{\nu}^k)^{\mathsf{T}}\bm{A}_i\bm{x}_i\big),\qquad
+  \bm{\nu}^{k+1}=\bm{\nu}^k+\alpha_k\Big(\textstyle\sum_i\bm{A}_i\bm{x}_i^{k+1}-\bm{b}\Big).$$ The dual variable is a *price* coordinating the blocks toward feasibility. This is elegant and parallel, but fragile: it needs strict convexity for the subproblems to be well posed and converges slowly.
+
+# [12.2]{.header-section-number} The augmented Lagrangian
+
+The *method of multipliers* robustifies dual ascent by adding a quadratic penalty. For $\mathop{\mathrm{minimize}}f(\bm{x})$ s.t. $\bm{A}\bm{x}=\bm{b}$, the *augmented Lagrangian* is $$L_\rho(\bm{x},\bm{\nu})=f(\bm{x})+\bm{\nu}^{\mathsf{T}}(\bm{A}\bm{x}-\bm{b})+\tfrac{\rho}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2,$$ and the iteration is $\bm{x}^{k+1}=\mathop{\mathrm{arg\,min}}_{\bm{x}}L_\rho(\bm{x},\bm{\nu}^k)$, $\bm{\nu}^{k+1}=\bm{\nu}^k+\rho(\bm{A}\bm{x}^{k+1}-\bm{b})$. The penalty makes the $\bm{x}$-subproblem strongly convex and the method converge under far weaker conditions (no strict convexity needed). *But* the quadratic $\tfrac{\rho}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2$ is *not separable* across blocks --- it reintroduces coupling, destroying the decomposition. ADMM resolves exactly this tension.
+
+# [12.3]{.header-section-number} ADMM
+
+ADMM (alternating direction method of multipliers) targets problems split into two variables: []{#eq:admmprob}$$\mathop{\mathrm{minimize}}\ f(\bm{x})+g(\bm{z})\quad\text{subject to}\quad\ \bm{A}\bm{x}+\bm{B}\bm{z}=\bm{c} .
+ \tag{12.1}$$ It applies the augmented Lagrangian but minimizes over $\bm{x}$ and $\bm{z}$ *alternately* (one block at a time, so each stays simple), then updates the dual. In the convenient *scaled* form (with scaled dual $\bm{u}=\bm{\nu}/\rho$):
+
+::: center
+:::
+
+Each subproblem couples only one block to the penalty, so $f$ and $g$ are handled by their own solvers --- often a linear solve for $f$ and a *proximal* step for $g$. For closed proper convex $f,g$, ADMM converges: the residual $\bm{A}\bm{x}^k+\bm{B}\bm{z}^k-\bm{c}\to{\bm{0}}$ and the objective approaches the optimum. Convergence is only *linear* at best and modestly accurate, but ADMM reaches useful accuracy fast and parallelizes beautifully --- its great strengths.
+
+#### Residuals.
+
+The *primal residual* $\bm{r}^k=\bm{A}\bm{x}^k+\bm{B}\bm{z}^k-\bm{c}$ measures constraint violation; the *dual residual* $\bm{s}^k=\rho\bm{A}^{\mathsf{T}}\bm{B}(\bm{z}^k-\bm{z}^{k-1})$ measures the change between iterates. Both should go to zero; their norms are the standard stopping criterion.
+
+# [12.4]{.header-section-number} Example: ADMM for the LASSO
+
+Write the LASSO $\tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{x} \right\rVert_1$ in the form [(12.1)](#eq:admmprob) by splitting the smooth and nonsmooth parts with a copy $\bm{z}$: $$\mathop{\mathrm{minimize}}\ \tfrac12\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{z} \right\rVert_1\quad\text{subject to}\quad\ \bm{x}-\bm{z}={\bm{0}}.$$ The ADMM updates become a *ridge solve* and a *soft-threshold*: []{#eq:lassox}$$\begin{align}
+  \bm{x}^{k+1}&=(\bm{A}^{\mathsf{T}}\bm{A}+\rho\bm{I})^{-1}\big(\bm{A}^{\mathsf{T}}\bm{b}+\rho(\bm{z}^k-\bm{u}^k)\big), \tag{12.2}\\
+  \bm{z}^{k+1}&=\mathcal S_{\lambda/\rho}\big(\bm{x}^{k+1}+\bm{u}^k\big),\qquad
+  \bm{u}^{k+1}=\bm{u}^k+\bm{x}^{k+1}-\bm{z}^{k+1}.
+\end{align}$$ The matrix $\bm{A}^{\mathsf{T}}\bm{A}+\rho\bm{I}$ is factored *once* and reused every iteration --- so each step is one cheap back-substitution plus a soft-threshold.
+
+# [12.5]{.header-section-number} Consensus and distributed optimization
+
+ADMM shines when data is distributed. To minimize a sum $\sum_{i=1}^N f_i(\bm{x})$ where agent $i$ holds only $f_i$, give each a local copy $\bm{x}_i$ and force agreement with a global $\bm{z}$: $$\mathop{\mathrm{minimize}}\ \sum_{i=1}^N f_i(\bm{x}_i)\quad\text{subject to}\quad\ \bm{x}_i=\bm{z}\ \ (i=1,\dots,N).$$ *Consensus ADMM* is then $$\begin{align*}
+  \bm{x}_i^{k+1}&=\mathop{\mathrm{arg\,min}}_{\bm{x}_i}\Big(f_i(\bm{x}_i)+\tfrac{\rho}{2}\left\lVert \bm{x}_i-\bm{z}^k+\bm{u}_i^k \right\rVert_2^2\Big) && \text{(local, in parallel)},\\
+  \bm{z}^{k+1}&=\tfrac1N\sum_i(\bm{x}_i^{k+1}+\bm{u}_i^k) && \text{(average / gather)},\\
+  \bm{u}_i^{k+1}&=\bm{u}_i^k+\bm{x}_i^{k+1}-\bm{z}^{k+1} && \text{(local).}
+\end{align*}$$ Each agent solves a small *local* problem using only its own data; the only communication is averaging the local estimates. The iterates converge to the solution of the *centralized* problem. This is the backbone of distributed model fitting and a close cousin of federated learning.
+
+# [12.6]{.header-section-number} Summary
+
+- *Dual decomposition* splits a separable objective via a coupling price $\bm{\nu}$, but is fragile and slow.
+
+- The *augmented Lagrangian* adds a penalty for robustness --- at the cost of separability.
+
+- *ADMM* [(12.1)](#eq:admmprob) alternates $\bm{x}$- and $\bm{z}$-minimization plus a dual update, recovering both decomposability and robustness; for the LASSO it is a ridge solve plus a soft-threshold [(12.2)](#eq:lassox).
+
+- *Consensus ADMM* distributes a sum across agents that solve local problems and only average --- distributed optimization with minimal communication.
+
+Chapters 10--12 cover large-scale convex optimization. Chapter 13 leaves the convex world for *integer* and combinatorial problems, where decisions are discrete.

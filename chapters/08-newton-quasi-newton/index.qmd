@@ -1,0 +1,69 @@
+---
+title: 'Chapter 8: Newton & Quasi-Newton Methods'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](08_newton.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+Gradient descent's speed is hostage to the condition number; **Newton's method** removes that
+dependence by using curvature. We derive the **Newton step** and **Newton decrement**, show
+Newton's method is **affine-invariant** and converges **quadratically** near the optimum, sketch
+the **self-concordance** theory (★) that makes its analysis constant-free, and then trade exact
+Hessians for cheap approximations: **BFGS** and **L-BFGS** (quasi-Newton) and nonlinear conjugate
+gradient. The theme is the cost/convergence trade-off between first- and second-order methods.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Derive the **Newton step** $\Delta x_{\mathrm{nt}}=-\nabla^2 f(x)^{-1}\nabla f(x)$ as the
+   minimizer of the second-order model, and use the **Newton decrement** as a stopping criterion.
+
+2. Explain **affine invariance** and why it makes Newton's method immune to conditioning.
+3. State the **two-phase** convergence (damped → quadratic) and the role of **self-concordance**
+   (★).
+
+4. Derive the **BFGS** update from the **secant equation** and explain **L-BFGS** for large-scale
+   problems.
+
+5. Implement Newton's method and compare gradient descent, Newton, and quasi-Newton on a real
+   problem (cost per step vs. number of steps).
+
+## Prerequisites
+
+- Chapter 7 (descent methods, line search, conditioning) and Chapter 2 (Hessians, convergence
+  rates).
+
+- Python + NumPy/SciPy for the implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](08_newton.ipynb){download="08_newton.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/08-newton-quasi-newton/08_newton.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Ch. 9 (§9.5 Newton's method, §9.6 self-concordance).
+- Nocedal & Wright, *Numerical Optimization*, Ch. 3, 6 (quasi-Newton).

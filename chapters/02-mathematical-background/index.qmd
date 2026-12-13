@@ -1,0 +1,67 @@
+---
+title: 'Chapter 2: Mathematical Background ★'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} *(grad-track refresher; advanced undergraduates may skim, short course omits)*
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](02_math_background.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+A self-contained refresher of the linear algebra and multivariable calculus the course relies on:
+vectors, norms and inner products; symmetric matrices, eigendecomposition, and positive
+(semi)definiteness; gradients, Hessians, and the multivariable chain rule; first- and
+second-order Taylor expansion; the topology needed to state existence of minimizers (Weierstrass);
+and the vocabulary of **convergence rates** (linear/superlinear/quadratic) used throughout the
+algorithms chapters. Marked ★ — readers fluent in this material can skip to Chapter 3.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Work fluently with $\ell_p$ **norms** and inner products, and apply the Cauchy–Schwarz
+   inequality and norm equivalence.
+
+2. Characterize **positive (semi)definite** matrices four equivalent ways (quadratic form,
+   eigenvalues, Gram factorization, principal minors) and recognize quadratic forms.
+
+3. Compute **gradients and Hessians** of the functions that recur in optimization (linear,
+   quadratic, least-squares, compositions) using the chain rule.
+
+4. Write first- and second-order **Taylor expansions** and use them to reason locally.
+5. State when a minimizer **exists** (continuity + compactness/coercivity), and classify the
+   **convergence rate** of an iterative sequence.
+
+## Prerequisites
+
+- A prior linear-algebra and multivariable-calculus course (this chapter refreshes, not teaches).
+- Python + NumPy for the examples.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](02_math_background.ipynb){download="02_math_background.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/02-mathematical-background/02_math_background.ipynb) |
+
+## Reading
+
+- Boyd & Vandenberghe, *Convex Optimization*, Appendices A (math background) and C (derivatives).
+- Nocedal & Wright, *Numerical Optimization*, Appendix A and §2.1, §3.3 (convergence rates).

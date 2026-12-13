@@ -1,0 +1,12 @@
+# Course-specific settings for scripts/build_site.py.
+repo: badnava-babak/optimization-methods
+title: Optimization Methods and Their Applications
+semester_i: [1, 9]           # first and last chapter of Semester I; the rest are Semester II
+semester_titles:
+  - Foundations, convex modeling, and classical algorithms
+  - Large-scale, stochastic, discrete, and applications
+colab_missing: {}            # numpy, scipy, cvxpy, matplotlib are all preinstalled on Colab
+companion:
+  title: Sequential Decision Making
+  url: https://badnava-babak.github.io/sequential-decision-making/
+  blurb: The follow-on course on optimal control, reinforcement learning, and online learning.

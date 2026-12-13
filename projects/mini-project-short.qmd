@@ -1,0 +1,38 @@
+---
+title: Mini-Project — Short Version
+---
+
+**Optimization Methods and Their Applications — Essentials Track**
+
+## Goal
+A focused applied problem modeled and solved primarily in **CVXPY**, demonstrating the
+modeling → recognize-class → solve → interpret workflow. Smaller in scope than the comprehensive
+final project, and scoped to the short track (modeling, convexity, duality/KKT, gradient &
+proximal methods, Chapters 1, 3–7, 10, 16).
+
+## Suggested problems
+Build on a Chapter 16 capstone with real or provided data:
+
+- **ML:** regularized / sparse regression (LASSO, Ch. 10) or a small SVM (Ch. 16) on a dataset;
+  report sparsity or accuracy and interpret the coefficients.
+
+- **Control/signal:** an FIR filter design (Ch. 16) or a resource/power-allocation LP/QP; report
+  the frequency response or the allocation and its sensitivity (duals).
+
+- **Finance:** a mean–variance or **CVaR** portfolio allocation (Ch. 16); compare to an
+  equal-weight baseline and discuss the risk/return trade-off.
+
+## Deliverables
+
+- A runnable Jupyter notebook reproducing all results in the `uv` environment (`uv run …`).
+- A short report (2–4 pages): formulation, method, results, brief analysis.
+- A short presentation in the final week.
+
+## Grading rubric (35% of course grade)
+
+| Criterion | Weight |
+|-----------|-------:|
+| Problem formulation & modeling | 35% |
+| Implementation & correct results | 35% |
+| Analysis & interpretation | 15% |
+| Reproducibility & report clarity | 15% |

@@ -1,0 +1,124 @@
+---
+title: 'Chapter 2: Mathematical Background ★'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+A compact refresher of the linear algebra and multivariable calculus the rest of the course assumes: norms and inner products, symmetric matrices and positive definiteness, gradients and Hessians, Taylor expansion, existence of minimizers, and convergence-rate vocabulary. This chapter is marked $\bigstar$: if it is all familiar, skim it and move on to Chapter 3. We collect facts and state results; proofs are standard and found in the references.
+:::
+
+# [2.1]{.header-section-number} Vectors, norms, and inner products
+
+We work in ${\mathbb{R}}^n$ with the standard inner product $\left\langle \bm{x},\, \bm{y} \right\rangle=\bm{x}^{\mathsf{T}}\bm{y}=\sum_i x_iy_i$. A *norm* $\left\lVert \cdot \right\rVert$ measures length: it is nonnegative and zero only at ${\bm{0}}$, positively homogeneous ($\left\lVert \alpha\bm{x} \right\rVert=\left\lvert \alpha \right\rvert\left\lVert \bm{x} \right\rVert$), and satisfies the triangle inequality $\left\lVert \bm{x}+\bm{y} \right\rVert\le\left\lVert \bm{x} \right\rVert+\left\lVert \bm{y} \right\rVert$. The $\ell_p$ norms are $$\left\lVert \bm{x} \right\rVert_p=\Big(\textstyle\sum_i\left\lvert x_i \right\rvert^p\Big)^{1/p}\ (p\ge1),\qquad
+  \left\lVert \bm{x} \right\rVert_\infty=\max_i\left\lvert x_i \right\rvert,$$ with $\left\lVert \bm{x} \right\rVert_1$, $\left\lVert \bm{x} \right\rVert_2$ (Euclidean), and $\left\lVert \bm{x} \right\rVert_\infty$ the cases we use most. The Euclidean norm comes from the inner product: $\left\lVert \bm{x} \right\rVert_2^2=\bm{x}^{\mathsf{T}}\bm{x}$.
+
+::: {.thm-block .thm-theorem}
+**Theorem 2.1.1** (Cauchy--Schwarz). $\left\lvert \bm{x}^{\mathsf{T}}\bm{y} \right\rvert\le\left\lVert \bm{x} \right\rVert_2\left\lVert \bm{y} \right\rVert_2$, with equality iff $\bm{x},\bm{y}$ are collinear.
+:::
+
+::: {.thm-block .thm-remark}
+**Remark 2.1.2** (Norm equivalence). On ${\mathbb{R}}^n$ all norms are *equivalent*: for norms $\left\lVert \cdot \right\rVert_a,\left\lVert \cdot \right\rVert_b$ there are constants $0<c\le C$ with $c\left\lVert \bm{x} \right\rVert_b\le\left\lVert \bm{x} \right\rVert_a\le C\left\lVert \bm{x} \right\rVert_b$ for all $\bm{x}$. So convergence does not depend on which norm we measure it in --- convenient when analyzing algorithms. (E.g. $\left\lVert \bm{x} \right\rVert_2\le\left\lVert \bm{x} \right\rVert_1\le\sqrt n\,\left\lVert \bm{x} \right\rVert_2$.)
+:::
+
+# [2.2]{.header-section-number} Symmetric matrices and definiteness
+
+Let ${\mathbb{S}}^n$ denote the symmetric $n\times n$ matrices ($\bm{A}=\bm{A}^{\mathsf{T}}$). The *eigendecomposition* of $\bm{A}\in{\mathbb{S}}^n$ is $$\bm{A}=\bm{Q}\,\bm{\Lambda}\,\bm{Q}^{\mathsf{T}}=\sum_{i=1}^n\lambda_i\bm{q}_i\bm{q}_i^{\mathsf{T}},$$ with real eigenvalues $\lambda_i$ and an orthonormal basis of eigenvectors $\bm{q}_i$ (the *spectral theorem*). The trace and determinant satisfy $\mathop{\mathrm{\mathbf{tr}}}\bm{A}=\sum_i\lambda_i$ and $\det\bm{A}=\prod_i\lambda_i$.
+
+A *quadratic form* is $q(\bm{x})=\bm{x}^{\mathsf{T}}\bm{A}\bm{x}$ with $\bm{A}\in{\mathbb{S}}^n$ (any matrix may be symmetrized without changing the form, since $\bm{x}^{\mathsf{T}}\bm{M}\bm{x}=\bm{x}^{\mathsf{T}}\tfrac12(\bm{M}+\bm{M}^{\mathsf{T}})\bm{x}$).
+
+::: {.thm-block .thm-definition}
+**Definition 2.2.1** (Positive (semi)definiteness). $\bm{A}\in{\mathbb{S}}^n$ is *positive semidefinite* ($\bm{A}\succeq 0$) if $\bm{x}^{\mathsf{T}}\bm{A}\bm{x}\ge0$ for all $\bm{x}$, and *positive definite* ($\bm{A}\succ 0$) if $\bm{x}^{\mathsf{T}}\bm{A}\bm{x}>0$ for all $\bm{x}\ne{\bm{0}}$. We write ${\mathbb{S}}^n_+$ for the PSD matrices.
+:::
+
+::: {#thm:psd .thm-block .thm-theorem}
+**Theorem 2.2.2** (Equivalent characterizations of PSD). For $\bm{A}\in{\mathbb{S}}^n$, the following are equivalent:
+
+1.  $\bm{x}^{\mathsf{T}}\bm{A}\bm{x}\ge0$ for all $\bm{x}$;
+
+2.  every eigenvalue $\lambda_i\ge0$;
+
+3.  $\bm{A}=\bm{B}^{\mathsf{T}}\bm{B}$ for some matrix $\bm{B}$ (a *Gram* factorization);
+
+4.  every principal minor of $\bm{A}$ is nonnegative.
+
+Positive *definiteness* replaces "$\ge0$" by "$>0$" and "minor" by "leading principal minor $>0$" (Sylvester's criterion).
+:::
+
+PSD matrices are central: a quadratic objective $\bm{x}^{\mathsf{T}}\bm{A}\bm{x}$ is convex iff $\bm{A}\succeq 0$ (Chapter 4), and covariance matrices (Example [1.3.3](../01-introduction/notes.qmd#ex:portfolio) in Ch. 1) are PSD by construction, since $\bm{\Sigma}={\mathbb{E}}[(\bm{r}-\bm{\mu})(\bm{r}-\bm{\mu})^{\mathsf{T}}]$ is a Gram matrix.
+
+# [2.3]{.header-section-number} Multivariable calculus
+
+Let $f:{\mathbb{R}}^n\to{\mathbb{R}}$ be differentiable. The *gradient* $\nabla f(\bm{x})\in{\mathbb{R}}^n$ collects the partials, and for twice-differentiable $f$ the *Hessian* $\nabla^2f(\bm{x})\in{\mathbb{S}}^n$ collects the second partials: $$\big(\nabla f(\bm{x})\big)_i=\frac{\partial f}{\partial x_i},\qquad
+  \big(\nabla^2f(\bm{x})\big)_{ij}=\frac{\partial^2 f}{\partial x_i\,\partial x_j}.$$ The Hessian is symmetric when the second partials are continuous (Clairaut/Schwarz). For a vector map $\bm{g}:{\mathbb{R}}^n\to{\mathbb{R}}^m$, the *Jacobian* $\bm{D}\bm{g}(\bm{x})\in{\mathbb{R}}^{m\times n}$ has rows $\nabla g_i(\bm{x})^{\mathsf{T}}$.
+
+::: {.thm-block .thm-theorem}
+**Theorem 2.3.1** (Chain rule). If $g(\bm{x})=h(\bm{g}(\bm{x}))$ with $\bm{g}:{\mathbb{R}}^n\to{\mathbb{R}}^m$ and $h:{\mathbb{R}}^m\to{\mathbb{R}}$, then $\nabla g(\bm{x})=\bm{D}\bm{g}(\bm{x})^{\mathsf{T}}\,\nabla h(\bm{g}(\bm{x}))$.
+:::
+
+#### Gradients you should know cold.
+
+These recur constantly.
+
+::: center
+| $f(\bm{x})$ | $\nabla f(\bm{x})$ | $\nabla^2f(\bm{x})$ |
+|:---|:---|:---|
+| $\bm{a}^{\mathsf{T}}\bm{x}$ | $\bm{a}$ | ${\bm{0}}$ |
+| $\bm{x}^{\mathsf{T}}\bm{A}\bm{x}$  ($\bm{A}\in{\mathbb{S}}^n$) | $2\bm{A}\bm{x}$ | $2\bm{A}$ |
+| $\tfrac{1}{2}\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2$ | $\bm{A}^{\mathsf{T}}(\bm{A}\bm{x}-\bm{b})$ | $\bm{A}^{\mathsf{T}}\bm{A}$ |
+| $h(\bm{A}\bm{x}+\bm{b})$ | $\bm{A}^{\mathsf{T}}\nabla h(\bm{A}\bm{x}+\bm{b})$ | $\bm{A}^{\mathsf{T}}\nabla^2h(\cdot)\,\bm{A}$ |
+:::
+
+# [2.4]{.header-section-number} Taylor expansion
+
+Taylor's theorem lets us approximate $f$ near a point $\bm{x}$ --- the basis of nearly every optimality condition and algorithm. For twice-differentiable $f$ and a step $\bm{v}$, []{#eq:taylor1}[]{#eq:taylor2}$$\begin{align}
+  f(\bm{x}+\bm{v}) &= f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}\bm{v}+o(\left\lVert \bm{v} \right\rVert)
+    &&\text{(first order)}, \tag{2.1}\\
+  f(\bm{x}+\bm{v}) &= f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}\bm{v}+\tfrac{1}{2}\bm{v}^{\mathsf{T}}\nabla^2f(\bm{x})\bm{v}
+    +o(\left\lVert \bm{v} \right\rVert^2) &&\text{(second order)}.
+ \tag{2.2}\end{align}$$ The exact (mean-value) form states $f(\bm{x}+\bm{v})=f(\bm{x})+\nabla f(\bm{x}+t\bm{v})^{\mathsf{T}}\bm{v}$ for some $t\in(0,1)$. [Equation (2.1)](#eq:taylor1) says the gradient gives the best *linear* local model (its negative is the steepest-descent direction); [Equation (2.2)](#eq:taylor2) says the Hessian captures local curvature, which is what distinguishes minima from saddle points.
+
+# [2.5]{.header-section-number} Sets, continuity, and existence of minimizers
+
+A set $\mathcal S\subseteq{\mathbb{R}}^n$ is *open* if every point has a ball around it inside $\mathcal S$, *closed* if it contains its limit points, and *compact* iff it is closed and bounded (Heine--Borel). These notions decide whether an optimization problem even *has* a solution.
+
+::: {#thm:weierstrass .thm-block .thm-theorem}
+**Theorem 2.5.1** (Weierstrass). A continuous function $f$ on a nonempty compact set $\mathcal X\subseteq{\mathbb{R}}^n$ attains its minimum and maximum on $\mathcal X$.
+:::
+
+Feasible sets are often unbounded, so we also use *coercivity*: $f$ is coercive if $f(\bm{x})\to+\infty$ as $\left\lVert \bm{x} \right\rVert\to\infty$. A continuous coercive $f$ attains its minimum on any nonempty closed set (minimize over a large enough compact sublevel set, then apply [Theorem 2.5.1](#thm:weierstrass)). This is how we will guarantee solutions exist before trying to compute them.
+
+# [2.6]{.header-section-number} Sequences and rates of convergence
+
+Iterative algorithms produce a sequence $\bm{x}_0,\bm{x}_1,\dots$ meant to approach a solution $\bm{x}^\star$. *How fast* matters as much as *whether*. Let $e_k=\left\lVert \bm{x}_k-\bm{x}^\star \right\rVert$.
+
+::: {.thm-block .thm-definition}
+**Definition 2.6.1** (Rates of convergence). Suppose $e_k\to0$. The convergence is
+
+- **Q-linear** (with rate $r$) if $\displaystyle\limsup_{k\to\infty}\frac{e_{k+1}}{e_k}=r\in(0,1)$;
+
+- **Q-superlinear** if $\displaystyle\lim_{k\to\infty}\frac{e_{k+1}}{e_k}=0$;
+
+- **Q-quadratic** if $\displaystyle\limsup_{k\to\infty}\frac{e_{k+1}}{e_k^2}=M<\infty$.
+:::
+
+Intuitively, linear convergence adds a roughly constant number of correct digits per iteration, while quadratic convergence *doubles* the correct digits each step. Gradient descent is typically linear; Newton's method is quadratic near the solution (Chapters 7--8). We also use big-$O$ notation: $e_k=O(1/k)$ means $e_k\le C/k$ for some constant $C$ and all large $k$, describing how error decays with iteration count.
+
+★ *Advanced:* The "Q" stands for *quotient*. There is a weaker "R-rate" (root) notion that bounds $e_k$ by a convergent sequence without controlling the quotient; we will not need it.
+
+# [2.7]{.header-section-number} Summary
+
+- Norms and inner products measure size and angle; on ${\mathbb{R}}^n$ all norms are equivalent.
+
+- Symmetric PSD matrices --- characterized by quadratic forms, eigenvalues, or Gram factorization ([Theorem 2.2.2](#thm:psd)) --- underlie convex quadratics and covariances.
+
+- Gradients and Hessians, via the chain rule, give the linear and quadratic local models [(2.1)](#eq:taylor1)--[(2.2)](#eq:taylor2) that drive every algorithm.
+
+- Continuity plus compactness or coercivity ([Theorem 2.5.1](#thm:weierstrass)) guarantees a minimizer exists; convergence-rate vocabulary tells us how fast we reach it.
+
+With this in hand, Chapter 3 builds convex *sets* and Chapter 4 convex *functions*, the structures that make optimization tractable.

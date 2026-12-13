@@ -1,0 +1,47 @@
+---
+title: 'Problem Set 8: Newton & Quasi-Newton Methods'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/08_newton.ipynb`.*
+
+# Problem 1: Newton step & decrement {#problem-1-newton-step-decrement .unnumbered}
+
+Let $\nabla^2f(\bm{x})\succ 0$.
+
+(a) Show the Newton step $\Delta\bm{x}_{\mathrm{nt}}=-\nabla^2f(\bm{x})^{-1}\nabla f(\bm{x})$ minimizes the second-order model $\hat f(\bm{x}+\bm{v})$.
+
+(b) Show the model's predicted decrease is $f(\bm{x})-\inf_{\bm{v}}\hat f(\bm{x}+\bm{v})=\tfrac{1}{2}\lambda(\bm{x})^2$ where $\lambda(\bm{x})^2=\nabla f^{\mathsf{T}}\nabla^2f^{-1}\nabla f$.
+
+(c) Show $\nabla f(\bm{x})^{\mathsf{T}}\Delta\bm{x}_{\mathrm{nt}}=-\lambda(\bm{x})^2<0$ (a descent direction).
+
+# Problem 2: Affine invariance {#problem-2-affine-invariance .unnumbered}
+
+Let $\bm{T}$ be invertible and $\tilde f(\bm{y})=f(\bm{T}\bm{y})$. Compute $\nabla\tilde f$ and $\nabla^2\tilde f$, and show the Newton step of $\tilde f$ satisfies $\Delta\bm{y}_{\mathrm{nt}}=\bm{T}^{-1}\Delta\bm{x}_{\mathrm{nt}}$. Conclude the iterates satisfy $\bm{y}_k=\bm{T}^{-1}\bm{x}_k$.
+
+# Problem 3: Quadratics {#problem-3-quadratics .unnumbered}
+
+Let $f(\bm{x})=\tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{A}\bm{x}+\bm{b}^{\mathsf{T}}\bm{x}$ with $\bm{A}\succ 0$.
+
+(a) Show one (full) Newton step from any $\bm{x}_0$ lands exactly on the minimizer.
+
+(b) Contrast with gradient descent: how many iterations does it need for accuracy $\varepsilon$, and on what does that depend?
+
+# Problem 4: BFGS secant & positive definiteness {#problem-4-bfgs-secant-positive-definiteness .unnumbered}
+
+The inverse BFGS update is $$\bm{H}_{k+1}=(\bm{I}-\rho\bm{s}\bm{y}^{\mathsf{T}})\bm{H}_k(\bm{I}-\rho\bm{y}\bm{s}^{\mathsf{T}})+\rho\bm{s}\bm{s}^{\mathsf{T}},\qquad\rho=\tfrac{1}{\bm{y}^{\mathsf{T}}\bm{s}},$$ with $\bm{s}=\bm{s}_k,\ \bm{y}=\bm{y}_k$.
+
+(a) Verify the secant equation $\bm{H}_{k+1}\bm{y}=\bm{s}$.
+
+(b) Show that if $\bm{H}_k\succ 0$ and $\bm{y}^{\mathsf{T}}\bm{s}>0$, then $\bm{H}_{k+1}\succ 0$.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Implement Newton's method (with backtracking and the Newton-decrement stopping rule) for logistic regression, and plot $f(\bm{x}_k)-p^\star$ on a log scale against the gradient-descent curve.
+
+(b) Print $\left\lVert \nabla f(\bm{x}_k) \right\rVert$ along the Newton iterates and identify the quadratic (digit-doubling) phase.
+
+(c) Rescale one feature by $10^3$ and report the iteration counts of gradient descent vs. Newton, demonstrating Newton's conditioning independence.

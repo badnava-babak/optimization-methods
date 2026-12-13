@@ -1,0 +1,47 @@
+---
+title: 'Problem Set 13: Integer & Combinatorial Optimization'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/13_integer.ipynb`.*
+
+# Problem 1: Modeling with binaries {#problem-1-modeling-with-binaries .unnumbered}
+
+Formulate each as a (mixed-)integer linear program.
+
+(a) *Knapsack*: choose items to maximize value within a weight budget $W$.
+
+(b) *Fixed charge*: producing $x_i>0$ at facility $i$ incurs a one-time cost $f_i$ plus a per-unit cost $c_i$, with capacity $U_i$.
+
+(c) *Either-or*: enforce that at least one of $\bm{a}^{\mathsf{T}}\bm{x}\le b$ or $\bm{c}^{\mathsf{T}}\bm{x}\le
+            d$ holds.
+
+# Problem 2: LP relaxation & integrality gap {#problem-2-lp-relaxation-integrality-gap .unnumbered}
+
+(a) Prove that for a minimization IP, the LP relaxation value satisfies $z_{\mathrm{LP}}\le
+            z_{\mathrm{IP}}$.
+
+(b) Give a small instance with a strictly positive integrality gap.
+
+# Problem 3: Branch-and-bound {#problem-3-branch-and-bound .unnumbered}
+
+Describe branch-and-bound for a minimization IP, explaining (i) how the LP relaxation provides a bound, (ii) the two pruning rules, and (iii) the branching step. Comment on worst-case vs. practical performance.
+
+# Problem 4: Total unimodularity {#problem-4-total-unimodularity .unnumbered}
+
+(a) Define a totally unimodular (TU) matrix.
+
+(b) State the consequence for the LP relaxation of an IP whose constraint matrix is TU and right-hand side is integer.
+
+(c) Why does this make the assignment problem solvable as a plain LP?
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Solve a 0/1 knapsack by its LP relaxation (`linprog`) and exactly (`scipy.optimize.milp`); report both values and the integrality gap.
+
+(b) Implement branch-and-bound using LP-relaxation bounds; verify it matches `milp` and report how many nodes it explores vs. $2^n$.
+
+(c) Solve an assignment problem's LP relaxation and confirm the solution is integral, matching `scipy.optimize.linear_sum_assignment`.

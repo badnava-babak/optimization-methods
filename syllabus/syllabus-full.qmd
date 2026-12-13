@@ -1,0 +1,79 @@
+---
+title: Syllabus — Comprehensive (Two-Semester) Version
+---
+
+**Optimization Methods and Their Applications**
+
+See [Course description](/syllabus/course-description.qmd) for the catalog description, prerequisites, and learning outcomes.
+This document gives the two-semester schedule, grading, and policies.
+
+- **Format:** two 14-week semesters, ~2 lecture units/week.
+- **Tooling:** Python + NumPy/SciPy + CVXPY, managed with `uv` (see `pyproject.toml`).
+- **Notation ★:** advanced/theory items are optional for undergraduates, expected for graduates.
+
+---
+
+## Semester I — Foundations, Convex Modeling & Classical Algorithms
+
+| Week | Chapter | Topic | Key deliverable |
+|-----:|:-------:|-------|-----------------|
+| 1 | 1 | Introduction & optimization modeling; taxonomy; first CVXPY models | PS1 out |
+| 2 | 2 | Mathematical background ★ (linear algebra, gradients/Hessians, Taylor) | — |
+| 3 | 3 | Convex sets; cones (PSD, SOC); separating/supporting hyperplanes | PS1 due, PS2 out |
+| 4 | 4 | Convex functions; first/second-order conditions; conjugates; quasiconvexity | — |
+| 5 | 5 | Convex problems: LP, QP, QCQP, SOCP, SDP, geometric programming | PS2 due, PS3 out |
+| 6 | 5 | Modeling clinic: transforming problems to standard conic form | — |
+| 7 | 6 | Duality: Lagrangian, weak/strong duality, Slater | PS3 due, PS4 out |
+| 8 | 6 | KKT conditions; sensitivity; optimality certificates | — |
+| 9 | 7 | Unconstrained minimization; descent; gradient/steepest descent | PS4 due, PS5 out |
+| 10 | 7 | Line search; convergence rates ★ | — |
+| 11 | 8 | Newton's method; self-concordance ★ | PS5 due, PS6 out |
+| 12 | 8 | Quasi-Newton (BFGS/L-BFGS); nonlinear conjugate gradient | — |
+| 13 | 9 | Constrained optimization; barrier method; interior-point methods | PS6 due |
+| 14 | 9 | Review; primal-dual interior point; project proposal workshop | Proposal due |
+
+## Semester II — Large-Scale, Stochastic, Discrete & Applications
+
+| Week | Chapter | Topic | Key deliverable |
+|-----:|:-------:|-------|-----------------|
+| 1 | 10 | Subgradients; proximal operator; projected/proximal gradient | PS7 out |
+| 2 | 10 | ISTA/FISTA; Nesterov acceleration | — |
+| 3 | 11 | Stochastic gradient descent; mini-batching | PS7 due, PS8 out |
+| 4 | 11 | Variance reduction (SVRG/SAGA); Adam; coordinate descent | — |
+| 5 | 12 | ADMM; operator splitting | PS8 due, PS9 out |
+| 6 | 12 | Dual decomposition; consensus & distributed optimization | — |
+| 7 | 13 | Integer/combinatorial: ILP modeling; LP relaxation | PS9 due, PS10 out |
+| 8 | 13 | Branch-and-bound; cutting planes; total unimodularity | — |
+| 9 | 14 | Global/nonconvex; SQP; convex relaxations (Lagrangian/SDP) | PS10 due, PS11 out |
+| 10 | 14 | Metaheuristics overview; nonconvexity in deep learning | — |
+| 11 | 15 | Robust optimization; uncertainty sets | PS11 due, PS12 out |
+| 12 | 15 | Chance constraints; stochastic programming / scenario methods | — |
+| 13 | 16 | Applications capstones: ML, control/signal, finance deep-dives | PS12 due |
+| 14 | 16 | Project presentations | Final project due |
+
+---
+
+## Grading
+
+| Component | Weight |
+|-----------|-------:|
+| Problem sets (12 total, theory + coding) | 55% |
+| Final project (proposal, report, presentation) | 35% |
+| Participation / modeling clinics | 10% |
+| **Total** | **100%** |
+
+### Final project
+A substantial applied optimization project: formulate a real problem in ML, control/signal
+processing, or finance; implement a solution (CVXPY and/or a from-scratch algorithm); analyze
+and present results. Milestones: proposal (end of Semester I), report + code, presentation
+(final week). Brief and rubric: [Final project full](/projects/final-project-full.qmd).
+
+## Policies
+
+- **Collaboration.** Discussion of concepts is encouraged; submitted work (write-ups and code)
+  must be your own. Cite collaborators and external sources.
+
+- **Coding.** Assignments are submitted as runnable Jupyter notebooks; code must execute
+  end-to-end against the pinned environment.
+
+- **Late work / accommodations.** Set per offering by the instructor.

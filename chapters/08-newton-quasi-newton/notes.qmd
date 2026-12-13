@@ -1,0 +1,96 @@
+---
+title: 'Chapter 8: Newton & Quasi-Newton Methods'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Gradient descent slows down by a factor of the condition number. Newton's method uses the Hessian to rescale the problem locally, becoming affine-invariant and ultimately *quadratically* convergent. We derive the Newton step and decrement, describe the two-phase convergence and the self-concordance theory behind it, and then approximate the Hessian cheaply with quasi-Newton (BFGS, L-BFGS) methods --- the workhorses of smooth optimization at scale.
+:::
+
+# [8.1]{.header-section-number} The Newton step
+
+At $\bm{x}$, replace $f$ by its second-order Taylor model (Chapter 2) $\hat f(\bm{x}+\bm{v})=f(\bm{x})+\nabla f(\bm{x})^{\mathsf{T}}\bm{v}+\tfrac{1}{2}\bm{v}^{\mathsf{T}}\nabla^2f(\bm{x})\bm{v} .$ Minimizing this convex quadratic in $\bm{v}$ (assume $\nabla^2f\succ 0$) gives the *Newton step* []{#eq:nt}$$\Delta\bm{x}_{\mathrm{nt}}=-\nabla^2f(\bm{x})^{-1}\nabla f(\bm{x}).
+ \tag{8.1}$$ Newton's method takes $\bm{x}_{k+1}=\bm{x}_k+t_k\Delta\bm{x}_{\mathrm{nt}}$ with $t_k$ from backtracking (*damped* Newton); near the optimum the full step $t_k=1$ is taken (*pure* Newton).
+
+::: {.thm-block .thm-definition}
+**Definition 8.1.1** (Newton decrement). $\lambda(\bm{x})=\big(\nabla f(\bm{x})^{\mathsf{T}}\nabla^2f(\bm{x})^{-1}\nabla f(\bm{x})\big)^{1/2}
+=\big(-\nabla f(\bm{x})^{\mathsf{T}}\Delta\bm{x}_{\mathrm{nt}}\big)^{1/2}$.
+:::
+
+The decrement measures proximity to optimality in the natural (Hessian) norm: the quadratic model predicts $f(\bm{x})-\inf_{\bm{v}}\hat f(\bm{x}+\bm{v})=\tfrac{1}{2}\lambda(\bm{x})^2$, so $\tfrac{1}{2}\lambda(\bm{x})^2\le\varepsilon$ is the standard stopping rule. It is also the directional derivative size: $\nabla f^{\mathsf{T}}\Delta\bm{x}_{\mathrm{nt}}=-\lambda^2<0$, confirming a descent direction.
+
+# [8.2]{.header-section-number} Affine invariance
+
+::: {#prop:affine .thm-block .thm-proposition}
+**Proposition 8.2.1** (Affine invariance). Let $\bm{x}=\bm{T}\bm{y}$ ($\bm{T}$ invertible) and $\tilde f(\bm{y})=f(\bm{T}\bm{y})$. Newton's method on $\tilde f$ from $\bm{y}_0=\bm{T}^{-1}\bm{x}_0$ produces iterates $\bm{y}_k=\bm{T}^{-1}\bm{x}_k$ --- exactly the Newton iterates of $f$, transformed.
+:::
+
+In words, Newton's method does not see the coordinate system: rescaling or otherwise linearly distorting the variables changes nothing. Since conditioning is precisely such a distortion, **Newton's convergence is independent of the condition number** --- the defect that crippled gradient descent (Chapter 7) simply does not arise. Gradient descent, by contrast, is *not* affine-invariant.
+
+# [8.3]{.header-section-number} Convergence
+
+Assume $f$ is strongly convex with Lipschitz Hessian, $\left\lVert \nabla^2f(\bm{x})-\nabla^2f(\bm{y}) \right\rVert\le M\left\lVert \bm{x}-\bm{y} \right\rVert$. Newton's method converges in two phases.
+
+::: {#thm:newtonconv .thm-block .thm-theorem}
+**Theorem 8.3.1** (Two-phase convergence, sketch). There are constants $\eta,\gamma>0$ such that:
+
+- **Damped phase:** while $\left\lVert \nabla f(\bm{x}_k) \right\rVert_2>\eta$, backtracking guarantees a fixed decrease $f(\bm{x}_{k+1})\le f(\bm{x}_k)-\gamma$ --- so this phase lasts at most $(f(\bm{x}_0)-p^\star)/\gamma$ steps.
+
+- **Quadratic phase:** once $\left\lVert \nabla f(\bm{x}_k) \right\rVert_2\le\eta$, the step size is $t=1$ and $\left\lVert \nabla f(\bm{x}_{k+1}) \right\rVert_2\le C\,\left\lVert \nabla f(\bm{x}_k) \right\rVert_2^2$ --- the error *squares* each step.
+:::
+
+Quadratic convergence (Chapter 2) means the number of accurate digits doubles per iteration: after entering the quadratic phase, a handful of steps reach machine precision. The total count is $O\!\big(f(\bm{x}_0)-p^\star\big)+O(\log\log(1/\varepsilon))$ --- the second term is effectively a constant. The price is forming and factoring $\nabla^2f$ each step, $O(n^3)$ in general.
+
+#### For a quadratic, Newton is exact.
+
+If $f(\bm{x})=\tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{A}\bm{x}+\bm{b}^{\mathsf{T}}\bm{x}$, then $\Delta\bm{x}_{\mathrm{nt}}=-\bm{A}^{-1}(\bm{A}\bm{x}+\bm{b})$ and $\bm{x}+\Delta\bm{x}_{\mathrm{nt}}=-\bm{A}^{-1}\bm{b}=\bm{x}^\star$ in *one* step.
+
+# [8.4]{.header-section-number} Self-concordance $\bigstar$
+
+The constants $\eta,\gamma,C$ above depend on $m,M$, which are unknown and coordinate-dependent --- unsatisfying for an affine-invariant method. *Self-concordance* repairs this.
+
+::: {.thm-block .thm-definition}
+**Definition 8.4.1** (Self-concordant). A convex $f:{\mathbb{R}}\to{\mathbb{R}}$ is *self-concordant* if $\left\lvert f'''(x) \right\rvert\le2\,f''(x)^{3/2}$; a multivariate $f$ is self-concordant if it is so along every line. (Examples: $-\log x$, $-\log\det\bm{X}$.)
+:::
+
+For self-concordant $f$, the two-phase analysis holds with *absolute* constants --- the bounds involve only the Newton decrement, not $m,M$ or the coordinates. This is the theoretical foundation of interior-point methods (Chapter 9), whose barrier functions are self-concordant.
+
+# [8.5]{.header-section-number} Quasi-Newton methods
+
+Newton's cost --- forming $\nabla^2f$ and solving an $n\times n$ system each step --- is often prohibitive. *Quasi-Newton* methods build an approximation $\bm{B}_k\approx\nabla^2f(\bm{x}_k)$ (or its inverse $\bm{H}_k$) from gradients alone, enforcing the *secant equation* []{#eq:secant}$$\bm{B}_{k+1}\bm{s}_k=\bm{y}_k,\qquad \bm{s}_k=\bm{x}_{k+1}-\bm{x}_k,\ \ \bm{y}_k=\nabla f(\bm{x}_{k+1})-\nabla f(\bm{x}_k),
+ \tag{8.2}$$ the multivariate analogue of a finite-difference second derivative.
+
+::: {.thm-block .thm-definition}
+**Definition 8.5.1** (BFGS update). The BFGS update of the inverse Hessian approximation is $$\bm{H}_{k+1}=\Big(\bm{I}-\rho_k\bm{s}_k\bm{y}_k^{\mathsf{T}}\Big)\bm{H}_k\Big(\bm{I}-\rho_k\bm{y}_k\bm{s}_k^{\mathsf{T}}\Big)+\rho_k\bm{s}_k\bm{s}_k^{\mathsf{T}},\qquad \rho_k=\frac{1}{\bm{y}_k^{\mathsf{T}}\bm{s}_k}.$$
+:::
+
+BFGS satisfies the secant equation and, when the *curvature condition* $\bm{y}_k^{\mathsf{T}}\bm{s}_k>0$ holds (guaranteed by a proper line search), keeps $\bm{H}_{k+1}\succ 0$. The step is $\bm{x}_{k+1}=\bm{x}_k-t_k\bm{H}_k\nabla f(\bm{x}_k)$ --- no Hessian, no linear solve, and convergence is *superlinear*. For large $n$, **L-BFGS** stores only the last $m$ pairs $(\bm{s}_i,\bm{y}_i)$ and applies $\bm{H}_k\nabla f$ implicitly by a two-loop recursion in $O(mn)$ time and memory --- the default method for large smooth problems (and behind much of deep-learning's L-BFGS fine-tuning). Nonlinear *conjugate gradient* is a related low-memory first-order method.
+
+# [8.6]{.header-section-number} Which method?
+
+::: center
+| Method              | Cost / step | Iterations             | Convergence |
+|:--------------------|:------------|:-----------------------|:------------|
+| Gradient descent    | $O(n)$      | many ($\propto\kappa$) | linear      |
+| Quasi-Newton (BFGS) | $O(n^2)$    | moderate               | superlinear |
+| L-BFGS              | $O(mn)$     | moderate               | superlinear |
+| Newton              | $O(n^3)$    | few                    | quadratic   |
+:::
+
+The right choice balances per-step cost against iteration count: Newton when $n$ is small or Hessians are cheap, L-BFGS for large smooth problems, gradient/stochastic methods (Chapters 10--11) when even gradients are expensive.
+
+# [8.7]{.header-section-number} Summary
+
+- The Newton step [(8.1)](#eq:nt) minimizes the second-order model; the Newton decrement $\lambda(\bm{x})$ measures suboptimality and gives the stopping rule.
+
+- Newton's method is *affine-invariant* ([Proposition 8.2.1](#prop:affine)), so its convergence is *independent of conditioning*, with a damped phase then *quadratic* convergence ([Theorem 8.3.1](#thm:newtonconv)); self-concordance makes the analysis constant-free ($\bigstar$).
+
+- *Quasi-Newton* methods (BFGS, L-BFGS) enforce the secant equation [(8.2)](#eq:secant) to get superlinear convergence without Hessians --- the practical default at scale.
+
+Chapter 9 brings constraints back: equality-constrained Newton and interior-point methods, which minimize a sequence of self-concordant barrier problems by Newton's method.

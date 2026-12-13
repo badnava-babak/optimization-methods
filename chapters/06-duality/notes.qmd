@@ -1,0 +1,107 @@
+---
+title: 'Chapter 6: Duality & Optimality'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+To every optimization problem we attach a *dual* problem built from the constraints. The dual always lower-bounds the primal (weak duality), matches it for convex problems under a mild condition (strong duality), and its optimal variables are shadow prices. The optimality conditions that fall out --- the KKT conditions --- are the workhorse test for the rest of the course. Duality is where the geometry of Chapters 3--4 pays off.
+:::
+
+# [6.1]{.header-section-number} The Lagrangian and the dual function
+
+Consider the standard problem, with optimal value $p^\star$, []{#eq:primal}$$\mathop{\mathrm{minimize}}\ f_0(\bm{x})\quad\text{subject to}\quad\ f_i(\bm{x})\le0\ (i=1,\dots,m),\quad h_j(\bm{x})=0\
+  (j=1,\dots,p).
+ \tag{6.1}$$ We move the constraints into the objective with multipliers (*dual variables*) $\bm{\lambda}\in{\mathbb{R}}^m$, $\bm{\nu}\in{\mathbb{R}}^p$.
+
+::: {.thm-block .thm-definition}
+**Definition 6.1.1** (Lagrangian and dual function). The *Lagrangian* is $$L(\bm{x},\bm{\lambda},\bm{\nu})=f_0(\bm{x})+\sum_{i=1}^m\lambda_i f_i(\bm{x})+\sum_{j=1}^p\nu_j
+  h_j(\bm{x}),$$ and the *dual function* is its infimum over $\bm{x}$, $g(\bm{\lambda},\bm{\nu})=\inf_{\bm{x}}\,L(\bm{x},\bm{\lambda},\bm{\nu}).$
+:::
+
+::: {#prop:concave .thm-block .thm-proposition}
+**Proposition 6.1.2**. The dual function $g$ is concave in $(\bm{\lambda},\bm{\nu})$, even when [(6.1)](#eq:primal) is not convex.
+:::
+
+::: proof
+For fixed $\bm{x}$, $L$ is affine in $(\bm{\lambda},\bm{\nu})$. Thus $g$ is a pointwise infimum of affine functions, hence concave (Chapter 4).
+:::
+
+# [6.2]{.header-section-number} Weak duality and the dual problem
+
+::: {#thm:weak .thm-block .thm-theorem}
+**Theorem 6.2.1** (Lower-bound property). For any $\bm{\lambda}\succeq{\bm{0}}$ and any $\bm{\nu}$, $g(\bm{\lambda},\bm{\nu})\le p^\star$.
+:::
+
+::: proof
+Let $\tilde{\bm{x}}$ be feasible for [(6.1)](#eq:primal). Then $\lambda_i f_i(\tilde{\bm{x}})\le0$ (since $\lambda_i\ge0$, $f_i\le0$) and $\nu_j h_j(\tilde{\bm{x}})=0$, so $L(\tilde{\bm{x}},\bm{\lambda},\bm{\nu})\le f_0(\tilde{\bm{x}})$. Taking the infimum over $\bm{x}$ on the left, $g(\bm{\lambda},\bm{\nu})\le L(\tilde{\bm{x}},\bm{\lambda},\bm{\nu})\le f_0(\tilde{\bm{x}})$. Minimizing the right side over feasible $\tilde{\bm{x}}$ gives $g(\bm{\lambda},\bm{\nu})\le p^\star$.
+:::
+
+To get the *best* lower bound we maximize: []{#eq:dual}$$\mathop{\mathrm{maximize}}\ g(\bm{\lambda},\bm{\nu})\quad\text{subject to}\quad\ \bm{\lambda}\succeq{\bm{0}},
+ \tag{6.2}$$ the *dual problem*, with optimal value $d^\star$. By [Proposition 6.1.2](#prop:concave) it is *always* a convex problem (maximizing a concave function over a convex set), regardless of the primal. [Theorem 6.2.1](#thm:weak) gives **weak duality**: $$d^\star\le p^\star .$$ The nonnegative difference $p^\star-d^\star$ is the *duality gap*.
+
+::: {#ex:lpdual .thm-block .thm-example}
+**Example 6.2.2** (Dual of an LP). For $\mathop{\mathrm{minimize}}\ \bm{c}^{\mathsf{T}}\bm{x}$ s.t. $\bm{A}\bm{x}\preceq\bm{b}$, the Lagrangian is $L=\bm{c}^{\mathsf{T}}\bm{x}+\bm{\lambda}^{\mathsf{T}}(\bm{A}\bm{x}-\bm{b})=(\bm{c}+\bm{A}^{\mathsf{T}}\bm{\lambda})^{\mathsf{T}}\bm{x}-\bm{\lambda}^{\mathsf{T}}\bm{b}$. The infimum over $\bm{x}$ is $-\infty$ unless $\bm{c}+\bm{A}^{\mathsf{T}}\bm{\lambda}={\bm{0}}$, so $g(\bm{\lambda})=-\bm{b}^{\mathsf{T}}\bm{\lambda}$ on that set. The dual is $\mathop{\mathrm{maximize}}\ -\bm{b}^{\mathsf{T}}\bm{\lambda}$ s.t. $\bm{A}^{\mathsf{T}}\bm{\lambda}+\bm{c}={\bm{0}},\ \bm{\lambda}\succeq
+{\bm{0}}$ --- another LP.
+:::
+
+# [6.3]{.header-section-number} Strong duality and Slater's condition
+
+In general $d^\star<p^\star$. For convex problems the gap usually closes.
+
+::: {#thm:strong .thm-block .thm-theorem}
+**Theorem 6.3.1** (Strong duality under Slater). Suppose [(6.1)](#eq:primal) is convex and *strictly feasible*: there exists $\bm{x}$ with $f_i(\bm{x})<0$ for all (nonlinear) $i$ and $h_j(\bm{x})=0$. Then $d^\star=p^\star$, and the dual optimum is attained whenever $p^\star$ is finite.
+:::
+
+Strict feasibility is *Slater's condition*, the most common *constraint qualification*. When it holds, the dual problem solves the primal exactly --- a powerful fact: a convex primal and its dual have the same value, and either can be solved to certify the other.
+
+# [6.4]{.header-section-number} Optimality: the KKT conditions
+
+Suppose the $f_i,h_j$ are differentiable and strong duality holds, with primal optimum $\bm{x}^\star$ and dual optimum $(\bm{\lambda}^\star,\bm{\nu}^\star)$. Then $\bm{x}^\star$ minimizes $L(\cdot,\bm{\lambda}^\star,\bm{\nu}^\star)$, so its gradient vanishes there. Collecting all the conditions:
+
+::: {#thm:kkt .thm-block .thm-theorem}
+**Theorem 6.4.1** (KKT conditions). For [(6.1)](#eq:primal) with differentiable functions, $\bm{x}^\star$ and $(\bm{\lambda}^\star,\bm{\nu}^\star)$ satisfying []{#eq:compslack}$$\begin{align}
+  &\nabla f_0(\bm{x}^\star)+\sum_i\lambda_i^\star\nabla f_i(\bm{x}^\star)+\sum_j\nu_j^\star\nabla
+    h_j(\bm{x}^\star)={\bm{0}}&&\text{(stationarity)},\\
+  &f_i(\bm{x}^\star)\le0,\quad h_j(\bm{x}^\star)=0 &&\text{(primal feasibility)},\\
+  &\lambda_i^\star\ge0 &&\text{(dual feasibility)},\\
+  &\lambda_i^\star f_i(\bm{x}^\star)=0 &&\text{(complementary slackness)}
+ \tag{6.3}\end{align}$$ are *necessary* for optimality when strong duality holds. If in addition the problem is *convex*, they are also *sufficient*: any point satisfying KKT is primal-dual optimal.
+:::
+
+The KKT conditions are how we recognize, certify, and often compute optima. *Complementary slackness* [(6.3)](#eq:compslack) says each inequality is either active ($f_i(\bm{x}^\star)=0$) or has zero multiplier ($\lambda_i^\star=0$): a constraint that is not binding has no price.
+
+::: {.thm-block .thm-example}
+**Example 6.4.2** (Equality-constrained least norm via KKT). For $\mathop{\mathrm{minimize}}\ \tfrac{1}{2}\left\lVert \bm{x} \right\rVert_2^2$ s.t. $\bm{A}\bm{x}=\bm{b}$, stationarity gives $\bm{x}^\star+\bm{A}^{\mathsf{T}}\bm{\nu}^\star={\bm{0}}$, i.e. $\bm{x}^\star=-\bm{A}^{\mathsf{T}}\bm{\nu}^\star$. Feasibility $\bm{A}\bm{x}^\star=\bm{b}$ then gives $-\bm{A}\bm{A}^{\mathsf{T}}\bm{\nu}^\star=\bm{b}$, so $\bm{x}^\star=\bm{A}^{\mathsf{T}}(\bm{A}\bm{A}^{\mathsf{T}})^{-1}\bm{b}$ --- the minimum-norm solution, derived purely from KKT.
+:::
+
+# [6.5]{.header-section-number} Sensitivity: dual variables as shadow prices
+
+Perturb the constraints to $f_i(\bm{x})\le u_i$, $h_j(\bm{x})=w_j$, and let $p^\star(\bm{u},\bm{w})$ be the perturbed optimal value. Under strong duality with differentiable $p^\star$, []{#eq:sens}$$\frac{\partial p^\star}{\partial u_i}=-\lambda_i^\star,\qquad
+  \frac{\partial p^\star}{\partial w_j}=-\nu_j^\star.
+ \tag{6.4}$$ So $\lambda_i^\star$ is the *shadow price* of the $i$-th constraint: the rate at which the optimal value improves as the constraint is relaxed. This is exactly the interpretation we gave the LP dual values in Chapter 1 (*"one more unit of material raises profit by \$0.75"*). A tight constraint with a large multiplier is the one most worth relaxing.
+
+# [6.6]{.header-section-number} Certificates
+
+Duality turns claims about optimality into *checkable certificates*.
+
+- **Lower-bound certificate.** Any dual-feasible $(\bm{\lambda},\bm{\nu})$ proves $p^\star\ge g(\bm{\lambda},\bm{\nu})$ --- no need to solve the primal. A primal feasible $\tilde{\bm{x}}$ with $f_0(\tilde{\bm{x}})=g(\bm{\lambda},\bm{\nu})$ then certifies *optimality* (zero gap).
+
+- **Infeasibility certificate.** A separating hyperplane (Chapter 3), equivalently a Farkas-type dual vector, proves a system has no solution. Solvers return such certificates when they report `infeasible` or `unbounded`.
+
+# [6.7]{.header-section-number} Summary
+
+- The Lagrangian's infimum is the *dual function* $g$, always concave; maximizing it gives the *dual problem*, always convex.
+
+- **Weak duality** $d^\star\le p^\star$ holds universally; **strong duality** $d^\star=p^\star$ holds for convex problems under *Slater's condition*.
+
+- The **KKT conditions** ([Theorem 6.4.1](#thm:kkt)) --- stationarity, primal/dual feasibility, complementary slackness --- are necessary in general and sufficient for convex problems.
+
+- Dual variables are **shadow prices** [(6.4)](#eq:sens); dual feasible points are **certificates**.
+
+This closes the theory core (Chapters 3--6). Chapters 7--9 turn to *algorithms* --- gradient, Newton, and interior-point methods --- that compute these optima, with KKT as the target they aim at.

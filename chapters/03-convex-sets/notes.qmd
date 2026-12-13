@@ -1,0 +1,115 @@
+---
+title: 'Chapter 3: Convex Sets'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Chapter 1 named convexity as the watershed between tractable and intractable optimization. This chapter develops the first half of that idea: convex *sets*. We define affine and convex sets and cones, catalogue the standard families we model with, list the operations that preserve convexity (our main practical tool), and state the separating and supporting hyperplane theorems --- the geometric facts behind duality.
+:::
+
+# [3.1]{.header-section-number} Affine and convex sets
+
+Given $\bm{x}_1,\bm{x}_2\in{\mathbb{R}}^n$, points of the form $\theta\bm{x}_1+(1-\theta)\bm{x}_2$ trace the *line* through them as $\theta$ ranges over ${\mathbb{R}}$, and the *segment* between them as $\theta\in[0,1]$.
+
+::: {.thm-block .thm-definition}
+**Definition 3.1.1** (Affine and convex sets). A set $\mathcal S\subseteq{\mathbb{R}}^n$ is *affine* if it contains the whole line through any two of its points, and *convex* if it contains the segment between any two of its points: $$\bm{x}_1,\bm{x}_2\in\mathcal S,\ \theta\in[0,1]\ \Longrightarrow\ \theta\bm{x}_1+(1-\theta)\bm{x}_2\in\mathcal S .$$
+:::
+
+An *affine combination* of points is $\sum_i\theta_i\bm{x}_i$ with $\sum_i\theta_i=1$; a *convex combination* adds $\theta_i\ge0$. A set is affine (resp. convex) iff it is closed under affine (resp. convex) combinations. Affine sets are exactly the translates of subspaces, $\mathcal S=\bm{x}_0+V$. The *convex hull* $\mathop{\mathrm{\mathbf{conv}}}\mathcal S$ is the set of all convex combinations of points of $\mathcal S$ --- the smallest convex set containing it.
+
+::: {.thm-block .thm-definition}
+**Definition 3.1.2** (Convex cone). A set $\mathcal C$ is a *cone* if $\bm{x}\in\mathcal C,\ \theta\ge0\Rightarrow\theta\bm{x}\in\mathcal C$, and a *convex cone* if it is closed under *conic combinations* $\theta_1\bm{x}_1+\theta_2\bm{x}_2$ with $\theta_1,\theta_2\ge0$.
+:::
+
+# [3.2]{.header-section-number} A gallery of convex sets
+
+- **Hyperplanes and halfspaces.** For $\bm{a}\ne{\bm{0}}$, the hyperplane $\left\{ \bm{x}:
+          \bm{a}^{\mathsf{T}}\bm{x}=b \right\}$ is affine; the halfspace $\left\{ \bm{x}:\bm{a}^{\mathsf{T}}\bm{x}\le b \right\}$ is convex (a hyperplane has a normal direction $\bm{a}$; the halfspace is the side it points away from).
+
+- **Euclidean balls and ellipsoids.** The ball $B(\bm{x}_c,r)=\left\{ \bm{x}:\left\lVert \bm{x}-\bm{x}_c \right\rVert_2\le r \right\}$ is convex. An *ellipsoid* is $\mathcal E=\left\{ \bm{x}:(\bm{x}-\bm{x}_c)^{\mathsf{T}}\bm{P}^{-1}(\bm{x}-\bm{x}_c)\le 1 \right\}$ with $\bm{P}\succ 0$, equivalently $\left\{ \bm{x}_c+\bm{A}\bm{u}:\left\lVert \bm{u} \right\rVert_2\le 1 \right\}$ for $\bm{A}=\bm{P}^{1/2}$.
+
+- **Polyhedra.** A finite intersection of halfspaces and hyperplanes, $\mathcal P=\left\{ \bm{x}:\bm{A}\bm{x}\preceq\bm{b},\ \bm{C}\bm{x}=\bm{d} \right\}$ (here $\preceq$ is componentwise). Feasible sets of LPs are polyhedra (Ch. 1).
+
+- **Simplexes.** The convex hull $\mathop{\mathrm{\mathbf{conv}}}\left\{ \bm{v}_0,\dots,\bm{v}_k \right\}$ of affinely independent points; e.g. the *probability simplex* $\left\{ \bm{x}\ge{\bm{0}}:{\bm{1}}^{\mathsf{T}}\bm{x}=1 \right\}$.
+
+#### Three cones we will reuse constantly.
+
+- The **nonnegative orthant** ${\mathbb{R}}^n_+=\left\{ \bm{x}:\bm{x}\ge{\bm{0}} \right\}$ (an LP cone).
+
+- The **second-order (Lorentz) cone** $\mathcal Q^{n}=\left\{ (\bm{x},t)\in{\mathbb{R}}^{n}\times{\mathbb{R}}:\left\lVert \bm{x} \right\rVert_2\le t \right\}$, a special *norm cone*; it powers SOCPs.
+
+- The **positive-semidefinite cone** ${\mathbb{S}}^n_+=\left\{ \bm{X}\in{\mathbb{S}}^n:\bm{X}\succeq 0 \right\}$; it powers SDPs.
+
+::: {#prop:psdcone .thm-block .thm-proposition}
+**Proposition 3.2.1**. ${\mathbb{S}}^n_+$ is a convex cone.
+:::
+
+::: proof
+If $\bm{X},\bm{Y}\succeq 0$ and $\theta_1,\theta_2\ge0$, then for any $\bm{z}$, $\bm{z}^{\mathsf{T}}(\theta_1\bm{X}+\theta_2\bm{Y})\bm{z}=\theta_1\,\bm{z}^{\mathsf{T}}\bm{X}\bm{z}+\theta_2\,\bm{z}^{\mathsf{T}}\bm{Y}\bm{z}\ge0$, so $\theta_1\bm{X}+\theta_2\bm{Y}\succeq 0$. Thus ${\mathbb{S}}^n_+$ is closed under conic combinations.
+:::
+
+# [3.3]{.header-section-number} Operations that preserve convexity
+
+Checking the definition directly is rarely necessary. Instead, build convex sets from known ones using operations that preserve convexity --- by far our most-used tool.
+
+::: {#thm:preserve .thm-block .thm-theorem}
+**Theorem 3.3.1** (Preserved under ...). The following produce convex sets from convex sets:
+
+1.  **Intersection:** an arbitrary intersection $\bigcap_\alpha\mathcal S_\alpha$ of convex sets is convex.
+
+2.  **Affine image/preimage:** if $f(\bm{x})=\bm{A}\bm{x}+\bm{b}$ and $\mathcal S$, $\mathcal T$ are convex, then $f(\mathcal S)=\left\{ f(\bm{x}):\bm{x}\in\mathcal S \right\}$ and $f^{-1}(\mathcal T)=\left\{ \bm{x}:f(\bm{x})\in\mathcal T \right\}$ are convex.
+
+3.  **Sums and products:** $\mathcal S_1+\mathcal S_2=\left\{ \bm{x}_1+\bm{x}_2 \right\}$ and the Cartesian product $\mathcal S_1\times\mathcal S_2$ are convex.
+:::
+
+::: {.proof name="Proof of (i)"}
+If $\bm{x}_1,\bm{x}_2\in\bigcap_\alpha\mathcal S_\alpha$ and $\theta\in[0,1]$, then $\theta\bm{x}_1+(1-\theta)\bm{x}_2\in\mathcal S_\alpha$ for every $\alpha$ (each is convex), hence lies in the intersection. The others follow because affine maps respect convex combinations.
+:::
+
+::: {.thm-block .thm-example}
+**Example 3.3.2** (Polyhedra, for free). A halfspace is convex (the affine preimage of $(-\infty,b]$). A polyhedron is a finite intersection of halfspaces and hyperplanes, hence convex by [Theorem 3.3.1](#thm:preserve)(i) --- no need to argue from points.
+:::
+
+::: {.thm-block .thm-remark}
+**Remark 3.3.3** (Intersection of halfspaces). Every closed convex set is the intersection of all halfspaces that contain it. So "intersection of halfspaces" is not just a way to *build* convex sets --- up to closure it is the most general convex set. The separating hyperplane theorem below is what makes this true.
+:::
+
+★ *Advanced:* The *perspective* map $P(\bm{x},t)=\bm{x}/t$ on $t>0$ and *linear-fractional* maps also preserve convexity; we use these occasionally when transforming problems in Chapter 5.
+
+# [3.4]{.header-section-number} Separating and supporting hyperplanes
+
+The deepest facts about convex sets concern *hyperplanes*. They are the bridge from geometry to duality.
+
+::: {#thm:separate .thm-block .thm-theorem}
+**Theorem 3.4.1** (Separating hyperplane). Let $\mathcal C,\mathcal D$ be nonempty disjoint convex sets. Then there exist $\bm{a}\ne{\bm{0}}$ and $b$ with $$\bm{a}^{\mathsf{T}}\bm{x}\le b\ \ \forall\bm{x}\in\mathcal C,\qquad
+  \bm{a}^{\mathsf{T}}\bm{x}\ge b\ \ \forall\bm{x}\in\mathcal D .$$ The hyperplane $\left\{ \bm{x}:\bm{a}^{\mathsf{T}}\bm{x}=b \right\}$ *separates* $\mathcal C$ and $\mathcal D$. If $\mathcal C$ is closed, $\mathcal D$ is compact, and they are disjoint, the separation can be made *strict*.
+:::
+
+::: {.proof name="Proof sketch (closed/compact case)"}
+Let $(\bm{c}^\star,\bm{d}^\star)$ achieve the minimum distance between $\mathcal C$ and $\mathcal
+D$ (attained by compactness and continuity, Ch. 2). Take $\bm{a}=\bm{d}^\star-\bm{c}^\star\ne0$ and the perpendicular bisector hyperplane of the segment $[\bm{c}^\star,\bm{d}^\star]$. Convexity forces every point of $\mathcal C$ to the $\mathcal C$-side and every point of $\mathcal D$ to the $\mathcal D$-side; otherwise a closer pair would exist, a contradiction.
+:::
+
+::: {#thm:support .thm-block .thm-theorem}
+**Theorem 3.4.2** (Supporting hyperplane). Let $\mathcal C$ be convex and $\bm{x}_0$ a point on its boundary. Then there exists $\bm{a}\ne{\bm{0}}$ with $\bm{a}^{\mathsf{T}}\bm{x}\le\bm{a}^{\mathsf{T}}\bm{x}_0$ for all $\bm{x}\in\mathcal C$: a hyperplane through $\bm{x}_0$ with all of $\mathcal C$ on one side.
+:::
+
+These theorems are why convexity is so powerful. Separation gives *certificates of infeasibility* (a hyperplane proving two sets cannot meet) and is the engine of *Lagrangian duality* in Chapter 6: weak and strong duality are, at heart, statements that a certain pair of convex sets can be separated.
+
+# [3.5]{.header-section-number} Summary
+
+- A set is *convex* if it contains the segment between any two of its points; *affine* if it contains the whole line; a *convex cone* if it is closed under conic combinations.
+
+- Our working vocabulary: hyperplanes/halfspaces, balls/ellipsoids, polyhedra, simplexes, and the orthant, second-order, and PSD cones (which drive LP/SOCP/SDP).
+
+- Prove convexity by *construction*: intersection, affine image/preimage, sum, and product all preserve it ([Theorem 3.3.1](#thm:preserve)).
+
+- The *separating* and *supporting hyperplane* theorems ([Theorem 3.4.1](#thm:separate) and [Theorem 3.4.2](#thm:support)) capture convex geometry and set up duality.
+
+Chapter 4 develops convex *functions*, whose epigraphs are convex sets --- tying this geometry directly to objectives and constraints.

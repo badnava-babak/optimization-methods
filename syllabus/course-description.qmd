@@ -1,0 +1,109 @@
+---
+title: Optimization Methods and Their Applications — Course Description
+---
+
+## Catalog Description
+
+A rigorous yet application-driven introduction to mathematical optimization. The course develops
+the theory of convex and nonconvex optimization — convex sets and functions, conic problem
+classes (LP, QP, SOCP, SDP), Lagrangian duality and KKT optimality conditions — and the
+algorithms that solve them, from classical gradient, Newton, and interior-point methods to the
+large-scale first-order, proximal, stochastic, and operator-splitting methods that power modern
+machine learning. It extends to integer and combinatorial optimization, global/nonconvex
+methods, and optimization under uncertainty (robust and stochastic programming). Every method is
+paired with runnable Python code and a real example drawn from **machine learning, engineering
+and control/signal processing, and finance**. Students learn to *model* a real problem, *choose
+or build* an appropriate solver, and *interpret* the result.
+
+## Two Versions
+
+This material is offered as two versions built from one master curriculum:
+
+- **Comprehensive (two-semester).** The full 16-chapter sequence. Semester I covers foundations,
+  convex modeling, duality, and classical algorithms; Semester II covers large-scale, stochastic,
+  discrete, nonconvex, and robust optimization, culminating in applied capstones.
+
+- **Short (6–8 weeks).** An "essentials" track that selects a subset of the same chapters —
+  modeling and convexity, conic problems, duality/KKT, gradient and proximal methods, and one
+  applications module — with a lighter assignment load and a mini-project. It uses the *same*
+  notes, slides, and example notebooks as the full course; it is a curated selection, not a
+  separate text.
+
+## Audience
+
+Mixed graduate and advanced-undergraduate students in engineering, computer science, applied
+math, statistics, operations research, or quantitative finance. Core material is accessible to
+strong undergraduates; advanced material — convergence proofs, self-concordance, and deeper
+theory — is marked **★** and is primarily for graduate students (optional for undergraduates).
+
+## Prerequisites
+
+- **Linear algebra:** vector spaces, matrix operations, eigenvalues/eigenvectors, positive
+  semidefiniteness, norms.
+
+- **Multivariable calculus:** gradients, Hessians, the chain rule, Taylor expansion.
+- **Probability (basic):** random variables, expectation, variance — needed for stochastic and
+  robust optimization.
+
+- **Programming:** working proficiency in **Python** (NumPy). No prior optimization-software
+  experience required; **CVXPY** is taught from scratch.
+
+Chapter 2 (*Mathematical Background*) is a self-contained refresher for the linear-algebra and
+calculus prerequisites and can be assigned as reading or skipped by well-prepared cohorts.
+
+## Learning Outcomes
+
+By the end of the course, students will be able to:
+
+1. **Model** a real-world decision problem as a mathematical optimization problem and identify
+   its class (LP, QP, SOCP, SDP, convex, integer, nonconvex).
+
+2. **Recognize and exploit convexity**, and transform problems into standard solvable forms.
+3. **Derive and apply optimality conditions** — KKT conditions and Lagrangian duality — and use
+   dual solutions as certificates and for sensitivity analysis.
+
+4. **Select an appropriate algorithm** for a given problem's structure and scale, and reason
+   about its convergence behavior.
+
+5. **Implement core algorithms** (gradient, Newton, proximal-gradient, SGD, ADMM) from first
+   principles in Python, and **model convex problems** fluently in CVXPY.
+
+6. **Handle scale and uncertainty** using stochastic, distributed, robust, and
+   stochastic-programming techniques.
+
+7. **Apply the toolkit to a substantial real problem** in machine learning, control/signal
+   processing, or finance, and communicate the modeling choices and results.
+
+## Tools
+
+- **Python** with **NumPy** and **SciPy** for from-scratch algorithm implementations.
+- **CVXPY** for convex modeling and disciplined convex programming.
+- **Matplotlib** for visualization; **Jupyter** notebooks for all worked examples and the
+  coding portions of assignments.
+
+A reproducible environment is managed with [`uv`](https://docs.astral.sh/uv/) via
+`pyproject.toml` (run `uv sync`, then `uv run …`). All example notebooks are designed to run
+end-to-end with the open-source solver stack (ECOS/SCS/OSQP); commercial solvers are optional.
+
+## Assessment
+
+- **Problem sets** — per-chapter, combining theoretical exercises with coding tasks.
+- **Final project** (comprehensive version) — a substantial applied optimization project in a
+  domain of the student's choice; or a **mini-project** (short version).
+
+See [Syllabus full](/syllabus/syllabus-full.qmd) and [Syllabus short](/syllabus/syllabus-short.qmd) for the per-version schedule, grade weights, and
+policies.
+
+## References
+
+The course is self-contained, with notes provided per chapter. Recommended companion texts:
+
+- Boyd & Vandenberghe, *Convex Optimization*.
+- Nocedal & Wright, *Numerical Optimization*.
+- Beck, *First-Order Methods in Optimization*.
+- Bertsimas & Tsitsiklis, *Introduction to Linear Optimization* (integer/combinatorial).
+
+## How these materials were made
+
+The course materials (lecture notes, slides, notebooks, and problem sets) were developed with
+the help of AI tools. All content was reviewed and edited by the author.

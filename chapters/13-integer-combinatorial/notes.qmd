@@ -1,0 +1,74 @@
+---
+title: 'Chapter 13: Integer & Combinatorial Optimization'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Many decisions are discrete: build or not, assign or not, how many. Such integer constraints break convexity --- the feasible set is a lattice of points, not a convex body --- and the problems are in general NP-hard. This chapter is about *modeling* with integer variables and *solving* via the LP relaxation, branch-and-bound, and cutting planes, plus the special structure (total unimodularity) that occasionally makes integrality free.
+:::
+
+# [13.1]{.header-section-number} Integer programs and modeling
+
+A *(mixed-)integer linear program* is an LP with some variables restricted to integers: $$\mathop{\mathrm{minimize}}\ \bm{c}^{\mathsf{T}}\bm{x}\quad\text{subject to}\quad\ \bm{A}\bm{x}\le\bm{b},\ \ \bm{x}\ge{\bm{0}},\ \ x_j\in{\mathbb{Z}}\
+  (j\in I).$$ Binary variables $x_j\in\left\{ 0,1 \right\}$ model yes/no decisions and, with linear constraints, a surprising range of logic. A few standard gadgets:
+
+- **Knapsack:** $\mathop{\mathrm{maximize}}\sum_i v_i x_i$ s.t. $\sum_i w_i x_i\le W$, $x_i\in\left\{ 0,1 \right\}$ --- pick a most-valuable subset within a budget.
+
+- **Assignment:** $\mathop{\mathrm{minimize}}\sum_{ij}C_{ij}x_{ij}$ s.t. $\sum_j x_{ij}=1$, $\sum_i
+          x_{ij}=1$, $x_{ij}\in\left\{ 0,1 \right\}$ --- a perfect matching of minimum cost.
+
+- **Either-or (big-M):** to enforce "$\bm{a}^{\mathsf{T}}\bm{x}\le b$ *or* $\bm{c}^{\mathsf{T}}\bm{x}\le d$," add a binary $y$ and a large constant $M$: $\bm{a}^{\mathsf{T}}\bm{x}\le b+My$, $\bm{c}^{\mathsf{T}}\bm{x}\le d+M(1-y)$.
+
+- **Fixed charge:** a cost incurred only if activity $x>0$: with binary $y$ and capacity $U$, constrain $x\le Uy$ and add $f\,y$ to the objective.
+
+Modeling is the heart of integer programming, and the *formulation matters*: two correct models of the same problem can differ enormously in solve time, depending on how tight their LP relaxations are.
+
+# [13.2]{.header-section-number} The LP relaxation and bounds
+
+Dropping the integrality constraints $x_j\in{\mathbb{Z}}$ gives the *LP relaxation*, a convex problem we can solve efficiently (Chapters 5, 9). Because the relaxation optimizes over a *larger* feasible set, its optimum bounds the integer optimum: $$z_{\mathrm{LP}}\le z_{\mathrm{IP}}\ \text{(minimization)},\qquad z_{\mathrm{LP}}\ge
+  z_{\mathrm{IP}}\ \text{(maximization)}.$$ If the relaxed solution happens to be integral, it is optimal for the IP. Otherwise the gap $\left\lvert z_{\mathrm{IP}}-z_{\mathrm{LP}} \right\rvert$ --- the *integrality gap* --- measures how much the relaxation loses, and the relaxation provides the bounds that make exact methods possible.
+
+# [13.3]{.header-section-number} Branch-and-bound
+
+Branch-and-bound solves the IP exactly by intelligent enumeration, using LP bounds to prune.
+
+::: center
+:::
+
+The LP bound is what makes this efficient: whole subtrees are discarded without enumeration whenever their relaxation already cannot beat the incumbent. Worst-case the tree is exponential (the problem is NP-hard), but good bounds and branching keep it small in practice.
+
+# [13.4]{.header-section-number} Cutting planes
+
+An alternative (and complement) tightens the relaxation instead of branching. A *cutting plane* is a valid inequality satisfied by all integer-feasible points but *violated* by the current fractional LP solution. Adding it cuts off the fractional point without removing any integer solution; re-solving gives a better bound. *Gomory cuts* are generated automatically from the LP simplex tableau. Modern solvers interleave cutting and branching (*branch-and-cut*), which is the workhorse behind commercial MILP software.
+
+# [13.5]{.header-section-number} Total unimodularity
+
+Sometimes the LP relaxation is *automatically* integral --- integrality comes free.
+
+::: {.thm-block .thm-definition}
+**Definition 13.5.1** (Totally unimodular). A matrix $\bm{A}$ is *totally unimodular* (TU) if every square submatrix has determinant in $\left\{ 0,+1,-1 \right\}$.
+:::
+
+::: {#thm:tu .thm-block .thm-theorem}
+**Theorem 13.5.2** (Integral polyhedra). If $\bm{A}$ is TU and $\bm{b}$ is integer, then every vertex of $\left\{ \bm{x}:\bm{A}\bm{x}\le\bm{b},\ \bm{x}\ge{\bm{0}} \right\}$ is integer. Hence the LP relaxation of an IP with a TU constraint matrix has an integer optimum --- the IP can be solved as an LP.
+:::
+
+The incidence matrices of *bipartite graphs* and the node-arc matrices of *network flow* problems are TU. Consequently the assignment problem, bipartite matching, shortest path, and max-flow/min-cut all have integral LP relaxations and are solved in polynomial time --- no branching required. Recognizing TU (or other integrality-guaranteeing structure) can turn an apparently hard model into an easy one.
+
+# [13.6]{.header-section-number} Summary
+
+- Integer/binary variables model discrete and logical decisions (knapsack, assignment, either-or via big-M, fixed charges); good *formulations* have tight relaxations.
+
+- The *LP relaxation* bounds the integer optimum; the *integrality gap* measures the slack.
+
+- *Branch-and-bound* enumerates with LP-bound pruning; *cutting planes* tighten the relaxation; solvers combine them as *branch-and-cut*.
+
+- *Total unimodularity* ([Theorem 13.5.2](#thm:tu)) makes the LP relaxation integral --- network flow, assignment, and matching are LPs in disguise.
+
+Chapter 14 returns to continuous problems that are nonetheless hard --- *nonconvex* optimization --- where, as with integer programs, we settle for local solutions, bounds, and relaxations.

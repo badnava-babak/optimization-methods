@@ -1,0 +1,61 @@
+---
+title: 'Chapter 14: Global & Nonconvex Optimization'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+Without convexity, local optima need not be global and finding the global optimum is NP-hard. This chapter surveys the practical toolkit: local methods (SQP, penalty) that find a good nearby solution; convex relaxations (Lagrangian, SDP) that produce rigorous bounds and approximation guarantees; global strategies (branch-and-bound, multistart, metaheuristics); and the empirical phenomenon of nonconvex optimization in deep learning.
+:::
+
+# [14.1]{.header-section-number} The nonconvex landscape
+
+A general nonlinear program $\mathop{\mathrm{minimize}}f_0(\bm{x})\ \text{subject to}\quad\ f_i(\bm{x})\le0,\ h_j(\bm{x})=0$ without convexity can have many local minima, saddle points, and plateaus. The KKT conditions (Chapter 6) remain *necessary* for a local optimum under a constraint qualification, but they are no longer *sufficient*, and there is no general way to certify a point is the *global* optimum cheaply. Three responses follow: find a good local solution, bound the global optimum by relaxation, or search globally.
+
+# [14.2]{.header-section-number} Local methods: SQP and penalties
+
+The standard local method for smooth constrained NLPs is *sequential quadratic programming*. At the current $\bm{x}_k$, model the problem by a QP: minimize a quadratic approximation of the Lagrangian subject to *linearized* constraints, $$\mathop{\mathrm{minimize}}_{\bm{d}}\ \nabla f_0(\bm{x}_k)^{\mathsf{T}}\bm{d}+\tfrac12\bm{d}^{\mathsf{T}}\bm{H}_k\bm{d}\quad\text{subject to}\quad\
+  f_i+\nabla f_i^{\mathsf{T}}\bm{d}\le0,\ \ h_j+\nabla h_j^{\mathsf{T}}\bm{d}=0,$$ where $\bm{H}_k\approx\nabla^2_{\bm{x}}L$ (often a quasi-Newton approximation, Chapter 8). The QP solution $\bm{d}$ is the step; a line search on a merit function ensures progress. SQP is *Newton's method applied to the KKT system* and converges quadratically near a regular local optimum. *Penalty* and *augmented-Lagrangian* methods are alternatives that fold constraints into the objective with growing penalties. All find a *local* optimum; none certifies globality.
+
+# [14.3]{.header-section-number} Bounds by relaxation
+
+The key idea for global guarantees: replace the hard problem with an easier (convex) one whose optimum *bounds* the true one.
+
+#### Lagrangian relaxation.
+
+Weak duality (Chapter 6) holds *regardless of convexity*: for any $\bm{\lambda}\succeq{\bm{0}},\bm{\nu}$, $$g(\bm{\lambda},\bm{\nu})=\inf_{\bm{x}}L(\bm{x},\bm{\lambda},\bm{\nu})\ \le\ p^\star .$$ So the (always concave) Lagrangian dual gives a rigorous *lower bound* on a nonconvex minimization, with a possibly positive duality gap. These bounds drive *spatial branch-and-bound* for global optimization: branch on variable ranges, bound each region by relaxation, prune.
+
+#### SDP relaxation.
+
+Many nonconvex problems are quadratic. For a Boolean quadratic problem $\mathop{\mathrm{maximize}}\ \bm{x}^{\mathsf{T}}\bm{W}\bm{x}$ s.t. $x_i\in\left\{ -1,+1 \right\}$, substitute $\bm{X}=\bm{x}\bm{x}^{\mathsf{T}}$: the objective is $\mathop{\mathrm{\mathbf{tr}}}(\bm{W}\bm{X})$ and the constraints become $\mathop{\mathrm{\mathbf{diag}}}(\bm{X})={\bm{1}}$, $\bm{X}\succeq0$, $\mathop{\mathrm{\mathbf{rank}}}\bm{X}=1$. Dropping the (nonconvex) rank constraint gives the SDP *relaxation* $$\mathop{\mathrm{maximize}}\ \mathop{\mathrm{\mathbf{tr}}}(\bm{W}\bm{X})\quad\text{subject to}\quad\ \mathop{\mathrm{\mathbf{diag}}}(\bm{X})={\bm{1}},\ \bm{X}\succeq0,$$ a convex problem whose optimum upper-bounds the original.
+
+::: {#thm:gw .thm-block .thm-theorem}
+**Theorem 14.3.1** (Goemans--Williamson). For [max-cut]{.smallcaps}, rounding the SDP solution with a random hyperplane (factor $\bm{X}=\bm{V}^{\mathsf{T}}\bm{V}$, draw $\bm{r}$, set $x_i=\mathop{\mathrm{\mathbf{sign}}}(\bm{v}_i^{\mathsf{T}}\bm{r})$) yields a cut of expected value at least $0.878$ times the SDP bound --- hence at least $0.878\,\times$ the optimum.
+:::
+
+This is a landmark: a polynomial-time algorithm with a provable approximation ratio for an NP-hard problem, built entirely from a convex relaxation plus randomized rounding. (For a single quadratic constraint, the *S-lemma* even gives *zero* relaxation gap --- strong duality despite nonconvexity.)
+
+# [14.4]{.header-section-number} Global search and metaheuristics
+
+When structure is absent, we search. *Multistart* runs a local method (Section 2) from many random initial points and keeps the best --- simple and surprisingly effective. *Metaheuristics* explore more cleverly without guarantees: *simulated annealing* (accept worse moves with a temperature-decaying probability to escape local minima), *genetic algorithms* (evolve a population by selection/crossover/mutation), and *particle swarm* (agents drawn toward the best-seen points). They are easy to apply to black-box and discrete objectives but offer no optimality certificate and can be slow.
+
+# [14.5]{.header-section-number} Nonconvexity in deep learning
+
+Training a neural network minimizes a wildly nonconvex loss in millions of dimensions --- yet plain SGD (Chapter 11) reliably finds solutions that generalize. The current understanding: *saddle points*, not poor local minima, dominate high-dimensional landscapes, and stochastic gradients escape them; *over-parameterization* makes most local minima nearly global in value; and implicit regularization from SGD biases toward flat, generalizing solutions. The convex theory does not directly apply, but its concepts --- gradients, conditioning, momentum, stochasticity --- are exactly the tools used in practice.
+
+# [14.6]{.header-section-number} Summary
+
+- Nonconvex problems have local $\ne$ global optima; KKT is necessary but not sufficient, and global optimization is NP-hard.
+
+- *SQP* and penalty / augmented-Lagrangian methods find good *local* solutions fast.
+
+- *Lagrangian* and *SDP relaxations* give rigorous bounds and, with rounding, approximation guarantees (Goemans--Williamson, [Theorem 14.3.1](#thm:gw)); they power spatial branch-and-bound.
+
+- *Multistart* and *metaheuristics* search globally without certificates; *deep learning* is nonconvex yet tractable for empirical reasons.
+
+Chapter 15 treats optimization under *uncertainty* --- robust and stochastic programming --- where the data itself is not known exactly.

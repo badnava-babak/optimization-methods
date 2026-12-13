@@ -1,0 +1,65 @@
+---
+title: 'Chapter 13: Integer & Combinatorial Optimization'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](13_integer.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+Discrete decisions — yes/no, counts, assignments — break convexity and make problems
+combinatorially hard. We learn to **model** with integer and binary variables (knapsack,
+assignment, either-or/big-M, fixed charges), use the **LP relaxation** for bounds, and solve
+exactly with **branch-and-bound** and **cutting planes** (branch-and-cut). We finish with **total
+unimodularity**, the structure that makes some integer programs solvable as plain LPs (network
+flow, assignment, bipartite matching).
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Formulate decisions as **integer/binary** programs, including **big-M** either-or and
+   fixed-charge models.
+
+2. Use the **LP relaxation** to bound an ILP and define the **integrality gap**.
+3. Describe **branch-and-bound** and why LP bounds enable **pruning**; sketch **cutting planes**
+   and branch-and-cut.
+
+4. State **total unimodularity** and conclude when an LP relaxation is automatically integral.
+5. Solve knapsack and assignment problems, implement a small branch-and-bound, and observe TU
+   integrality in code.
+
+## Prerequisites
+
+- Chapter 5 (LP), Chapter 6 (LP duality/bounds).
+- Python + NumPy/SciPy (`linprog`, `milp`, `linear_sum_assignment`); CVXPY for modeling.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](13_integer.ipynb){download="13_integer.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/13-integer-combinatorial/13_integer.ipynb) |
+
+## Reading
+
+- Bertsimas & Tsitsiklis, *Introduction to Linear Optimization*, Ch. 10–11.
+- Wolsey, *Integer Programming*.

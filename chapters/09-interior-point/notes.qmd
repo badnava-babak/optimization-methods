@@ -1,0 +1,65 @@
+---
+title: 'Chapter 9: Constrained Optimization & Interior-Point Methods'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+We now compute optima of *constrained* convex problems. Equality constraints are handled by applying Newton's method to the KKT system; inequality constraints by the logarithmic barrier, which turns the problem into a sequence of smooth unconstrained ones whose solutions trace the *central path* to the optimum. The resulting interior-point methods are what run inside modern convex solvers.
+:::
+
+# [9.1]{.header-section-number} Equality-constrained minimization
+
+Consider $\mathop{\mathrm{minimize}}\ f(\bm{x})\ \text{subject to}\quad\ \bm{A}\bm{x}=\bm{b},$ with $f$ convex and twice differentiable and $\bm{A}\in{\mathbb{R}}^{p\times n}$ of full row rank. By Chapter 6 the optimum is characterized by the KKT conditions: there is $\bm{\nu}$ with []{#eq:eqkkt}$$\nabla f(\bm{x}^\star)+\bm{A}^{\mathsf{T}}\bm{\nu}^\star={\bm{0}},\qquad \bm{A}\bm{x}^\star=\bm{b} .
+ \tag{9.1}$$ Newton's method solves [(9.1)](#eq:eqkkt) by linearizing. At a feasible $\bm{x}$ ($\bm{A}\bm{x}=\bm{b}$), the *equality-constrained Newton step* $\Delta\bm{x}_{\mathrm{nt}}$ and multiplier $\bm{\nu}^+$ solve the symmetric *KKT system* []{#eq:kktsystem}$$\begin{pmatrix}\nabla^2f(\bm{x}) & \bm{A}^{\mathsf{T}}\\ \bm{A} & {\bm{0}}\end{pmatrix}
+  \begin{pmatrix}\Delta\bm{x}_{\mathrm{nt}}\\ \bm{\nu}^+\end{pmatrix}
+  =\begin{pmatrix}-\nabla f(\bm{x})\\ {\bm{0}}\end{pmatrix}.
+ \tag{9.2}$$ The update $\bm{x}^{+}=\bm{x}+t\,\Delta\bm{x}_{\mathrm{nt}}$ keeps $\bm{A}\bm{x}^{+}=\bm{b}$ (the step satisfies $\bm{A}\Delta\bm{x}_{\mathrm{nt}}={\bm{0}}$). All of Chapter 8 carries over: affine invariance, the Newton decrement $\lambda(\bm{x})^2=\Delta\bm{x}_{\mathrm{nt}}^{\mathsf{T}}\nabla^2f\,\Delta\bm{x}_{\mathrm{nt}}$, and quadratic convergence. (If the start is infeasible, a variant drives the residual $\bm{A}\bm{x}-\bm{b}$ to zero simultaneously.)
+
+# [9.2]{.header-section-number} Inequalities and the logarithmic barrier
+
+Now add inequality constraints: []{#eq:ineqprob}$$\mathop{\mathrm{minimize}}\ f_0(\bm{x})\quad\text{subject to}\quad\ f_i(\bm{x})\le0\ (i=1,\dots,m),\quad \bm{A}\bm{x}=\bm{b} .
+ \tag{9.3}$$ The idea: replace the hard inequalities by a smooth penalty that blows up at the boundary, so the iterates stay strictly feasible (*interior*). The *logarithmic barrier* is $$\phi(\bm{x})=-\sum_{i=1}^m\log\big(-f_i(\bm{x})\big),\qquad \mathop{\mathrm{\mathbf{dom}}}\phi=\left\{ \bm{x}:f_i(\bm{x})<0 \right\},$$ which is convex, smooth, and $\to+\infty$ as any $f_i(\bm{x})\to0^-$. Its derivatives are []{#eq:barriergrad}$$\nabla\phi(\bm{x})=\sum_{i=1}^m\frac{\nabla f_i(\bm{x})}{-f_i(\bm{x})},\qquad
+  \nabla^2\phi(\bm{x})=\sum_{i=1}^m\frac{\nabla f_i\nabla f_i^{\mathsf{T}}}{f_i^2}
+  +\sum_{i=1}^m\frac{\nabla^2f_i}{-f_i}.
+ \tag{9.4}$$
+
+# [9.3]{.header-section-number} The central path
+
+For a parameter $t>0$, define $\bm{x}^\star(t)$ as the solution of the smooth equality-constrained problem []{#eq:centering}$$\mathop{\mathrm{minimize}}\ t f_0(\bm{x})+\phi(\bm{x})\quad\text{subject to}\quad\ \bm{A}\bm{x}=\bm{b} .
+ \tag{9.5}$$ The set $\left\{ \bm{x}^\star(t):t>0 \right\}$ is the *central path*. Its optimality condition, $t\nabla f_0+\nabla\phi+\bm{A}^{\mathsf{T}}\bm{\nu}={\bm{0}}$, becomes (using [(9.4)](#eq:barriergrad)) $$\nabla f_0(\bm{x}^\star(t))+\sum_{i=1}^m\underbrace{\frac{1}{-t f_i(\bm{x}^\star(t))}}_{=:\,\lambda_i^\star(t)}\nabla f_i(\bm{x}^\star(t))+\bm{A}^{\mathsf{T}}\tfrac{\bm{\nu}}{t}={\bm{0}}.$$ These $\lambda_i^\star(t)>0$ are dual feasible, and $\lambda_i^\star(t)\,f_i(\bm{x}^\star(t))=-1/t$: a *relaxed* complementary slackness. The resulting duality gap is exactly []{#eq:gap}$$f_0(\bm{x}^\star(t))-p^\star\ \le\ \frac{m}{t}.
+ \tag{9.6}$$ So a point on the central path at parameter $t$ is no more than $m/t$ suboptimal --- driving $t\to\infty$ drives the iterate to the optimum, along a path that approaches it from inside the feasible region.
+
+# [9.4]{.header-section-number} The barrier method
+
+::: center
+:::
+
+Each *outer* iteration sharpens the barrier; each centering is a sequence of *inner* Newton steps, warm-started from the previous center. By [(9.6)](#eq:gap) the method stops with a guaranteed-$\varepsilon$-optimal point. The choice of $\mu$ (typically $10$--$20$) trades outer against inner iterations: large $\mu$ means fewer, harder centering problems.
+
+#### Complexity.
+
+Because the barrier is *self-concordant* (Chapter 8), the number of Newton steps to re-center after each $t$-update is bounded by a constant independent of problem data, and the total number of Newton steps to reach accuracy $\varepsilon$ is $O\!\big(\sqrt{m}\,\log(1/\varepsilon)\big)$. This is the result that makes interior-point methods *polynomial* --- and competitive in practice with the simplex method for LPs and the only practical option for large SOCPs and SDPs.
+
+# [9.5]{.header-section-number} Primal--dual interior-point methods
+
+The barrier method keeps the primal strictly feasible and recovers duals at the end. The *primal--dual* variant instead updates $\bm{x}$, $\bm{\lambda}$, and $\bm{\nu}$ together, applying Newton's method directly to the *perturbed KKT residual* $$\bm{r}_t(\bm{x},\bm{\lambda},\bm{\nu})=
+  \begin{pmatrix}\nabla f_0+\sum_i\lambda_i\nabla f_i+\bm{A}^{\mathsf{T}}\bm{\nu}\\
+   -\mathop{\mathrm{\mathbf{diag}}}(\bm{\lambda})\bm{f}(\bm{x})-\tfrac1t{\bm{1}}\\ \bm{A}\bm{x}-\bm{b}\end{pmatrix},$$ whose second block is the relaxed complementary slackness $\lambda_i(-f_i)=1/t$. Primal--dual methods need not stay exactly on the central path, take longer steps, and usually converge faster; they are the default in production conic solvers (the engines behind CVXPY).
+
+# [9.6]{.header-section-number} Summary
+
+- Equality constraints: apply Newton's method to the KKT system [(9.2)](#eq:kktsystem); feasibility is preserved and all of Chapter 8 applies.
+
+- Inequalities: the *logarithmic barrier* keeps iterates interior; the *central path* $\bm{x}^\star(t)$ solves [(9.5)](#eq:centering) and is at most $m/t$ suboptimal [(9.6)](#eq:gap).
+
+- The *barrier method* solves a sequence of Newton-centered problems with increasing $t$; self-concordance gives $O(\sqrt m\,\log(1/\varepsilon))$ complexity.
+
+- *Primal--dual* interior-point methods solve the perturbed KKT system directly and power modern convex solvers.
+
+This closes Semester I. Semester II turns to *large-scale* methods --- first-order, proximal, stochastic, and operator-splitting --- for problems where forming a Hessian, or even a full gradient, is too expensive.

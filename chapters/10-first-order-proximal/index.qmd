@@ -1,0 +1,67 @@
+---
+title: 'Chapter 10: First-Order & Proximal Methods'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary} [short]{.badge .text-bg-success}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](10_proximal.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+Semester II opens with the methods that scale. When the Hessian (or even a full second-order
+solve) is too expensive, or the objective is **nonsmooth** (think $\ell_1$), we use **first-order**
+methods. We define **subgradients** for nonsmooth convex functions, introduce the **proximal
+operator** and its key instances (soft-thresholding for $\ell_1$, projection for constraints),
+build the **proximal-gradient** method (**ISTA**) for composite problems $f+g$, and accelerate it
+to the optimal $O(1/k^2)$ rate with **FISTA / Nesterov** momentum. The running example is the
+LASSO.
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Define the **subgradient** and **subdifferential**, compute $\partial f$ for $|x|$, $\|x\|_1$,
+   and $\max_i x_i$, and state the optimality condition $0\in\partial f(x^\star)$.
+
+2. Define the **proximal operator** and derive **soft-thresholding** ($\mathrm{prox}$ of $\ell_1$)
+   and **projection** ($\mathrm{prox}$ of an indicator).
+
+3. Apply the **proximal-gradient (ISTA)** method to $\min f(x)+g(x)$ and recognize **projected
+   gradient** as the special case.
+
+4. State the convergence rates — $O(1/k)$ for ISTA, $O(1/k^2)$ for **FISTA** — and implement both.
+5. Solve the **LASSO** and simplex-/box-constrained problems with these methods.
+
+## Prerequisites
+
+- Chapters 4 (convex functions), 7 (gradient descent, smoothness/strong convexity).
+- Python + NumPy/CVXPY for the implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](10_proximal.ipynb){download="10_proximal.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/10-first-order-proximal/10_proximal.ipynb) |
+
+## Reading
+
+- Beck, *First-Order Methods in Optimization*, Ch. 6, 8, 10.
+- Parikh & Boyd, *Proximal Algorithms* (FnT Optimization, 2014).

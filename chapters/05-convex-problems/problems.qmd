@@ -1,0 +1,46 @@
+---
+title: 'Problem Set 5: Convex Optimization Problems'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/05_problem_classes.ipynb`.*
+
+# Problem 1: Classify & convert {#problem-1-classify-convert .unnumbered}
+
+For each problem, name the *tightest* class in LP $\subset$ QP $\subset$ QCQP $\subset$ SOCP $\subset$ SDP, and write it in that class's standard form.
+
+(a) $\mathop{\mathrm{minimize}}_{\bm{x}}\ \left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_\infty$.
+
+(b) $\mathop{\mathrm{minimize}}_{\bm{x}}\ \left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_1$.
+
+(c) $\mathop{\mathrm{minimize}}_{\bm{x}}\ \left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2$ s.t. $\left\lVert \bm{x} \right\rVert_2\le1$.
+
+(d) $\mathop{\mathrm{minimize}}_{\bm{x}}\ \lambda_{\max}\!\big(\bm{A}_0+\textstyle\sum_i x_i\bm{A}_i\big)$, $\bm{A}_i\in{\mathbb{S}}^k$.
+
+# Problem 2: Epigraph trick {#problem-2-epigraph-trick .unnumbered}
+
+(a) Show $\mathop{\mathrm{minimize}}_{\bm{x}}\ \max_{i}f_i(\bm{x})$ (each $f_i$ convex) is equivalent to $\mathop{\mathrm{minimize}}_{\bm{x},t}\ t$ s.t. $f_i(\bm{x})\le t$ for all $i$.
+
+(b) Use this to write $\mathop{\mathrm{minimize}}_{\bm{x}}\ \max_i(\bm{a}_i^{\mathsf{T}}\bm{x}+b_i)$ as an LP.
+
+# Problem 3: SOCP modeling {#problem-3-socp-modeling .unnumbered}
+
+(a) Show $\mathop{\mathrm{minimize}}_{\bm{x}}\ \left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2$ s.t. $\bm{F}\bm{x}=\bm{g}$ is an SOCP.
+
+(b) *(Robust LP.)* Show that requiring $\bm{a}^{\mathsf{T}}\bm{x}\le b$ for all $\bm{a}$ in the ellipsoid $\left\{ \bar{\bm{a}}+\bm{P}\bm{u}:\left\lVert \bm{u} \right\rVert_2\le 1 \right\}$ is equivalent to the single SOC constraint $\bar{\bm{a}}^{\mathsf{T}}\bm{x}+\left\lVert \bm{P}^{\mathsf{T}}\bm{x} \right\rVert_2\le b$.
+
+# Problem 4: SOC is an SDP --- Schur complement {#problem-4-soc-is-an-sdp-schur-complement .unnumbered}
+
+For $t\ge0$ and $\bm{y}\in{\mathbb{R}}^k$, prove $$\begin{pmatrix} t\bm{I}_k & \bm{y}\\ \bm{y}^{\mathsf{T}}& t\end{pmatrix}\succeq 0
+  \quad\Longleftrightarrow\quad \left\lVert \bm{y} \right\rVert_2\le t .$$ Conclude that every SOC constraint can be written as an LMI, so SOCP $\subset$ SDP.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Generate a regression dataset with a few gross outliers. Fit with the $\ell_1$, $\ell_2$, and $\ell_\infty$ norms in CVXPY and report $\left\lVert \hat{\bm{x}}-\bm{x}_{\text{true}} \right\rVert_2$ for each. Which is most robust, and why?
+
+(b) Build $\bm{A}(\bm{x})=\bm{A}_0+\sum_i x_i\bm{A}_i$ from random symmetric matrices and minimize $\lambda_{\max}$ via the SDP $\mathop{\mathrm{minimize}}t$ s.t. $t\bm{I}-\bm{A}(\bm{x})\succeq 0$. Verify the optimal $t$ equals `np.linalg.eigvalsh` of $\bm{A}(\bm{x}^\star)$.
+
+(c) Solve the box-volume geometric program (`solve(gp=True)`) and confirm which constraints are active at the optimum.

@@ -1,0 +1,39 @@
+---
+title: 'Problem Set 12: Operator Splitting & Decomposition'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/12_admm.ipynb`.*
+
+# Problem 1: Dual decomposition {#problem-1-dual-decomposition .unnumbered}
+
+For $\mathop{\mathrm{minimize}}\sum_i f_i(\bm{x}_i)$ s.t. $\sum_i\bm{A}_i\bm{x}_i=\bm{b}$, show the Lagrangian decomposes across $i$, and write the dual-ascent updates.
+
+# Problem 2: Augmented Lagrangian {#problem-2-augmented-lagrangian .unnumbered}
+
+For $\mathop{\mathrm{minimize}}f(\bm{x})$ s.t. $\bm{A}\bm{x}=\bm{b}$:
+
+(a) Write the augmented Lagrangian $L_\rho$ and the method-of-multipliers updates.
+
+(b) Why does the penalty improve robustness over plain dual ascent?
+
+(c) Why does it *break* separability across blocks $\bm{x}_i$?
+
+# Problem 3: ADMM updates {#problem-3-admm-updates .unnumbered}
+
+Write the three scaled-form ADMM updates (with $\bm{u}=\bm{\nu}/\rho$) for $\mathop{\mathrm{minimize}}f(\bm{x})+g(\bm{z})$ s.t. $\bm{A}\bm{x}+\bm{B}\bm{z}=\bm{c}$, and state the primal and dual residuals.
+
+# Problem 4: ADMM for the LASSO {#problem-4-admm-for-the-lasso .unnumbered}
+
+Writing the LASSO as $\min\tfrac12\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2+\lambda\left\lVert \bm{z} \right\rVert_1$ s.t. $\bm{x}-\bm{z}={\bm{0}}$, derive the $\bm{x}$- and $\bm{z}$-updates.
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Implement ADMM for the LASSO with a cached factorization of $\bm{A}^{\mathsf{T}}\bm{A}+\rho\bm{I}$, and confirm the objective and solution match CVXPY.
+
+(b) Plot the primal and dual residual norms (log scale) and verify both decay to zero.
+
+(c) Implement consensus ADMM for least squares with the data split across $N$ agents (each using only its own rows), and show $\bm{z}$ converges to the centralized solution.

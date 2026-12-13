@@ -1,0 +1,43 @@
+---
+title: 'Problem Set 16: Applications Capstones'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/16_applications.ipynb`. This set is a bridge to the course project (see `projects/`).*
+
+# Problem 1: SVM {#problem-1-svm .unnumbered}
+
+(a) Show the soft-margin SVM is a QP, and identify the quadratic term.
+
+(b) Express the geometric margin in terms of $\bm{w}$, and explain the role of $C$.
+
+# Problem 2: Matrix completion {#problem-2-matrix-completion .unnumbered}
+
+(a) Why is the nuclear norm $\left\lVert \bm{X} \right\rVert_*=\sum_i\sigma_i(\bm{X})$ used as a surrogate for $\mathop{\mathrm{\mathbf{rank}}}(\bm{X})$?
+
+(b) What convex problem class is nuclear-norm minimization?
+
+# Problem 3: FIR filter design {#problem-3-fir-filter-design .unnumbered}
+
+For a linear-phase filter with amplitude $A(\omega)=\sum_{k=0}^L
+c_k\cos(k\omega)$, show that the Chebyshev (minimax) design --- minimize the worst-case deviation from the desired response over passband and stopband --- is a linear program once frequencies are sampled.
+
+# Problem 4: CVaR {#problem-4-cvar .unnumbered}
+
+(a) Using the Rockafellar--Uryasev identity $\mathrm{CVaR}_\beta=\min_\alpha\big(\alpha+
+            \tfrac{1}{1-\beta}{\mathbb{E}}[(\ell-\alpha)_+]\big)$, write the scenario-based CVaR-minimization as an LP.
+
+(b) Why is CVaR preferred over variance for controlling tail risk?
+
+# Problem 5: Coding / project warm-up {#problem-5-coding-project-warm-up .unnumbered}
+
+Pick *two* of the four capstones and, for each, reproduce the notebook result and then *extend* it. Suggested extensions:
+
+(a) **SVM**: add a polynomial or RBF feature map and compare the decision boundary.
+
+(b) **Matrix completion**: vary the observed fraction and plot recovery error vs. sampling rate.
+
+(c) **FIR**: tighten the transition band and report the achievable stopband attenuation.
+
+(d) **CVaR / index tracking**: add an $\ell_1$ (sparsity) or cardinality limit and report the number of assets held.

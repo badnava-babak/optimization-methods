@@ -1,0 +1,106 @@
+---
+title: 'Chapter 5: Convex Optimization Problems'
+subtitle: Lecture notes
+---
+
+{{< include /_macros.qmd >}}
+
+::: {.callout-tip appearance="minimal"}
+★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.
+:::
+
+::: {.callout-note title="In this chapter" appearance="simple"}
+With convex sets and functions in hand, we name the problem classes that solvers actually handle --- LP, QP, QCQP, SOCP, SDP, and geometric programs --- give each a standard form and an application, show how they nest, and practice the modeling transformations that cast a raw problem into one of them. Recognizing the tightest class a problem fits is the single most useful modeling skill in the course.
+:::
+
+# [5.1]{.header-section-number} The convex optimization problem
+
+Recall the standard form $\mathop{\mathrm{minimize}}f_0(\bm{x})$ s.t. $f_i(\bm{x})\le0$, $h_j(\bm{x})=0$. It is *convex* when $f_0,f_i$ are convex and the $h_j$ are affine; equivalently, minimize a convex function over a convex feasible set. By Chapter 4, any local optimum is then global. For differentiable $f_0$ there is a clean optimality condition.
+
+::: {#thm:opt .thm-block .thm-theorem}
+**Theorem 5.1.1** (Optimality condition). For a convex problem with feasible set $\mathcal X$ and differentiable $f_0$, a feasible $\bm{x}^\star$ is optimal iff $$\nabla f_0(\bm{x}^\star)^{\mathsf{T}}(\bm{y}-\bm{x}^\star)\ge0\qquad\text{for all }\bm{y}\in\mathcal X .$$
+:::
+
+In words, there is no feasible descent direction at $\bm{x}^\star$. For an unconstrained problem this is just $\nabla f_0(\bm{x}^\star)={\bm{0}}$ (Chapter 4). The classes below are special cases distinguished by the *form* of $f_0$ and the constraints; they nest as []{#eq:hier}$$\text{LP}\ \subset\ \text{QP}\ \subset\ \text{QCQP}\ \subset\ \text{SOCP}\ \subset\ \text{SDP},
+ \tag{5.1}$$ each problem on the left being a special case of the one on its right. The further right, the more expressive --- and the more computation per iteration.
+
+# [5.2]{.header-section-number} Linear programs (LP)
+
+::: {.thm-block .thm-definition}
+**Definition 5.2.1** (LP). $\mathop{\mathrm{minimize}}\ \bm{c}^{\mathsf{T}}\bm{x} \ \text{subject to}\quad\ \bm{G}\bm{x}\preceq\bm{h},\ \bm{A}\bm{x}=\bm{b} .$
+:::
+
+Affine objective, polyhedral feasible set. LPs model resource allocation, transportation, scheduling, and network flow. They also absorb problems that look nonlinear:
+
+::: {#ex:l1 .thm-block .thm-example}
+**Example 5.2.2** ($\ell_\infty$ and $\ell_1$ regression as LPs). Minimizing $\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_\infty=\max_i\left\lvert \bm{a}_i^{\mathsf{T}}\bm{x}-b_i \right\rvert$ is the LP $$\mathop{\mathrm{minimize}}_{\bm{x},t}\ t\quad\text{subject to}\quad\ -t\le\bm{a}_i^{\mathsf{T}}\bm{x}-b_i\le t,\ i=1,\dots,m,$$ using the *epigraph trick* (§[5.7](#sec:transform)). Similarly $\left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_1=\sum_i\left\lvert \bm{a}_i^{\mathsf{T}}\bm{x}-b_i \right\rvert$ becomes an LP with one slack $u_i$ per row and constraints $-u_i\le\bm{a}_i^{\mathsf{T}}\bm{x}-b_i\le u_i$, objective $\sum_i u_i$.
+:::
+
+# [5.3]{.header-section-number} Quadratic programs (QP) and QCQP
+
+::: {.thm-block .thm-definition}
+**Definition 5.3.1** (QP). $\mathop{\mathrm{minimize}}\ \tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{P}\bm{x}+\bm{q}^{\mathsf{T}}\bm{x} \ \text{subject to}\quad\ \bm{G}\bm{x}\preceq\bm{h},\ \bm{A}\bm{x}=\bm{b},$ with $\bm{P}\succeq 0$.
+:::
+
+A convex quadratic objective over a polyhedron. Least squares ($\bm{P}=\bm{A}^{\mathsf{T}}\bm{A}$, $\bm{q}=-\bm{A}^{\mathsf{T}}\bm{b}$), constrained/regularized regression, and the mean--variance portfolio (Chapter 1) are QPs. Allowing convex *quadratic constraints* $\tfrac{1}{2}\bm{x}^{\mathsf{T}}\bm{P}_i\bm{x}+\bm{q}_i^{\mathsf{T}}\bm{x}+r_i\le0$ ($\bm{P}_i\succeq 0$) gives a **QCQP**. An LP is a QP with $\bm{P}={\bm{0}}$.
+
+# [5.4]{.header-section-number} Second-order cone programs (SOCP)
+
+::: {.thm-block .thm-definition}
+**Definition 5.4.1** (SOCP). $$\mathop{\mathrm{minimize}}\ \bm{f}^{\mathsf{T}}\bm{x}\quad\text{subject to}\quad\ \left\lVert \bm{A}_i\bm{x}+\bm{b}_i \right\rVert_2\le\bm{c}_i^{\mathsf{T}}\bm{x}+d_i,\
+  i=1,\dots,m,\quad \bm{F}\bm{x}=\bm{g} .$$
+:::
+
+Each constraint requires $(\bm{A}_i\bm{x}+\bm{b}_i,\ \bm{c}_i^{\mathsf{T}}\bm{x}+d_i)$ to lie in a second-order cone (Chapter 3). SOCPs capture any norm constraint and subsume QCQP: the convex quadratic constraint $\left\lVert \bm{A}\bm{x}+\bm{b} \right\rVert_2^2\le(\bm{c}^{\mathsf{T}}\bm{x}+d)$ ...more directly, a QCQP constraint $\left\lVert \bm{M}\bm{x} \right\rVert_2^2\le t$ is the SOC constraint $\left\lVert (\bm{M}\bm{x},\,\tfrac{t-1}{2}) \right\rVert_2\le\tfrac{t+1}{2}$. SOCPs also model *robust* linear constraints:
+
+::: {.thm-block .thm-example}
+**Example 5.4.2** (Robust LP). Require $\bm{a}^{\mathsf{T}}\bm{x}\le b$ to hold for every $\bm{a}$ in an ellipsoid $\left\{ \bar{\bm{a}}+\bm{P}\bm{u}:\left\lVert \bm{u} \right\rVert_2\le 1 \right\}$. The worst case gives the SOC constraint $\bar{\bm{a}}^{\mathsf{T}}\bm{x}+\left\lVert \bm{P}^{\mathsf{T}}\bm{x} \right\rVert_2\le b$.
+:::
+
+# [5.5]{.header-section-number} Semidefinite programs (SDP)
+
+::: {.thm-block .thm-definition}
+**Definition 5.5.1** (SDP). $$\mathop{\mathrm{minimize}}\ \bm{c}^{\mathsf{T}}\bm{x}\quad\text{subject to}\quad\ x_1\bm{F}_1+\dots+x_n\bm{F}_n+\bm{G}\preceq{\bm{0}},\quad \bm{A}\bm{x}=\bm{b},$$ with $\bm{F}_i,\bm{G}\in{\mathbb{S}}^k$; the matrix inequality is a *linear matrix inequality* (LMI).
+:::
+
+SDPs optimize over the PSD cone and are the most expressive class we use. Eigenvalue and matrix-norm problems are SDPs:
+
+::: {#ex:lmax .thm-block .thm-example}
+**Example 5.5.2** (Minimizing the largest eigenvalue). For $\bm{A}(\bm{x})=\bm{A}_0+\sum_i x_i\bm{A}_i\in{\mathbb{S}}^k$, since $\lambda_{\max}(\bm{A})\le t\iff
+t\bm{I}-\bm{A}\succeq 0$, $$\mathop{\mathrm{minimize}}_{\bm{x},t}\ t\quad\text{subject to}\quad\ t\bm{I}-\bm{A}(\bm{x})\succeq 0$$ is an SDP. Such models appear in control (Lyapunov stability, LMIs) and in convex *relaxations* of hard problems (Chapter 14).
+:::
+
+An SOCP is an SDP: $\left\lVert \bm{y} \right\rVert_2\le t$ iff the arrow matrix $\begin{psmallmatrix}t\bm{I} & \bm{y}\\ \bm{y}^{\mathsf{T}}& t\end{psmallmatrix}\succeq 0$, completing the hierarchy [(5.1)](#eq:hier).
+
+# [5.6]{.header-section-number} Geometric programs (GP)
+
+A *monomial* is $cx_1^{a_1}\cdots x_n^{a_n}$ ($c>0$, $a_i\in{\mathbb{R}}$) and a *posynomial* is a sum of monomials. A geometric program, $$\mathop{\mathrm{minimize}}\ f_0(\bm{x})\quad\text{subject to}\quad\ f_i(\bm{x})\le1,\ \ g_j(\bm{x})=1,\quad \bm{x}>{\bm{0}},$$ with $f_i$ posynomials and $g_j$ monomials, is *not* convex as written --- but the change of variables $y_i=\log x_i$ and taking logs makes every constraint a log-sum-exp (convex). GPs model circuit sizing, mechanical design, and proportional problems.
+
+# [5.7]{.header-section-number} Modeling transformations {#sec:transform}
+
+Most modeling is rewriting a problem into one of the classes above. Two moves do most of the work.
+
+#### The epigraph trick.
+
+Minimizing any $f_0$ is equivalent to $\mathop{\mathrm{minimize}}_{\bm{x},t} t \text{subject to}\quad f_0(\bm{x})\le t,$ moving the objective into a constraint. This is how $\left\lVert \cdot \right\rVert_\infty$, $\max_i$, and $\left\lVert \cdot \right\rVert_2$ objectives become LP/SOCP constraints ([Example 5.2.2](#ex:l1)).
+
+#### Recognizing the cone.
+
+A constraint $\left\lVert \cdot \right\rVert_2\le(\text{affine})$ is second-order conic; a constraint "matrix is PSD / eigenvalue bound" is semidefinite; a sum of $\left\lvert \cdot \right\rvert$ or $\max$ splits into linear pieces with slacks. [Figure 5.1](#fig:hier) summarizes the hierarchy and where common problems land.
+
+::: {#fig:hier .course-figure}
+<figure data-latex-placement="ht">
+<img src="fig/tikz-1.svg" />
+<figcaption><strong>Figure 5.1:</strong> The convex hierarchy <a href="#eq:hier">(5.1)</a>: each class is a special case of the next. Solvers exist for all; the further out, the more general but costlier.</figcaption>
+</figure>
+:::
+
+# [5.8]{.header-section-number} Summary
+
+- Convex problems split into nested classes LP $\subset$ QP $\subset$ QCQP $\subset$ SOCP $\subset$ SDP [(5.1)](#eq:hier), plus geometric programs (convex after a log change of variables).
+
+- Each has a standard form and signature applications: LP (allocation, $\ell_1/\ell_\infty$ fitting), QP (least squares, portfolio), SOCP (norm/robust constraints), SDP (eigenvalues, LMIs, relaxations).
+
+- The *epigraph trick* and *recognizing the cone* convert raw problems into these forms; the optimality condition is [Theorem 5.1.1](#thm:opt).
+
+Chapter 6 develops *duality*, which attaches to every such problem a companion problem giving bounds, certificates, and sensitivity.

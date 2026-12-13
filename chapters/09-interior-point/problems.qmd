@@ -1,0 +1,46 @@
+---
+title: 'Problem Set 9: Constrained Optimization & Interior-Point Methods'
+---
+
+{{< include /_macros.qmd >}}
+
+*Theory write-ups as PDF; coding as a runnable Jupyter notebook executing end-to-end in the `uv` environment. You may build on `examples/09_interior_point.ipynb`.*
+
+# Problem 1: Equality-constrained Newton step {#problem-1-equality-constrained-newton-step .unnumbered}
+
+For $\mathop{\mathrm{minimize}}f(\bm{x})$ s.t. $\bm{A}\bm{x}=\bm{b}$, derive the KKT linear system $$\begin{pmatrix}\nabla^2f(\bm{x}) & \bm{A}^{\mathsf{T}}\\ \bm{A} & {\bm{0}}\end{pmatrix}
+  \begin{pmatrix}\Delta\bm{x}_{\mathrm{nt}}\\ \bm{\nu}^+\end{pmatrix}
+  =\begin{pmatrix}-\nabla f(\bm{x})\\ {\bm{0}}\end{pmatrix}$$ by linearizing the optimality conditions at a feasible $\bm{x}$, and show $\bm{A}\Delta\bm{x}_{\mathrm{nt}}={\bm{0}}$ (so the step preserves feasibility).
+
+# Problem 2: Barrier derivatives {#problem-2-barrier-derivatives .unnumbered}
+
+Let $\phi(\bm{x})=-\sum_{i=1}^m\log(-f_i(\bm{x}))$ on $\left\{ f_i<0 \right\}$.
+
+(a) Compute $\nabla\phi$ and $\nabla^2\phi$ in terms of $f_i,\nabla f_i,\nabla^2f_i$.
+
+(b) Specialize to a linear program, $f_i(\bm{x})=\bm{a}_i^{\mathsf{T}}\bm{x}-b_i$, and express $\nabla\phi,\nabla^2\phi$ using $d_i=1/(b_i-\bm{a}_i^{\mathsf{T}}\bm{x})$.
+
+# Problem 3: Central path & duality gap {#problem-3-central-path-duality-gap .unnumbered}
+
+Let $\bm{x}^\star(t)$ minimize $t f_0(\bm{x})+\phi(\bm{x})$ (no equality constraints, for simplicity). Define $\lambda_i(t)=\dfrac{1}{-t
+f_i(\bm{x}^\star(t))}$.
+
+(a) Show $\bm{\lambda}(t)\succ{\bm{0}}$ and that $\bm{x}^\star(t)$ minimizes the Lagrangian $L(\cdot,\bm{\lambda}(t))$.
+
+(b) Conclude the dual function value is $g(\bm{\lambda}(t))=f_0(\bm{x}^\star(t))-m/t$, hence $f_0(\bm{x}^\star(t))-p^\star\le m/t$.
+
+# Problem 4: The barrier method {#problem-4-the-barrier-method .unnumbered}
+
+(a) Explain how the multiplier $\mu$ (the factor by which $t$ grows) trades *outer* against *inner* (Newton) iterations.
+
+(b) Roughly how many outer iterations are needed to reach gap $\varepsilon$ from $t_0$, and what is the headline total-Newton-step complexity?
+
+# Problem 5: Coding {#problem-5-coding .unnumbered}
+
+Build on the chapter notebook.
+
+(a) Solve a random equality-constrained QP by forming and solving the KKT linear system, and confirm the solution matches CVXPY.
+
+(b) Implement the barrier method for a random LP $\min\bm{c}^{\mathsf{T}}\bm{x}$ s.t. $\bm{A}\bm{x}\preceq\bm{b}$ (start at a strictly feasible point), and confirm the optimal value matches CVXPY.
+
+(c) Plot the gap bound $m/t$ against outer iteration and verify it decreases by the factor $\mu$ each step.

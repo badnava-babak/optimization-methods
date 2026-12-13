@@ -1,0 +1,54 @@
+---
+title: Syllabus — Short (6–8 Week) Version
+---
+
+**Optimization Methods and Their Applications — Essentials Track**
+
+See [Course description](/syllabus/course-description.qmd) for the catalog description, prerequisites, and learning outcomes.
+This is a curated subset of the comprehensive course: it uses the **same notes, slides, and
+example notebooks**, selecting the chapters that deliver a working command of convex modeling
+and the core algorithms, with a lighter workload and a mini-project in place of the full project.
+
+- **Format:** 8 weeks, ~2 lecture units/week (compressible to 6 by merging the review weeks).
+- **Tooling:** Python + NumPy/SciPy + CVXPY, managed with `uv` (see `pyproject.toml`).
+- **Chapters used:** 1, 3, 4, 5, 6, 7, 10, 16 (Ch. 3 + 4 taught together as "convexity
+  essentials"). Advanced ★ material from these chapters is treated as optional.
+
+---
+
+## Schedule
+
+| Week | Chapter | Topic | Key deliverable |
+|-----:|:-------:|-------|-----------------|
+| 1 | 1 | Introduction & optimization modeling; taxonomy; first CVXPY models | PS1 out |
+| 2 | 3 + 4 | Convexity essentials: convex sets & functions; recognizing convexity | PS1 due, PS2 out |
+| 3 | 5 | Convex problems: LP, QP, SOCP, SDP; modeling in CVXPY | PS2 due, PS3 out |
+| 4 | 6 | Duality & KKT conditions; certificates; sensitivity | PS3 due |
+| 5 | 7 | Unconstrained minimization; gradient descent; line search | PS4 out |
+| 6 | 10 | First-order & proximal methods (proximal gradient, ISTA/FISTA) | PS4 due, mini-project out |
+| 7 | 16 | Applications: ML, control/signal, finance (mini-project work) | — |
+| 8 | 16 | Mini-project presentations / wrap-up | Mini-project due |
+
+*Six-week compression:* fold Week 8 into Week 7 and combine Weeks 5–6 into a single
+"algorithms" week, keeping Chapters 1, 3+4, 5, 6, 7/10, 16.
+
+---
+
+## Grading
+
+| Component | Weight |
+|-----------|-------:|
+| Problem sets (4, theory + coding) | 60% |
+| Mini-project (report + short presentation) | 35% |
+| Participation | 5% |
+| **Total** | **100%** |
+
+### Mini-project
+A focused applied problem — e.g., a regularized regression/sparse model, a small control or
+filter-design task, or a portfolio allocation — modeled and solved in CVXPY, with a short report
+and presentation. Brief and rubric: [Mini project short](/projects/mini-project-short.qmd).
+
+## Policies
+
+Same collaboration, coding-submission, and late-work policies as the comprehensive version
+([Syllabus full](/syllabus/syllabus-full.qmd)).

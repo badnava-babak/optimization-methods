@@ -1,0 +1,67 @@
+---
+title: 'Chapter 12: Operator Splitting & Decomposition'
+---
+
+{{< include /_macros.qmd >}}
+
+Course version: [full]{.badge .text-bg-primary}
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-journal-text"></i> Lecture notes](notes.qmd){.btn .btn-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-code-square"></i> Example notebook](12_admm.ipynb){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-pencil-square"></i> Problem set](problems.qmd){.btn .btn-outline-primary .w-100}
+:::
+::: {.g-col-12 .g-col-md-3}
+[<i class="bi bi-easel"></i> Slides (PDF)](pdf/slides.pdf){.btn .btn-outline-secondary .w-100}
+:::
+:::
+
+## Summary
+
+How to split a problem into pieces solved separately and coordinate them with dual variables — the
+basis of distributed and large-scale structured optimization. We build from **dual decomposition**
+(separable objective, coupling constraint) through the **augmented Lagrangian / method of
+multipliers** to **ADMM**, which keeps the decomposability of the former and the robustness of the
+latter. We apply ADMM to the **LASSO** and to **consensus** problems that distribute data across
+agents (the template behind distributed and federated learning).
+
+## Learning Objectives
+
+After this chapter, students can:
+
+1. Use **dual decomposition** to split a separable problem with a coupling constraint, and state
+   its limitations.
+
+2. Define the **augmented Lagrangian** and the **method of multipliers**, and explain the
+   robustness/decomposability tension.
+
+3. Write the three **ADMM** updates (in scaled form) for $\min f(x)+g(z)$ s.t. $Ax+Bz=c$.
+4. Derive **ADMM for the LASSO** (ridge solve + soft-threshold) and the **consensus ADMM**
+   updates.
+
+5. Implement ADMM and consensus ADMM and verify they match centralized solutions; read **primal
+   and dual residuals**.
+
+## Prerequisites
+
+- Chapter 6 (duality), Chapter 10 (proximal operator / soft-thresholding).
+- Python + NumPy/CVXPY for the implementations.
+
+## Downloads
+
+| Material | Format |
+|---|---|
+| Lecture notes | [PDF](pdf/notes.pdf) |
+| Slides | [PDF](pdf/slides.pdf) |
+| Problem set | [PDF](pdf/pset.pdf) |
+| Example notebook | [.ipynb](12_admm.ipynb){download="12_admm.ipynb"} · [Open in Colab](https://colab.research.google.com/github/badnava-babak/optimization-methods/blob/main/chapters/12-operator-splitting-decomposition/12_admm.ipynb) |
+
+## Reading
+
+- Boyd, Parikh, Chu, Peleato & Eckstein, *Distributed Optimization and Statistical Learning via
+  ADMM* (FnT Machine Learning 2011).
