@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter 1: Introduction &amp; Optimization Modeling – Optimization Methods and Their Applications</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/01-introduction/01_intro_cvxpy.html" rel="next">
+<link href="../../chapters/01-introduction/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6b02a865909e86ee366a44d07e11c8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-233bc3f421a8e299de900bb478f0c234.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-6b02a865909e86ee366a44d07e11c8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Optimization Methods and Their Applications</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-course" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Course</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-course">    
+        <li>
+    <a class="dropdown-item" href="../../syllabus/course-description.html">
+ <span class="dropdown-text">Course description</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../syllabus/syllabus-full.html">
+ <span class="dropdown-text">Syllabus (two-semester)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../syllabus/syllabus-short.html">
+ <span class="dropdown-text">Syllabus (short track)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/final-project-full.html">
+ <span class="dropdown-text">Final project</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/mini-project-short.html">
+ <span class="dropdown-text">Mini-project (short track)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../pdf/all-notes.pdf"> 
+<span class="menu-text">Complete notes (PDF)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/badnava-babak/optimization-methods"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/01-introduction/index.html">Semester I</a></li><li class="breadcrumb-item"><a href="../../chapters/01-introduction/index.html">1 · Introduction &amp; Optimization Modeling</a></li><li class="breadcrumb-item"><a href="../../chapters/01-introduction/notes.html">Lecture notes</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Semester I</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/01-introduction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">1 · Introduction &amp; Optimization Modeling</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: 1 · Introduction &amp; Optimization Modeling">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-introduction/notes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-introduction/01_intro_cvxpy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-introduction/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/02-mathematical-background/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">2 · Mathematical Background ★</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: 2 · Mathematical Background ★">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-mathematical-background/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-mathematical-background/02_math_background.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-mathematical-background/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/03-convex-sets/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">3 · Convex Sets</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: 3 · Convex Sets">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-convex-sets/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-convex-sets/03_convex_sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-convex-sets/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/04-convex-functions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">4 · Convex Functions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: 4 · Convex Functions">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-convex-functions/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-convex-functions/04_convex_functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-convex-functions/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/05-convex-problems/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">5 · Convex Optimization Problems</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: 5 · Convex Optimization Problems">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-convex-problems/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-convex-problems/05_problem_classes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-convex-problems/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/06-duality/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">6 · Duality &amp; Optimality</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: 6 · Duality &amp; Optimality">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-duality/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-duality/06_duality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-duality/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/07-unconstrained-minimization/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">7 · Unconstrained Minimization</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: 7 · Unconstrained Minimization">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-unconstrained-minimization/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-unconstrained-minimization/07_gradient_descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-unconstrained-minimization/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/08-newton-quasi-newton/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">8 · Newton &amp; Quasi-Newton Methods</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: 8 · Newton &amp; Quasi-Newton Methods">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/08-newton-quasi-newton/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/08-newton-quasi-newton/08_newton.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/08-newton-quasi-newton/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/09-interior-point/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">9 · Constrained Optimization &amp; Interior-Point Methods</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: 9 · Constrained Optimization &amp; Interior-Point Methods">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/09-interior-point/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/09-interior-point/09_interior_point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/09-interior-point/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Semester II</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/10-first-order-proximal/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">10 · First-Order &amp; Proximal Methods</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: 10 · First-Order &amp; Proximal Methods">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/10-first-order-proximal/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/10-first-order-proximal/10_proximal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/10-first-order-proximal/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/11-stochastic-large-scale/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">11 · Stochastic &amp; Large-Scale Optimization</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: 11 · Stochastic &amp; Large-Scale Optimization">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/11-stochastic-large-scale/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/11-stochastic-large-scale/11_stochastic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/11-stochastic-large-scale/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/12-operator-splitting-decomposition/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">12 · Operator Splitting &amp; Decomposition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false" aria-label="Toggle section: 12 · Operator Splitting &amp; Decomposition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/12-operator-splitting-decomposition/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/12-operator-splitting-decomposition/12_admm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/12-operator-splitting-decomposition/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/13-integer-combinatorial/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">13 · Integer &amp; Combinatorial Optimization</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false" aria-label="Toggle section: 13 · Integer &amp; Combinatorial Optimization">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/13-integer-combinatorial/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/13-integer-combinatorial/13_integer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/13-integer-combinatorial/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/14-global-nonconvex/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">14 · Global &amp; Nonconvex Optimization</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false" aria-label="Toggle section: 14 · Global &amp; Nonconvex Optimization">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/14-global-nonconvex/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/14-global-nonconvex/14_nonconvex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/14-global-nonconvex/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/15-robust-stochastic-programming/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">15 · Robust &amp; Stochastic Programming</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false" aria-label="Toggle section: 15 · Robust &amp; Stochastic Programming">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/15-robust-stochastic-programming/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/15-robust-stochastic-programming/15_uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/15-robust-stochastic-programming/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/16-applications-capstones/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">16 · Applications Capstones</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="false" aria-label="Toggle section: 16 · Applications Capstones">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/16-applications-capstones/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/16-applications-capstones/16_applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/16-applications-capstones/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem set</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-19-label">Course</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../syllabus/course-description.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course description</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../syllabus/syllabus-full.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus (two-semester)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../syllabus/syllabus-short.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus (short track)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/final-project-full.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Final project</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/mini-project-short.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mini-project (short track)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#what-is-optimization" id="toc-what-is-optimization" class="nav-link active" data-scroll-target="#what-is-optimization"><span class="header-section-number">1.1</span> What is optimization?</a></li>
+  <li><a href="#the-standard-form" id="toc-the-standard-form" class="nav-link" data-scroll-target="#the-standard-form"><span class="header-section-number">1.2</span> The standard form</a></li>
+  <li><a href="#a-gallery-of-models" id="toc-a-gallery-of-models" class="nav-link" data-scroll-target="#a-gallery-of-models"><span class="header-section-number">1.3</span> A gallery of models</a></li>
+  <li><a href="#problem-classes-and-the-role-of-convexity" id="toc-problem-classes-and-the-role-of-convexity" class="nav-link" data-scroll-target="#problem-classes-and-the-role-of-convexity"><span class="header-section-number">1.4</span> Problem classes and the role of convexity</a></li>
+  <li><a href="#the-modeling-workflow" id="toc-the-modeling-workflow" class="nav-link" data-scroll-target="#the-modeling-workflow"><span class="header-section-number">1.5</span> The modeling workflow</a></li>
+  <li><a href="#solving-in-practice-cvxpy" id="toc-solving-in-practice-cvxpy" class="nav-link" data-scroll-target="#solving-in-practice-cvxpy"><span class="header-section-number">1.6</span> Solving in practice: CVXPY</a></li>
+  <li><a href="#summary-and-what-is-next" id="toc-summary-and-what-is-next" class="nav-link" data-scroll-target="#summary-and-what-is-next"><span class="header-section-number">1.7</span> Summary and what is next</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/badnava-babak/optimization-methods/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/01-introduction/index.html">Semester I</a></li><li class="breadcrumb-item"><a href="../../chapters/01-introduction/index.html">1 · Introduction &amp; Optimization Modeling</a></li><li class="breadcrumb-item"><a href="../../chapters/01-introduction/notes.html">Lecture notes</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter 1: Introduction &amp; Optimization Modeling</h1>
+<p class="subtitle lead">Lecture notes</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\newenvironment{psmallmatrix}{\left(\begin{smallmatrix}}{\end{smallmatrix}\right)}
+\newenvironment{bsmallmatrix}{\left[\begin{smallmatrix}}{\end{smallmatrix}\right]}
+\]</span></p>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>★ marks advanced material that can be skipped on a first reading. Numbering matches the PDF notes.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>In this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Optimization is the mathematics of making the best decision subject to limits. This chapter defines what an optimization problem <em>is</em>, fixes the standard form and the language of feasibility and optimality, surveys the main problem classes and the role of convexity, lays out the modeling workflow we will use all course, and writes our first models in CVXPY. Running examples come from machine learning, engineering/control, and finance.</p>
+</div>
+</div>
+<section id="what-is-optimization" class="level1">
+<h1><span class="header-section-number">1.1</span> What is optimization?</h1>
+<p>An <em>optimization problem</em> asks: among all decisions we are allowed to make, which one is best? Three ingredients recur in every application:</p>
+<ul>
+<li><p><strong>Decision variables</strong> — the quantities we get to choose, collected in a vector <span class="math inline">\(\bm{x}\in{\mathbb{R}}^n\)</span>.</p></li>
+<li><p><strong>An objective</strong> — a function <span class="math inline">\(f_0(\bm{x})\)</span> measuring how good a decision is (cost to minimize, or utility to maximize).</p></li>
+<li><p><strong>Constraints</strong> — the limits that make a decision <em>admissible</em>: budgets, physical laws, capacities, logical requirements.</p></li>
+</ul>
+<p>The same structure appears across the domains we emphasize in this course:</p>
+<ul>
+<li><p><strong>Machine learning / data.</strong> Choose model parameters <span class="math inline">\(\bm{x}\)</span> to fit data: minimize a loss (plus a regularizer that encodes prior structure).</p></li>
+<li><p><strong>Engineering, control, and signal processing.</strong> Choose a control input or a filter <span class="math inline">\(\bm{x}\)</span> to make a system behave well (reach a target, minimize energy) subject to dynamics and hardware limits.</p></li>
+<li><p><strong>Finance.</strong> Choose a portfolio <span class="math inline">\(\bm{x}\)</span> of asset weights to trade off expected return against risk subject to a budget and exposure limits.</p></li>
+</ul>
+<p>The art is <em>modeling</em>: turning a vague real-world goal into a precise problem of this form. The science is <em>recognizing</em> the resulting problem’s structure so we can solve it reliably.</p>
+</section>
+<section id="the-standard-form" class="level1">
+<h1><span class="header-section-number">1.2</span> The standard form</h1>
+<div id="def:standard" class="thm-block thm-definition">
+<p><strong>Definition 1.2.1</strong> (Optimization problem). A mathematical optimization problem in <em>standard form</em> is <span id="eq:standard"></span><span class="math display">\[\begin{aligned}
+    \mathop{\mathrm{minimize}}_{\bm{x}\in{\mathbb{R}}^n}\quad &amp; f_0(\bm{x}) \\
+    \text{subject to}\quad\; &amp; f_i(\bm{x}) \le 0, &amp;&amp; i=1,\dots,m,\\
+          &amp; h_j(\bm{x}) = 0,   &amp;&amp; j=1,\dots,p,
+  \end{aligned}
+\tag{1.1}\]</span> where <span class="math inline">\(f_0\)</span> is the <em>objective</em> (or cost) function, the <span class="math inline">\(f_i\)</span> are <em>inequality constraint</em> functions, and the <span class="math inline">\(h_j\)</span> are <em>equality constraint</em> functions. The vector <span class="math inline">\(\bm{x}\)</span> is the <em>optimization variable</em>.</p>
+</div>
+<p>The <em>domain</em> of the problem is <span class="math inline">\(\mathcal{D}=\mathop{\mathrm{\mathbf{dom}}}f_0 \cap \bigcap_i \mathop{\mathrm{\mathbf{dom}}}f_i \cap \bigcap_j
+\mathop{\mathrm{\mathbf{dom}}}h_j\)</span>, the set of points where every function is defined. A point <span class="math inline">\(\bm{x}\in\mathcal D\)</span> is <em>feasible</em> if it satisfies all constraints; the set of feasible points is the <em>feasible set</em> <span class="math display">\[\mathcal{X} \;=\; \left\{ \bm{x}\in\mathcal D : f_i(\bm{x})\le 0,\ i=1,\dots,m,\ \ h_j(\bm{x})=0,\ j=1,\dots,p \right\}.\]</span></p>
+<div class="thm-block thm-definition">
+<p><strong>Definition 1.2.2</strong> (Optimal value and optimal points). The <em>optimal value</em> of <a href="#eq:standard">(1.1)</a> is <span class="math display">\[p^\star \;=\; \inf\left\{ f_0(\bm{x}) : \bm{x}\in\mathcal X \right\}.\]</span> A feasible <span class="math inline">\(\bm{x}^\star\)</span> with <span class="math inline">\(f_0(\bm{x}^\star)=p^\star\)</span> is an <em>optimal point</em> (or <em>solution</em>); the set of all such points is the <em>optimal set</em>.</p>
+</div>
+<p>Two boundary conventions make <span class="math inline">\(p^\star\)</span> always well defined:</p>
+<ul>
+<li><p>if the problem is <strong>infeasible</strong> (<span class="math inline">\(\mathcal X=\varnothing\)</span>), then <span class="math inline">\(p^\star=+\infty\)</span>;</p></li>
+<li><p>if it is <strong>unbounded below</strong> (feasible points drive <span class="math inline">\(f_0\to-\infty\)</span>), then <span class="math inline">\(p^\star=-\infty\)</span>.</p></li>
+</ul>
+<p>An optimal point need not exist even when <span class="math inline">\(p^\star\)</span> is finite (e.g.&nbsp;<span class="math inline">\(\mathop{\mathrm{minimize}}\, e^{-x}\)</span> has <span class="math inline">\(p^\star=0\)</span>, attained by no <span class="math inline">\(x\)</span>). <em>Maximization</em> is handled by minimizing the negative: <span class="math inline">\(\mathop{\mathrm{maximize}}\, f_0 \equiv \mathop{\mathrm{minimize}}\, (-f_0)\)</span>, with optimal value <span class="math inline">\(-p^\star\)</span>.</p>
+<div class="thm-block thm-definition">
+<p><strong>Definition 1.2.3</strong> (Local vs.&nbsp;global). A feasible point <span class="math inline">\(\bm{x}\)</span> is <em>globally optimal</em> if <span class="math inline">\(f_0(\bm{x})=p^\star\)</span>. It is <em>locally optimal</em> if there is <span class="math inline">\(R&gt;0\)</span> such that <span class="math inline">\(f_0(\bm{x})\le f_0(\bm{z})\)</span> for every feasible <span class="math inline">\(\bm{z}\)</span> with <span class="math inline">\(\left\lVert \bm{z}-\bm{x} \right\rVert\le R\)</span>.</p>
+</div>
+<p>Whether “locally optimal” implies “globally optimal” is <em>the</em> central question of the course. For <em>convex</em> problems the two coincide; in general they do not.</p>
+</section>
+<section id="a-gallery-of-models" class="level1">
+<h1><span class="header-section-number">1.3</span> A gallery of models</h1>
+<p>Each example below is written in the standard form of <a href="#def:standard">Definition&nbsp;1.2.1</a>.</p>
+<div id="ex:ls" class="thm-block thm-example">
+<p><strong>Example 1.3.1</strong> (Least squares — ML). Given <span class="math inline">\(\bm{A}\in{\mathbb{R}}^{m\times n}\)</span> and <span class="math inline">\(\bm{b}\in{\mathbb{R}}^m\)</span>, fit a linear model by minimizing squared error: <span class="math inline">\(\mathop{\mathrm{minimize}}_{\bm{x}}\ \left\lVert \bm{A}\bm{x}-\bm{b} \right\rVert_2^2 .\)</span> There are no constraints (<span class="math inline">\(\mathcal X={\mathbb{R}}^n\)</span>); the objective is a convex quadratic. This is the workhorse of regression and has the closed-form solution <span class="math inline">\(\bm{x}^\star=(\bm{A}^{\mathsf{T}}\bm{A})^{-1}\bm{A}^{\mathsf{T}}\bm{b}\)</span> when <span class="math inline">\(\bm{A}\)</span> has full column rank.</p>
+</div>
+<div id="ex:lp" class="thm-block thm-example">
+<p><strong>Example 1.3.2</strong> (Linear program — resource allocation). Produce quantities <span class="math inline">\(\bm{x}\ge{\bm{0}}\)</span> of <span class="math inline">\(n\)</span> goods to maximize profit <span class="math inline">\(\bm{c}^{\mathsf{T}}\bm{x}\)</span> subject to resource limits <span class="math inline">\(\bm{A}\bm{x}\le\bm{b}\)</span>: <span class="math display">\[\mathop{\mathrm{maximize}}_{\bm{x}}\ \bm{c}^{\mathsf{T}}\bm{x}
+  \quad\text{subject to}\quad\ \bm{A}\bm{x}\le\bm{b},\ \ \bm{x}\ge{\bm{0}}.\]</span> Objective and constraints are all affine: a <em>linear program</em>.</p>
+</div>
+<div id="ex:portfolio" class="thm-block thm-example">
+<p><strong>Example 1.3.3</strong> (Mean–variance portfolio — finance). With expected returns <span class="math inline">\(\bm{\mu}\in{\mathbb{R}}^n\)</span> and covariance <span class="math inline">\(\bm{\Sigma}\succeq 0\)</span>, choose fully-invested, long-only weights to trade return against risk with aversion <span class="math inline">\(\gamma&gt;0\)</span>: <span class="math display">\[\mathop{\mathrm{maximize}}_{\bm{w}}\ \bm{\mu}^{\mathsf{T}}\bm{w} - \tfrac{\gamma}{2}\,\bm{w}^{\mathsf{T}}\bm{\Sigma}\bm{w}
+  \quad\text{subject to}\quad\ {\bm{1}}^{\mathsf{T}}\bm{w}=1,\ \ \bm{w}\ge{\bm{0}}.\]</span> The objective is concave (we maximize), the constraints affine: a <em>quadratic program</em>.</p>
+</div>
+<div id="ex:control" class="thm-block thm-example">
+<p><strong>Example 1.3.4</strong> (Minimum-energy control — engineering). A discrete linear system <span class="math inline">\(\bm{x}_{t+1}=\bm{A}\bm{x}_t+\bm{B}\bm{u}_t\)</span> starts at <span class="math inline">\(\bm{x}_0\)</span>. Choose inputs <span class="math inline">\(\bm{u}_0,\dots,\bm{u}_{N-1}\)</span> of least total energy that drive the state to a target <span class="math inline">\(\bm{x}_\star\)</span> at time <span class="math inline">\(N\)</span>: <span class="math display">\[\mathop{\mathrm{minimize}}_{\bm{u}_0,\dots,\bm{u}_{N-1}}\ \sum_{t=0}^{N-1}\left\lVert \bm{u}_t \right\rVert_2^2
+  \quad\text{subject to}\quad\ \bm{x}_N=\bm{x}_\star ,\]</span> where the terminal-state equality is linear in the inputs. A convex quadratic objective with affine equality constraints — again a QP.</p>
+</div>
+<p>These look different but share a structure; the next section gives the vocabulary for it.</p>
+</section>
+<section id="problem-classes-and-the-role-of-convexity" class="level1">
+<h1><span class="header-section-number">1.4</span> Problem classes and the role of convexity</h1>
+<p>We classify problems by the form of <span class="math inline">\(f_0\)</span>, the <span class="math inline">\(f_i\)</span>, and the <span class="math inline">\(h_j\)</span>. The most important families, from most to least structured:</p>
+<ul>
+<li><p><strong>Linear program (LP):</strong> <span class="math inline">\(f_0\)</span> affine, all constraints affine (<a href="#ex:lp">Example&nbsp;1.3.2</a>).</p></li>
+<li><p><strong>Quadratic program (QP):</strong> <span class="math inline">\(f_0\)</span> a convex quadratic, constraints affine (Examples&nbsp;<a href="#ex:portfolio">1.3.3</a>, <a href="#ex:control">1.3.4</a>).</p></li>
+<li><p><strong>Quadratically constrained QP (QCQP):</strong> convex quadratic objective <em>and</em> constraints.</p></li>
+<li><p><strong>Second-order cone program (SOCP):</strong> constraints of the form <span class="math inline">\(\left\lVert \bm{A}_i\bm{x}+\bm{b}_i \right\rVert_2\le \bm{c}_i^{\mathsf{T}}\bm{x}+d_i\)</span>.</p></li>
+<li><p><strong>Semidefinite program (SDP):</strong> variables/constraints involving matrix positive-semidefiniteness, <span class="math inline">\(\bm{F}(\bm{x})\succeq 0\)</span>.</p></li>
+</ul>
+<p>For <em>convex</em> problems these nest: <span class="math inline">\(\text{LP}\subset\text{QP}\subset\text{QCQP}\subset\text{SOCP}\subset\text{SDP}\)</span>, each a special case of the next. We study each in Chapter&nbsp;5.</p>
+<div class="thm-block thm-definition">
+<p><strong>Definition 1.4.1</strong> (Convex optimization problem). Problem <a href="#eq:standard">(1.1)</a> is <em>convex</em> if <span class="math inline">\(f_0\)</span> and every <span class="math inline">\(f_i\)</span> are convex functions and every <span class="math inline">\(h_j\)</span> is affine. Equivalently, we minimize a convex function over a convex feasible set.</p>
+</div>
+<section id="the-great-watershed." class="level4">
+<h4 class="anchored" data-anchor-id="the-great-watershed.">The great watershed.</h4>
+<p>Why insist on convexity? Because it is the practical boundary between problems we can solve and problems we (in general) cannot.</p>
+<div id="thm:watershed1" class="thm-block thm-theorem">
+<p><strong>Theorem 1.4.2</strong> (Local implies global, informally). For a convex optimization problem, every locally optimal point is globally optimal, and the optimal set is convex.</p>
+</div>
+<p>We prove this in Chapter&nbsp;4. Its consequence is enormous: a convex problem has no spurious local minima to get trapped in, and reliable, polynomial-time algorithms exist. As Rockafellar put it, <em>“the great watershed in optimization is not between linearity and nonlinearity, but convexity and nonconvexity.”</em> <a href="#fig:convexity">Figure&nbsp;1.1</a> contrasts a convex and a nonconvex feasible set.</p>
+<div id="fig:convexity" class="course-figure">
+<figure data-latex-placement="ht" class="figure">
+<img src="fig/tikz-1.svg" class="figure-img">
+<figcaption>
+<strong>Figure 1.1:</strong> A set is <em>convex</em> if the line segment between any two of its points lies entirely within it. The disk (left) is convex; the L-shape (right) is not.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="integer-constraints." class="level4">
+<h4 class="anchored" data-anchor-id="integer-constraints.">Integer constraints.</h4>
+<p>Requiring some variables to be integers, <span class="math inline">\(x_i\in{\mathbb{Z}}\)</span>, breaks convexity of the feasible set and generally makes a problem combinatorially hard. Such <em>integer</em> and <em>mixed-integer</em> programs (Chapter&nbsp;13) are powerful for modeling “yes/no” decisions but expensive to solve.</p>
+</section>
+</section>
+<section id="the-modeling-workflow" class="level1">
+<h1><span class="header-section-number">1.5</span> The modeling workflow</h1>
+<p>Most of the difficulty — and most of the value — in optimization is in <em>formulation</em>, not in running a solver. We follow this workflow throughout the course:</p>
+<ol type="1">
+<li><p><strong>Understand the problem and gather data.</strong> What decision is being made? What data (<span class="math inline">\(\bm{A},\bm{b},\bm{\mu},\bm{\Sigma},\dots\)</span>) is available, and how reliable is it?</p></li>
+<li><p><strong>Choose decision variables.</strong> Name <span class="math inline">\(\bm{x}\)</span> precisely, with units.</p></li>
+<li><p><strong>Formulate the objective and constraints</strong> as functions of <span class="math inline">\(\bm{x}\)</span>.</p></li>
+<li><p><strong>Recognize the problem class</strong> (LP/QP/SOCP/SDP, convex or not, integer or not) — this dictates which solver and which guarantees apply.</p></li>
+<li><p><strong>Solve</strong> with an appropriate method or modeling tool.</p></li>
+<li><p><strong>Interpret and validate.</strong> Check the solver status; sanity-check the solution against intuition; perform sensitivity analysis; iterate on the model.</p></li>
+</ol>
+<p>Steps 1–3 are an art learned by example; this course supplies many. Step&nbsp;4 is the theory we build in Chapters&nbsp;3–6. Steps&nbsp;5–6 are the algorithms and software of Chapters&nbsp;7–12.</p>
+<div class="thm-block thm-remark">
+<p><strong>Remark 1.5.1</strong> (Garbage in, garbage out). A solver returns the optimum <em>of the model you gave it</em>. In data-driven settings the inputs are estimates: in <a href="#ex:portfolio">Example&nbsp;1.3.3</a>, <span class="math inline">\(\bm{\mu}\)</span> estimated from historical returns is extremely noisy, and naively optimizing it can amplify estimation error. Honest inputs and validation (Step&nbsp;6) matter as much as the formulation. We return to this in Chapter&nbsp;15 (robust optimization).</p>
+</div>
+</section>
+<section id="solving-in-practice-cvxpy" class="level1">
+<h1><span class="header-section-number">1.6</span> Solving in practice: CVXPY</h1>
+<p>For convex problems we will often use <strong>CVXPY</strong>, a Python modeling language. You describe the problem close to its mathematical form; CVXPY verifies convexity via <em>disciplined convex programming</em> (DCP) — building expressions from atoms of known curvature — and hands the problem to a numerical solver. Listing&nbsp;<a href="#lst:lp">1.1</a> solves the LP of <a href="#ex:lp">Example&nbsp;1.3.2</a>.</p>
+<div id="lst:lp" class="course-listing">
+<p><strong>Listing 1.1:</strong> A linear program in CVXPY.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cvxpy <span class="im">as</span> cp</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> np.array([<span class="fl">5.0</span>, <span class="fl">4.0</span>])           <span class="co"># profit per unit of each good</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">6.0</span>, <span class="fl">4.0</span>],          <span class="co"># resource usage</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>, <span class="fl">2.0</span>]])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">24.0</span>, <span class="fl">6.0</span>])          <span class="co"># resource availability</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> cp.Variable(<span class="dv">2</span>, nonneg<span class="op">=</span><span class="va">True</span>)              <span class="co"># x &gt;= 0</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>prob <span class="op">=</span> cp.Problem(cp.Maximize(c <span class="op">@</span> x),        <span class="co"># objective</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                  [A <span class="op">@</span> x <span class="op">&lt;=</span> b])              <span class="co"># constraints</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>prob.solve()</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(prob.status)      <span class="co"># 'optimal'</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(prob.value)       <span class="co"># optimal profit p*</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.value)          <span class="co"># optimal production x*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A solver reports a <em>status</em> — <code>optimal</code>, <code>infeasible</code>, or <code>unbounded</code> — mirroring the conventions on <span class="math inline">\(p^\star\)</span>; the optimal value; the optimal variables; and <em>dual variables</em> (Chapter&nbsp;6) that quantify how the optimum would change if a constraint were relaxed. The accompanying notebook, <code>examples/01_intro_cvxpy.ipynb</code>, works through this LP and one example from each domain (least squares, a mean–variance portfolio, and minimum-energy control).</p>
+</section>
+<section id="summary-and-what-is-next" class="level1">
+<h1><span class="header-section-number">1.7</span> Summary and what is next</h1>
+<ul>
+<li><p>Every optimization problem has the standard form <a href="#eq:standard">(1.1)</a>: minimize an objective subject to inequality and equality constraints.</p></li>
+<li><p>The language of <em>feasible set</em>, <em>optimal value</em>, and <em>optimal points</em>, with conventions for infeasible and unbounded problems, lets us reason precisely.</p></li>
+<li><p>Problems are classified as LP/QP/SOCP/SDP and as convex/nonconvex and continuous/integer. <strong>Convexity is the watershed</strong>: for convex problems local optima are global and efficient algorithms exist.</p></li>
+<li><p>The <em>modeling workflow</em> — formulate, classify, solve, interpret — organizes the whole course, and CVXPY lets us solve convex models with little ceremony.</p></li>
+</ul>
+<p>Chapter&nbsp;2 (<span class="math inline">\(\bigstar\)</span>) reviews the linear algebra and calculus we rely on; Chapters&nbsp;3 and 4 develop convex <em>sets</em> and <em>functions</em>, the objects behind <a href="#thm:watershed1">Theorem&nbsp;1.4.2</a>; Chapter&nbsp;5 details the LP/QP/SOCP/SDP families.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/badnava-babak\.github\.io\/optimization-methods\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/01-introduction/index.html" class="pagination-link" aria-label="1 · Introduction &amp; Optimization Modeling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 · Introduction &amp; Optimization Modeling</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/01-introduction/01_intro_cvxpy.html" class="pagination-link" aria-label="Example notebook">
+        <span class="nav-page-text">Example notebook</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Babak Badnava · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/badnava-babak/optimization-methods/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
