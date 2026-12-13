@@ -82,7 +82,7 @@ Most modeling is rewriting a problem into one of the classes above. Two moves do
 
 #### The epigraph trick.
 
-Minimizing any $f_0$ is equivalent to $\mathop{\mathrm{minimize}}_{\bm{x},t} t \text{subject to}\quad f_0(\bm{x})\le t,$ moving the objective into a constraint. This is how $\left\lVert \cdot \right\rVert_\infty$, $\max_i$, and $\left\lVert \cdot \right\rVert_2$ objectives become LP/SOCP constraints ([Example 5.2.2](#ex:l1)).
+Minimizing any $f_0$ is equivalent to $\mathop{\mathrm{minimize}}_{\bm{x},t}\ t\quad\text{subject to}\quad f_0(\bm{x})\le t,$ moving the objective into a constraint. This is how $\left\lVert \cdot \right\rVert_\infty$, $\max_i$, and $\left\lVert \cdot \right\rVert_2$ objectives become LP/SOCP constraints ([Example 5.2.2](#ex:l1)).
 
 #### Recognizing the cone.
 
